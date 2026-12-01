@@ -1,4 +1,3 @@
-new FormData();
 
 // Search and Replace
 export async function StabilityAiModel(file: File, prompt: string, searchPrompt: string) {
