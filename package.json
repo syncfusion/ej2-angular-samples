@@ -54,9 +54,9 @@
     "@syncfusion/ej2-angular-form-renderer": "*"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "17.1.2",
-    "@angular/cli": "17.1.2",
-    "@angular/compiler-cli": "17.1.2",
+    "@angular-devkit/build-angular": "21.2.22",
+    "@angular/cli": "21.2.22",
+    "@angular/compiler-cli": "21.2.22",
     "@types/jasmine": "4.3.0",
     "@xenova/transformers": "2.17.2",
     "child_process": "1.0.2",
@@ -76,11 +76,11 @@
     "node-fetch": "2.6.7",
     "openai": "4.57.0",
     "shelljs": "0.8.5",
-    "tslib": "2.3.0",
+    "tslib": "2.6.2",
     "turndown": "^7.1.1",
     "turndown-plugin-gfm": "^1.0.2",
-    "typescript": "5.3.3",
-    "zone.js": "0.14.3"
+    "typescript": "5.9.3",
+    "zone.js": "0.15.1"
   },
   "scripts": {
     "ng": "ng",
