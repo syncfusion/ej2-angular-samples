@@ -1,0 +1,12 @@
+.primitive-agent-activity {
+    max-width: 720px;
+    margin: 0 auto;
+}
+.primitive-agent-activity .demo-section {
+    margin-bottom: 32px;
+}
+.primitive-agent-activity .demo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}

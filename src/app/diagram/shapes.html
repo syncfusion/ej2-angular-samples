@@ -6,7 +6,7 @@
 </div>
 <div class="control-section diagram-shapes" style="width:100%">
     <ejs-diagram #diagram id="diagram" width="100%" height="800px" [nodes]='nodes' [snapSettings]='snapSettings'
-        (created)='diagramCreate($event)'>
+        (created)='diagramCreate($event)' (load)='load()'>
     </ejs-diagram>
 </div>
 <div id="description">

@@ -48,12 +48,14 @@ export class LiveCandlestickComponent implements OnDestroy {
         intervalType: 'Auto',
         labelFormat: 'HH:mm',
         lineStyle: { color: 'transparent' },
+        majorGridLines: { width: 1, color: '#e5e7eb' },
         crosshairTooltip: { enable: false }
     };
     public primaryYAxis: Object = {
         labelPosition: 'Outside',
         lineStyle: { color: 'transparent' },
         majorTickLines: { color: 'transparent', height: 0 },
+        majorGridLines: { width: 0.5, color: '#e5e7eb' },
         crosshairTooltip: { enable: false }
     };
     public crosshair: Object = { enable: false };
@@ -92,7 +94,6 @@ export class LiveCandlestickComponent implements OnDestroy {
     private updateTimer: number | null = null;
     private updateIndex: number = 0;
     private isPageClosing: boolean = false;
-    private updateInstanceId: number = 0;
 
     constructor() {
         this.createInitialLocalData();
@@ -107,10 +108,6 @@ export class LiveCandlestickComponent implements OnDestroy {
     }
 
     public loaded(): void {
-        if (this.isPageClosing) {
-            return;
-        }
-
         this.startDynamicUpdates();
     }
 
@@ -118,7 +115,6 @@ export class LiveCandlestickComponent implements OnDestroy {
         if (!isFinite(value)) {
             return '—';
         }
-
         return Number(value).toFixed(2);
     }
 
@@ -126,15 +122,13 @@ export class LiveCandlestickComponent implements OnDestroy {
         if (!isFinite(value)) {
             return '—';
         }
-
         return Number(value).toFixed(4);
     }
 
     private updateMarketValues(candle: any, status: string): void {
-        if (!candle || this.isPageClosing) {
+        if (!candle) {
             return;
         }
-
         this.openValue = this.formatPrice(candle.open);
         this.highValue = this.formatPrice(candle.high);
         this.lowValue = this.formatPrice(candle.low);
@@ -158,9 +152,12 @@ export class LiveCandlestickComponent implements OnDestroy {
     private createHistoricalCandle(timestamp: number, openingPrice: number): object {
         const movement: number = this.randomBetween(-1.5, 1.5);
         const close: number = this.correctFloat(Math.max(1, openingPrice + movement));
-        const high: number = this.correctFloat(Math.max(openingPrice, close) + this.randomBetween(0.05, 0.7));
-        const low: number = this.correctFloat(Math.max(1, Math.min(openingPrice, close) - this.randomBetween(0.05, 0.7)));
-
+        const high: number = this.correctFloat(
+            Math.max(openingPrice, close) + this.randomBetween(0.05, 0.7)
+        );
+        const low: number = this.correctFloat(
+            Math.max(1, Math.min(openingPrice, close) - this.randomBetween(0.05, 0.7))
+        );
         return {
             x: new Date(timestamp),
             open: this.correctFloat(openingPrice),
@@ -175,78 +172,33 @@ export class LiveCandlestickComponent implements OnDestroy {
         const currentMinute: number = this.getCurrentMinute();
         const startingTime: number = currentMinute - (INITIAL_CANDLE_COUNT - 1) * ONE_MINUTE_MS;
         let price: number = INITIAL_PRICE;
-
         this.stockData = [];
-
         for (let index: number = 0; index < INITIAL_CANDLE_COUNT; index++) {
             const timestamp: number = startingTime + index * ONE_MINUTE_MS;
             const candle: object = this.createHistoricalCandle(timestamp, price);
-
             this.stockData.push(candle);
             price = (candle as any).close;
         }
     }
 
-    private isChartAvailable(): boolean {
-        const stockChart: any = this.stockChart;
-
-        if (this.isPageClosing || !stockChart || stockChart.isDestroyed) {
-            return false;
-        }
-
-        const element: HTMLElement | null = document.getElementById('liveCandlestickChart');
-
-        if (!element || !element.isConnected) {
-            return false;
-        }
-
-        const innerChart: any = stockChart.chart;
-
-        return !!innerChart && !innerChart.isDestroyed && !!innerChart.element && innerChart.element.isConnected;
-    }
-
     private getCandleSeries(): any {
-        if (!this.isChartAvailable()) {
-            return null;
+        const chart: any = this.stockChart;
+        if (chart && chart.series && chart.series.length &&
+            typeof chart.series[0].setData === 'function' &&
+            typeof chart.series[0].addPoint === 'function') {
+            return chart.series[0];
         }
-
-        try {
-            const chart: any = this.stockChart;
-            const innerChart: any = chart.chart;
-            const stockSeries: any = chart.series && chart.series.length ? chart.series[0] : null;
-
-            if (
-                stockSeries &&
-                stockSeries.chart &&
-                !stockSeries.chart.isDestroyed &&
-                typeof stockSeries.setData === 'function' &&
-                typeof stockSeries.addPoint === 'function'
-            ) {
-                return stockSeries;
-            }
-
-            const innerSeries: any = innerChart.series && innerChart.series.length ? innerChart.series[0] : null;
-
-            if (
-                innerSeries &&
-                innerSeries.chart &&
-                !innerSeries.chart.isDestroyed &&
-                typeof innerSeries.setData === 'function' &&
-                typeof innerSeries.addPoint === 'function'
-            ) {
-                return innerSeries;
-            }
-        } catch (error) {
-            return null;
+        if (chart && chart.chart && chart.chart.series && chart.chart.series.length &&
+            typeof chart.chart.series[0].setData === 'function' &&
+            typeof chart.chart.series[0].addPoint === 'function') {
+            return chart.chart.series[0];
         }
-
         return null;
     }
 
     private createUpdatedCandle(currentCandle: any): object {
         const movement: number = this.correctFloat((Math.random() - 0.5) * PRICE_MOVEMENT_MULTIPLIER);
         const newClose: number = this.correctFloat(Math.max(1, currentCandle.close + movement));
-
         return {
             x: currentCandle.x,
             open: currentCandle.open,
@@ -259,7 +211,6 @@ export class LiveCandlestickComponent implements OnDestroy {
 
     private createNewCandle(previousCandle: any): object {
         const openingPrice: number = previousCandle.close;
-
         return {
             x: new Date(previousCandle.x.getTime() + ONE_MINUTE_MS),
             open: openingPrice,
@@ -273,114 +224,63 @@ export class LiveCandlestickComponent implements OnDestroy {
     /**
      * Same timestamp as the last candle -> setData replaces the last point.
      */
-    private updateCurrentPoint(candle: object): boolean {
+    private updateCurrentPoint(candle: object): void {
         const series: any = this.getCandleSeries();
-
         if (!series) {
-            return false;
+            return;
         }
-
-        try {
-            series.setData(candle, UPDATE_ANIMATION_DURATION);
-            return true;
-        } catch (error) {
-            this.stopDynamicUpdates();
-            return false;
-        }
+        series.setData(candle, UPDATE_ANIMATION_DURATION);
     }
 
     /**
-     * New timestamp, one minute later -> addPoint appends a new candle.
+     * New timestamp (one minute later) -> addPoint appends a new candle.
      */
-    private addNewPoint(candle: object): boolean {
+    private addNewPoint(candle: object): void {
         const series: any = this.getCandleSeries();
-
         if (!series) {
-            return false;
+            return;
         }
-
-        try {
-            series.addPoint(candle, ADD_ANIMATION_DURATION);
-            return true;
-        } catch (error) {
-            this.stopDynamicUpdates();
-            return false;
-        }
+        series.addPoint(candle, ADD_ANIMATION_DURATION);
     }
 
-    private processDynamicUpdate(instanceId: number): void {
-        if (instanceId !== this.updateInstanceId || this.isPageClosing) {
+    private processDynamicUpdate(): void {
+        if (this.isPageClosing || !this.stockData.length) {
             return;
         }
-
-        if (!this.isChartAvailable()) {
-            this.stopDynamicUpdates();
-            return;
-        }
-
-        if (!this.stockData.length || !this.getCandleSeries()) {
-            return;
-        }
-
         const lastIndex: number = this.stockData.length - 1;
         const currentCandle: any = this.stockData[lastIndex];
-        const shouldAddNewCandle: boolean = this.updateIndex > 0 && this.updateIndex % UPDATES_PER_CANDLE === 0;
+        const shouldAddNewCandle: boolean =
+            this.updateIndex > 0 && this.updateIndex % UPDATES_PER_CANDLE === 0;
 
         if (shouldAddNewCandle) {
             const newCandle: object = this.createNewCandle(currentCandle);
-
-            if (!this.addNewPoint(newCandle)) {
-                return;
-            }
-
             this.stockData.push(newCandle);
+            this.addNewPoint(newCandle);
             this.updateMarketValues(newCandle as any, 'New simulated one-minute candle');
         } else {
             const updatedCandle: object = this.createUpdatedCandle(currentCandle);
-
-            if (!this.updateCurrentPoint(updatedCandle)) {
-                return;
-            }
-
             this.stockData[lastIndex] = updatedCandle;
+            this.updateCurrentPoint(updatedCandle);
             this.updateMarketValues(updatedCandle as any, 'Current candle updated');
         }
-
         this.updateIndex++;
     }
 
     private startDynamicUpdates(): void {
-        this.stopDynamicUpdates();
-
-        if (this.isPageClosing || !this.getCandleSeries()) {
+        if (this.updateTimer !== null) {
             return;
         }
-
-        const instanceId: number = ++this.updateInstanceId;
-
-        this.updateTimer = window.setInterval((): void => {
-            this.processDynamicUpdate(instanceId);
-        }, UPDATE_INTERVAL_MS);
+        this.updateTimer = window.setInterval(
+            () => this.processDynamicUpdate(),
+            UPDATE_INTERVAL_MS
+        );
     }
 
-    private stopDynamicUpdates(): void {
-        this.updateInstanceId++;
-
+    ngOnDestroy(): void {
+        this.isPageClosing = true;
         if (this.updateTimer !== null) {
             window.clearInterval(this.updateTimer);
             this.updateTimer = null;
         }
-    }
-
-    public ngOnDestroy(): void {
-        /*
-         * Stop the timer before Angular destroys the StockChart child
-         * component and clears the underlying Chart series references.
-         */
-        this.isPageClosing = true;
-        this.stopDynamicUpdates();
-
-        this.stockData = [];
-        this.updateIndex = 0;
     }
 }

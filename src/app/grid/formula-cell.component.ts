@@ -22,5 +22,5 @@ export class FormulaCellComponent implements OnInit {
 		this.editSettings = { allowEditing: true, mode: 'Cell' };
 		this.selectionSettings = { mode: 'Cell', cellSelectionMode: 'Box', type: 'Multiple' };
 		this.filterSettings = { type: 'CheckBox' };
-	}	
+	}
 }

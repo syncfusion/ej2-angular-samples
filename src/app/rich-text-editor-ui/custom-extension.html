@@ -1,0 +1,65 @@
+<div class="control-section">
+    <ejs-richtexteditor-ui
+        id="editor"
+        #editor
+        class="custom-extension-editor"
+        [value]="value"
+        valueFormat="html"
+        placeholder="Type something, then insert a chart."
+        [toolbarSettings]="tools"
+        [extensions]="extensions">
+    </ejs-richtexteditor-ui>
+</div>
+
+<div id="action-description">
+    <p>
+        This sample demonstrates how to extend the Rich Text Editor UI component
+        with a custom extension to render an interactive Syncfusion Chart within
+        the editor content. A column chart is displayed in the initial content,
+        and additional charts can be inserted using the Chart toolbar item.
+    </p>
+</div>
+
+<div id="description">
+    <p>
+        This sample demonstrates the integration of a Syncfusion Chart component
+        into the Rich Text Editor UI using a custom extension created with
+        <code>editorDefineExtension</code>.
+    </p>
+
+    <p>
+        The custom extension is implemented using the following configurations:
+    </p>
+
+    <ul>
+        <li>
+            <code>nodes</code> - Defines a custom chart block node with an
+            attribute to store the chart data.
+        </li>
+        <li>
+            <code>domSpecs</code> - Defines how the chart node is converted
+            to and parsed from HTML.
+        </li>
+        <li>
+            <code>nodeViews</code> - Renders the Syncfusion Chart component
+            within the editor using the stored chart data.
+        </li>
+    </ul>
+
+    <p>
+        Hover over the chart columns to view the corresponding revenue values.
+        Click the <b>Chart</b> toolbar item to insert an additional chart at
+        the current cursor position. The chart is rendered as a non-editable
+        block that can be removed as a single unit.
+    </p>
+</div>
+
+<style>
+    .custom-extension-editor .e-rte-chart {
+        display: block;
+        width: 100%;
+        max-width: 700px;
+        height: 320px;
+        margin: 16px auto;
+    }
+</style>

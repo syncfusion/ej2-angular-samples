@@ -50,9 +50,16 @@ export class ComplexHierarchicalTreeDiagramComponent {
             nodeModel.style = { fill: data['fillColor'], strokeWidth: 1, strokeColor: data['border'] };
         }
     };
+    private diagramCreated: boolean = false;
     public created(): void {
+        this.diagramCreated = true;
         this.diagram.fitToPage();
     };
+    public load(): void {
+        if (this.diagramCreated) {
+            this.diagram.fitToPage();
+        }
+    }
     //Sets the default values of connectors
     public connectorDefaults(connector: ConnectorModel): void {
         connector.type = 'Orthogonal';

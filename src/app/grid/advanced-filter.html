@@ -1,7 +1,7 @@
 <div class="control-section">
     <div>
         <ejs-grid #grid id='AdvancedFilter' [dataSource]='data' [allowAdvancedFiltering]='true' [allowSorting]='true' [enableVirtualization]='true' [pageSettings]='pageSettings' [advancedFilterSettings]='advancedFilterSettings' height='400' rowHeight='45' [editSettings]='editSettings' [toolbar]='toolbar' (load)='onLoad($event)'
-            (actionBegin)="actionBegin($event)">
+            [allowExcelExport]='true' [allowPdfExport]='true' (actionBegin)="actionBegin($event)">
             <e-columns>
                 <e-column field='TicketID' headerText='Ticket ID' textAlign='Right' width='120' isPrimaryKey='true'></e-column>
                 <e-column field='Title' headerText='Title' width='260' [allowEditing]='false'></e-column>
@@ -23,7 +23,7 @@
         In this demo, the Advanced Filter dialog is opened from the toolbar by enabling the <code>allowAdvancedFiltering</code> property and adding <code>AdvancedFilter</code> to the toolbar items. The Query Builder interface allows users to filter records by defining conditions and rule groups, which are applied to the grid when the "Apply" action is performed.
     </p>
 
-    <p><strong>Injecting Module:</strong></p>
+    <p style="font-weight: 500">Injecting Module:</p>
     <p>
         Grid component features are segregated into individual feature-wise modules. To use the Advanced Filter feature, inject the <code>AdvancedFilterService</code> into the <code>providers</code> section.
     </p>

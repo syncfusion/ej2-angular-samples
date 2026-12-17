@@ -5,7 +5,7 @@ import { SBActionDescriptionComponent } from '../common/adp.component';
 import { CarouselModule, CarouselComponent } from '@syncfusion/ej2-angular-navigations';
 import { DropDownButton } from '@syncfusion/ej2-angular-splitbuttons';
 import { defaultPromptResponseData, defaultSuggestions } from './promptResponseData';
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 
 @Component({
     selector: 'control-content',
@@ -40,7 +40,7 @@ export class AIAssistTemplateComponent {
 
     public suggestion: string[] = defaultSuggestions;
 
-    public promptSuggestionsHeader: string = 'Hello! Ask Questions, to better understand how your prompt interacts with AI AssistView!';
+    // public promptSuggestionsHeader: string = 'Hello! Ask Questions, to better understand how your prompt interacts with AI AssistView!';
 
     public toolbarSettings: ToolbarSettingsModel = {
         items: [
@@ -58,11 +58,6 @@ export class AIAssistTemplateComponent {
             iconCss: 'e-icons e-user',
             cssClass: 'e-caret-hide',
         }, '#ddMenu');
-        var proxy = this;
-        setTimeout(function() {
-            proxy.carouselObj.element.addEventListener('click', proxy.handleAction);
-            proxy.carouselObj.element.addEventListener('touchstart', proxy.handleAction);
-        });
     };
 
     public buttonsVisibility: string = 'Visible';
@@ -92,7 +87,11 @@ export class AIAssistTemplateComponent {
     public promptRequest = async (args: PromptRequestEventArgs) => {
         this.abortController = new AbortController();
         var foundPrompt = this.prompts.find((promptObj) => promptObj.prompt === args.prompt);
-        var response = foundPrompt ? foundPrompt.response : await getAIResponse(args as any, this.abortController);
+        const result: any = foundPrompt ? null : await getOpenAIModelAssistview(args as any, this.abortController);
+        if (!foundPrompt && !result) {
+            return;
+        }
+        const response = foundPrompt ? foundPrompt.response : result.response;
         this.templateAiAssistView.addPromptResponse(response);
         this.templateAiAssistView.promptSuggestions = foundPrompt?.suggestions as string[] || this.suggestion;
     };

@@ -24,9 +24,11 @@
             <ng-template #content>
                 <ejs-richtexteditor-ui
                     #editor
+                    height="166px"
                     id="dialogEditor"
                     placeholder="Write your message..."
-                    [toolbarSettings]="toolbarSettings">
+                    [toolbarSettings]="toolbarSettings"
+                    [dialogSettings]="dialogSettings" [extensions]='extensions'>
                 </ejs-richtexteditor-ui>
             </ng-template>
         </ejs-dialog>
@@ -34,25 +36,27 @@
 </div>
 
 <div id="action-description">
-    <p>
-        This sample demonstrates how to render the Rich Text Editor UI component
-        inside a Dialog component for composing messages or content.
-    </p>
+    <p>This sample demonstrates how to render the Rich Text Editor UI component inside a Dialog component for composing messages or content.</p>
 </div>
 
 <div id="description">
-    <p>
-        The Rich Text Editor UI is integrated with the Syncfusion Dialog component
-        to create a message composer. Click the "Open Editor" button to launch the
-        dialog with the RTE.
-    </p>
+    <p>The Rich Text Editor UI is integrated with the Syncfusion Dialog component to create a message composer. Click the "Open Editor" button to launch the dialog with the RTE. Users can compose formatted content using the toolbar and send or cancel their message. The editor automatically initializes when the dialog opens and clears when closed.</p>
+    <p>Because the editor is hosted inside the Dialog, the built-in editor dialogs need to be stacked above the host
+        Dialog so that they are not hidden behind it.</p>
     <ul>
-        <li><code>Dialog</code> — Centers itself within the
-            <code>.sample-container</code>.</li>
-        <li> <code>Rich Text Editor UI</code> — Rendered inside the Dialog content.</li>
-        <li><code>Send</code> — Reads the editor content, displays the message,
-            clears the editor, and closes the dialog.</li>
-        <li><code>Cancel</code> — Clears the editor and closes the dialog.</li>
+        <li>
+            <code>dialogSettings.modalMode</code> - Set to <code>ModalMode.Auto</code> to use the component default
+            (modal on mobile devices, non-modal on desktop devices). This allows the built-in dialogs to be hosted
+            on the editor container on desktop, while still using a modal block on touch devices.
+        </li>
+        <li>
+            <code>dialogSettings.target</code> - Set to <code>'body'</code> to host the built-in dialogs on
+            <code>document.body</code> instead of inside the editor container.
+        </li>
+        <li>
+            <code>dialogSettings.zIndex</code> - Set to a value higher than the z-index of the host Dialog, so that the
+            built-in dialogs are rendered in front of it.
+        </li>
     </ul>
 </div>
 

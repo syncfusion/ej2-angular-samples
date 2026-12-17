@@ -1,0 +1,86 @@
+        <div class="col-md-8 control-section">
+            <div id="wgl-shell" class="wgl-shell">
+                <dl class="wgl-kpis">
+                    <div class="wgl-kpi wgl-kpi-accent">
+                        <dt>Render time</dt>
+                        <dd id="wgl-time">…</dd>
+                        <p id="wgl-renderer" class="wgl-note" role="status" aria-live="polite">Waiting for chart</p>
+                    </div>
+                    <div class="wgl-kpi">
+                        <dt>Points</dt>
+                        <dd id="wgl-points">–</dd>
+                        <p id="wgl-points-note" class="wgl-note"></p>
+                    </div>
+                </dl>
+                <p class="wgl-meta">
+                    <span id="wgl-progress" class="wgl-progress"></span>
+                </p>
+                <div id="container"></div>
+            </div>
+        </div>
+        <div class="col-md-4 property-section">
+            <div class="property-panel-section">
+                <div class="property-panel-header">Properties</div>
+                <div class="property-panel-content">
+                <table id="property" title="Properties" style="width: 100%">
+                    <tr style="height: 50px">
+                        <td style="width: 50%">
+                            <div id="wgl-points-label">Points Per Series:</div>
+                        </td>
+                        <td style="width: 50%">
+                            <select id="wgl-points-select" aria-labelledby="wgl-points-label">
+                                <option value="100000">100K</option>
+                                <option value="500000">500K</option>
+                                <option value="1000000">1M</option>
+                                <option value="5000000">5M</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr style="height: 50px">
+                        <td style="width: 50%">
+                            <div id="wgl-type-label">Series Type:</div>
+                        </td>
+                        <td style="width: 50%">
+                            <select id="wgl-type-select" aria-labelledby="wgl-type-label">
+                                <option value="Scatter">Scatter</option>
+                                <option value="Line">Line</option>
+                                <option value="Area">Area</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr style="height: 50px">
+                        <td style="width: 50%">
+                            <div id="wgl-count-label">Series Count:</div>
+                        </td>
+                        <td style="width: 50%">
+                            <select id="wgl-count-select" aria-labelledby="wgl-count-label">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="5" selected>5</option>
+                            </select>
+                        </td>
+                    </tr>
+                </table>
+                </div>
+            </div>
+        </div>
+    <div id="action-description">
+        <p>
+            This Angular Chart example uses WebGL boosted rendering to draw up to 25 million points: five drivetrain accelerometer channels of up to 5 million samples each.
+        </p>
+    </div>
+    <div id="description">
+        <p>
+            Set <code>boostSettings.enable</code> to <code>true</code> and the series above <code>boostThreshold</code> are drawn on the GPU from typed arrays. Use <b>Points per series</b>, <b>Series type</b> and <b>Series count</b> to compare Line, Area and Scatter at different data sizes. The counters show the render time, the total points and the time spent generating the data.
+        </p>
+        <p style="font-weight: 500"><b>Injecting Module</b></p>
+        <p>
+            Chart component features are segregated into individual feature-wise modules. To use WebGL rendering, inject the <code>Boost</code> module using the <code>Chart.Inject(Boost)</code> method.
+        </p>
+        <p>
+            More information on rendering large data can be found in this
+            <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/chart/performance-optimization" aria-label="Navigate to the documentation for performance optimization in Angular Chart control">documentation section</a>.
+        </p>
+    </div>
+

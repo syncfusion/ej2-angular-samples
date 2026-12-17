@@ -1,0 +1,15 @@
+.agent-modes-aiassistview {
+    height: 620px;
+    width: 70vw;
+    margin: 0 auto;
+}
+
+.agent-modes-aiassistview .banner-content .e-agent:before {
+    font-size: 35px;
+}
+
+@media only screen and (max-width: 750px) {
+    .agent-modes-aiassistview {
+        width: 100%;
+    }
+}

@@ -59,26 +59,26 @@ export class BulletChartDefaultComponent {
 
     public margin1: MarginModel = {
         left: Browser.isDevice ? 10 : 62,
-        right: Browser.isDevice ? 10: 19
+        right: Browser.isDevice ? 25 : 19
     };
 
     public margin2: MarginModel = {
         left: Browser.isDevice ? 10 : 85,
-        right: Browser.isDevice ? 10: 19
+        right: Browser.isDevice ? 25 : 19
     };
 
     public margin3: MarginModel = {
         left: Browser.isDevice ? 10 : 16,
-        right: Browser.isDevice ? 10: 19
+        right: Browser.isDevice ? 25 : 19
     };
 
     public margin4: MarginModel = {
         left: Browser.isDevice ? 10 : 10,
-        right: Browser.isDevice ? 10: 19
+        right: Browser.isDevice ? 25 : 19
     };
 
     public margin5: MarginModel = {
         left: Browser.isDevice ? 10 : 3,
-        right: Browser.isDevice ? 10: 19
+        right: Browser.isDevice ? 25 : 19
     };
 }

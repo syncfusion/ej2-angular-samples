@@ -1,0 +1,45 @@
+.primitive-conversation-manager {
+    width: 60vw;
+    margin: 0 auto;
+}
+.primitive-conversation-manager .e-conversationmanager-file {
+    display: none;
+}
+.primitive-conversation-manager .demo-shell {
+    position: relative;
+    height: 560px;
+    overflow: hidden;
+    border: 1px solid #d1d1d1;
+}
+.primitive-conversation-manager .e-main-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+}
+.primitive-conversation-manager .demo-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.primitive-conversation-manager .demo-chat {
+    flex: 1 1 auto;
+    overflow: auto;
+    border: 1px solid #d1d1d1;
+    border-radius: 8px;
+    padding: 12px;
+}
+.primitive-conversation-manager .demo-chat h5 {
+    margin: 0 0 8px;
+    font-weight: 700;
+}
+.primitive-conversation-manager .demo-chat p {
+    margin: 0 0 8px;
+}
+.primitive-conversation-manager .demo-chat ul {
+    margin: 0;
+    padding-left: 20px;
+    list-style: disc;
+}

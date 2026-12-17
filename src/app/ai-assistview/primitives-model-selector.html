@@ -1,0 +1,21 @@
+<div class="col-lg-12 control-section">
+    <div class="primitive-model-selector">
+        <section class="demo-section">
+            <h4>Model selector in a composer</h4>
+            <div class="demo-composer">
+                <textarea #prompt id="prompt" rows="3" placeholder="Ask anything" aria-label="Message"></textarea>
+                <div class="demo-composer-footer">
+                    <div id="model" #model></div>
+                    <button type="button" class="e-btn" id="send" (click)="onSend()">Send</button>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates the Model Selector primitive, a dropdown trigger for choosing the model and thinking level in a chat composer.</p>
+</div>
+<div id="description">
+    <p>In this example, the <code>ModelSelectorPrimitive</code> lists models with a short <code>info</code> line and per-model <code>thinkingLevels</code>, and the application owns <code>value</code>. Choose a model and thinking level, type a message and select Send.</p>
+</div>

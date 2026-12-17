@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild} from '@angular/core';
 import { contextMenuData, editingResources } from './data';
-import { GanttComponent, ContextMenuOpenEventArgs, ContextMenuClickEventArgs, IGanttData, GanttModule, EditService, ContextMenuService, DayMarkersService, ToolbarService, ResizeService, SelectionService, SortService } from '@syncfusion/ej2-angular-gantt';
+import { GanttComponent, ContextMenuOpenEventArgs, ContextMenuClickEventArgs, IGanttData, GanttModule, EditService, ContextMenuService, DayMarkersService, ToolbarService, ResizeService, SelectionService, SortService, NotesEditorService } from '@syncfusion/ej2-angular-gantt';
 import { SBDescriptionComponent } from '../common/dp.component';
 import { SBActionDescriptionComponent } from '../common/adp.component';
 
@@ -8,7 +8,7 @@ import { SBActionDescriptionComponent } from '../common/adp.component';
     selector: 'ej2-ganttcontextmenu',
     templateUrl: 'context-menu.html',
     standalone: true,
-    providers: [EditService, ToolbarService, ContextMenuService, DayMarkersService, SortService, ResizeService, SelectionService],
+    providers: [EditService, ToolbarService, ContextMenuService, DayMarkersService, SortService, ResizeService, SelectionService, NotesEditorService],
     imports: [SBActionDescriptionComponent, GanttModule, SBDescriptionComponent]
 })
 export class GanttContextMenuComponent implements OnInit {
@@ -40,6 +40,7 @@ export class GanttContextMenuComponent implements OnInit {
             progress: 'Progress',
             dependency: 'Predecessor',
             parentID: 'ParentId',
+            notes: 'info',
             resourceInfo: 'resources'
         };
         this.resourceFields = {

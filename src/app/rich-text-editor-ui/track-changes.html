@@ -1,0 +1,22 @@
+<div class="control-section">
+    <div class="sample-container">
+        <div class="default-section">
+            <div class="tc-options">
+                <label for="user">User</label>
+                <ejs-dropdownlist id="user" [dataSource]="agents" [fields]="userFields" [value]="'selma-rose'" [valueTemplate]="userTemplate" [itemTemplate]="userTemplate" [width]="240" (change)="onUserChange($event)"></ejs-dropdownlist>
+                <ejs-checkbox id="readonly" label="Read-only" [checked]="false" (change)="onReadOnlyChange($event)"></ejs-checkbox>
+                <ejs-checkbox id="reviewer" label="Can discard changes" [checked]="true" (change)="onReviewerChange($event)"></ejs-checkbox>
+            </div>
+            <ejs-richtexteditor-ui *ngIf="showEditor" id="editor" #editor [value]="value" [height]="560" [mentionSettings]="mentionSettings" [trackChangesSettings]="trackChangesSettings" [extensions]="extensions" [toolbarSettings]="toolbarSettings" (beforeSidebarOpen)="onBeforeSidebarOpen($event)" (beforeSidebarClose)="onBeforeSidebarClose($event)" (commandExecuted)="onCommandExecuted($event)"></ejs-richtexteditor-ui>
+        </div>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates how to review tracked changes in the Rich Text Editor UI component. The editor opens with pending insertions, deletions, replacements, formatting, alignment and block changes by three authors.</p>
+</div>
+
+<div id="description">
+    <p>The Modern Rich Text Editor records edits as Track Changes when the <code>trackChangesExtension</code> is loaded. Use the <b>TrackChanges</b> toolbar item to turn tracking on or off, accept or discard all changes, or only selected suggestions, or open and close the Changes panel with <b>View Changes</b>. Each change card lists its author, type and description, and provides Accept and Discard actions.</p>
+    <p>The <code>trackChangesSettings.user</code> property identifies the current author. Choose an author in the <b>User</b> dropdown to switch to that author. Tracking on or off, the pending changes with their original authors, and the open or closed Changes panel are kept, and new edits are recorded under the selected author. The <b>Read-only</b> option locks the document, and <b>Can discard changes</b> controls whether reviewers can discard changes.</p>
+</div>

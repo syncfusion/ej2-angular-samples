@@ -1,0 +1,28 @@
+<div id="action-description">
+    <p>This sample demonstrates how to compare three planned baselines with the current task schedule in a product launch project.</p>
+</div>
+<div class="control-section">
+    <div class="multiple-baseline-toolbar" aria-label="Baseline controls">
+        <button ejs-dropdownbutton id="setBaselineButton" content="Set Baseline" [items]="setBaselineItems" (select)="setBaseline($event)"></button>
+        <label for="showBaselineButton">Show Baseline</label>
+        <ejs-multiselect id="showBaselineButton" [dataSource]="showBaselineData" [fields]="showBaselineFields" [(value)]="visibleBaselines"
+            mode="CheckBox" [showDropDownIcon]="true" [showClearButton]="false" placeholder="Show Baseline" width="185px"
+            (change)="showBaselineChange($event)">
+        </ejs-multiselect>
+        <label for="renderBaselineSwitch">Render Baselines</label>
+        <ejs-switch id="renderBaselineSwitch" [checked]="true" (change)="renderBaselineChange($event)"></ejs-switch>
+    </div>
+    <ejs-gantt id="MultipleBaseline" #gantt height="550px" [rowHeight]="46" [taskbarHeight]="24" [dataSource]="data" [taskFields]="taskSettings"
+        [renderBaseline]="true" [columns]="columns" [treeColumnIndex]="1" [splitterSettings]="splitterSettings"
+        [allowSelection]="true" [allowResizing]="true" [includeWeekend]="true"
+        [projectStartDate]="projectStartDate" [projectEndDate]="projectEndDate">
+    </ejs-gantt>
+</div>
+<div id="description">
+    <p>The Gantt Chart supports multiple baselines, enabling comparison of different planned schedules with the current task timeline. In this sample, Baseline 1, Baseline 2, and Baseline 3 are mapped using the <code>baselineStartDate1</code>, <code>baselineStartDate2</code>, and <code>baselineStartDate3</code> task fields, along with their corresponding baseline end-date fields. This helps track schedule changes and evaluate project progress against multiple planned timelines.</p>
+    <p>The <code>setBaseline</code> method captures the current task schedule and stores it as Baseline 1, Baseline 2, or Baseline 3 for schedule comparison and tracking purposes. The <code>showBaseline</code> method allows you to display or hide individual baseline timelines in the Gantt Chart. The <code><a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/gantt/#renderbaseline">renderBaseline</a></code> property enables or disables the rendering of all baselines in the Gantt Chart.</p>
+    <p>Multiple baselines are useful for analyzing schedule deviations, comparing project revisions, and measuring actual progress against different planning stages throughout the project lifecycle.</p>
+    <p>Gantt component features are segregated into individual feature-wise modules. To use selection support, inject the <code>SelectionService</code> into the <code>&#64;NgModule.providers</code> section.</p>
+    <p>More information on the Essential<sup>®</sup> Angular Gantt Chart can be found in this <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/gantt/baseline">baseline</a> documentation section.</p>
+    <p>Looking for the full Angular Gantt Chart component overview, features, pricing, and documentation? Visit the <a target="_blank" href="https://www.syncfusion.com/angular-components/angular-gantt-chart">Angular Gantt Chart</a> page.</p>
+</div>

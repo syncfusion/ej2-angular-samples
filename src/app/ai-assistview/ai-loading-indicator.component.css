@@ -13,17 +13,8 @@
 }
 @media only screen and (max-width: 850px) {
     .loading-indicator-aiassistview {
-        width: 80%;
+        width: 100%;
     }
-}
-/* Banner styling */
-.loading-indicator-aiassistview .banner-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
-    align-items: center;
-    height: 330px;
 }
 .loading-indicator-aiassistview .banner-content .e-assistview-icon:before {
     font-size: 35px;

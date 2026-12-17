@@ -1,6 +1,6 @@
 import { Component, ViewChild, ViewEncapsulation, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AIAssistViewModule, AIAssistViewComponent, PromptRequestEventArgs, AttachmentSettingsModel, SpeechToTextSettingsModel, FooterToolbarSettingsModel } from '@syncfusion/ej2-angular-interactive-chat';
+import { AIAssistViewModule, AIAssistViewComponent, PromptRequestEventArgs, AttachmentSettingsModel, SpeechToTextSettingsModel } from '@syncfusion/ej2-angular-interactive-chat';
 import { ButtonModule } from '@syncfusion/ej2-angular-buttons';
 import { DropDownButtonModule, DropDownButton, MenuEventArgs, ItemModel } from '@syncfusion/ej2-angular-splitbuttons';
 import { defaultPromptResponseData } from './promptResponseData';
@@ -36,23 +36,6 @@ export class AIAssistGeminiCloneComponent {
   };
   public speechToTextSettings: SpeechToTextSettingsModel = { enable: true };
   public promptPlaceholder: string = 'Ask Gemini';
-  public footerToolbarSettings: FooterToolbarSettingsModel = {
-            toolbarPosition: 'Bottom',
-            items: [
-                {
-                    iconCss: 'e-icons e-assist-attachment-icon',
-                    align: 'Left'
-                },
-                {
-                    align: 'Right',
-                    template: '<button id="custombtn">Fast</button>'
-                },
-                {
-                    iconCss: 'e-icons e-assist-speech-to-text',
-                    align: 'Right'
-                }
-            ]
-        };
   private abortController?: AbortController;
 
   public promptRequest = async (args: PromptRequestEventArgs): Promise<void> => {
@@ -72,9 +55,9 @@ export class AIAssistGeminiCloneComponent {
     const sendBtn = (this.geminiAIAssistView.element.querySelector('.e-assist-send') as any)?.parentElement;
     const audioBtn = this.geminiAIAssistView.element.querySelector('.e-assistview-speech-to-text') as HTMLElement;
 
-    const hasPrompt =
-      this.geminiAIAssistView.prompt &&
-      this.geminiAIAssistView.prompt.replace(/<br\s*\/?>/gi, '').replace(/&nbsp;/gi, '').replace(/\s+/g, '').trim();
+    const hasPrompt = false;
+    // this.geminiAIAssistView.prompt &&
+    //   this.geminiAIAssistView.prompt.replace(/<br\s*\/?>/gi, '').replace(/&nbsp;/gi, '').replace(/\s+/g, '').trim();
 
     if (hasPrompt) {
       if (sendBtn) (sendBtn as any).style.display = 'block';
@@ -134,7 +117,7 @@ export class AIAssistGeminiCloneComponent {
         btnObj.dataBind();
       }
     });
-    btnObj.appendTo('#custombtn');
+    // btnObj.appendTo('#custombtn');
 
     this.toggleButtons();
 }

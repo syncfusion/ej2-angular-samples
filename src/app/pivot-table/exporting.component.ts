@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewEncapsulation, ViewChild } from '@angular/core';
-import { IDataOptions, PivotView, FieldListService, IDataSet, PivotViewModule, ExcelExportService, ConditionalFormattingService, ExcelExportProperties, PdfExportProperties, PDFExportService} from '@syncfusion/ej2-angular-pivotview';
+import { IDataOptions, PivotView, FieldListService, IDataSet, PivotViewModule, ExcelExportService, ConditionalFormattingService, ExcelExportProperties, PdfExportProperties, PDFExportService, HtmlExportService, ToolbarService, ImageExportType, ToolbarItems, ExportCompleteEventArgs } from '@syncfusion/ej2-angular-pivotview';
 import { DropDownListComponent, DropDownListModule} from '@syncfusion/ej2-angular-dropdowns';
 import { GridSettings } from '@syncfusion/ej2-pivotview/src/pivotview/model/gridsettings';
 import { enableRipple } from '@syncfusion/ej2-base';
@@ -19,7 +19,7 @@ let Pivot_Data: IDataSet[] = require('./Pivot_Data.json');
     templateUrl: 'exporting.html',
     encapsulation: ViewEncapsulation.None,
     styleUrls: ['exporting.css'],
-    providers: [FieldListService, ExcelExportService, ConditionalFormattingService, PDFExportService],
+    providers: [FieldListService, ExcelExportService, ConditionalFormattingService, PDFExportService, HtmlExportService, ToolbarService],
     standalone: true,
     imports: [PivotViewModule, SBActionDescriptionComponent, SBDescriptionComponent, DropDownListModule, ButtonModule]
 })
@@ -30,7 +30,11 @@ export class ExportingComponent implements OnInit {
     public options: { [key: string]: Object }[] = [
         { value: 'pdf', text: 'PDF' },
         { value: 'excel', text: 'Excel' },
-        { value: 'csv', text: 'CSV' }
+        { value: 'csv', text: 'CSV' },
+        { value: 'html', text: 'HTML' },
+        { value: 'png', text: 'PNG' },
+        { value: 'jpeg', text: 'JPEG' },
+        { value: 'svg', text: 'SVG' }
     ];
     public today: string = new Date().toLocaleDateString('en-US', {
         month: 'short',
@@ -45,13 +49,19 @@ export class ExportingComponent implements OnInit {
     @ViewChild('exporttype')
     public exportType: DropDownListComponent;
 
+    public toolbarOptions: ToolbarItems[] = ['Export', 'FieldList'] as ToolbarItems[];
+
+    onExportComplete(args: ExportCompleteEventArgs): void {
+        console.log('Export completed: ' + args.type);
+    }
+
     ngOnInit(): void {
         this.gridSettings = {
             columnWidth: 140
         } as GridSettings;
 
         document.getElementById('export').onclick = () => {
-            if (this.exportType.value === 'Excel') {
+            if (this.exportType.value.toString().toLowerCase() === 'excel') {
                 let excelExportProperties: ExcelExportProperties = {
                     header: {
                         headerRows: 4,
@@ -69,8 +79,12 @@ export class ExportingComponent implements OnInit {
                     }
                 };
                 this.pivotObj.excelExport(excelExportProperties);
-            } else if (this.exportType.value === 'CSV') {
+            } else if (this.exportType.value.toString().toLowerCase() === 'csv') {
                 this.pivotObj.csvExport();
+            } else if (this.exportType.value.toString().toLowerCase() === 'html') {
+                this.pivotObj.exportToHTML();
+            } else if (['png', 'jpeg', 'svg'].indexOf(this.exportType.value as string) > -1) {
+                this.pivotObj.exportToImage((this.exportType.value as string).toUpperCase() as ImageExportType);
             } else {
                 let pdfExportProperties: PdfExportProperties = {
                     header: {

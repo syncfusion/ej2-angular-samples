@@ -1,18 +1,20 @@
 <div class="control-section">
     <div class="thinking-aiassistview">
-        <div id="aiAssistView" 
-            ejs-aiassistview 
+        <div id="aiAssistView">
+        <ejs-aiassistview
             #thinkingAIAssistView
             [bannerTemplate]="bannerTemplate"
             [promptSuggestions]="promptSuggestions"
-            (promptRequest)="promptRequest($event)">
+            [provider]="provider"
+            [showToolCalls]="showToolCalls" [showConversationHistory]="true">
             <ng-template #bannerTemplate>
                 <div class="banner-content">
                     <div class="e-icons e-brain"></div>
-                    <h3>💭 Thinking Support</h3>
-                    <i>Break down complex problems and think through decisions.</i>
+                    <h3>Chain of Thoughts</h3>
+                    <p>Ask a decision question to see the assistant reason through each step before answering.</p>
                 </div>
             </ng-template>
+        </ejs-aiassistview>
         </div>
     </div>
 </div>
@@ -21,5 +23,5 @@
     <p>This sample demonstrates the thinking support of the AI AssistView control.</p>
 </div>
 <div id="description">
-    <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview/#bannertemplate">bannerTemplate</a> customizes the banner content, and the <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview/#promptsuggestions">promptSuggestions</a> provides AI prompt suggestions. The <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview/#promptrequest">promptRequest</a> handles prompt requests with a multi-step thinking process that demonstrates progressive AI reasoning through thinking blocks with collapsible stages.</p>
+    <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview/#bannertemplate">bannerTemplate</a> customizes the banner content, and the <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview/#promptsuggestions">promptSuggestions</a> provides AI prompt suggestions. An <code>OpenAIProvider</code> supplies model responses, and <code>showToolCalls</code> enables tool-call display. Manual thinking blocks and <code>promptRequest</code> are no longer used.</p>
 </div>

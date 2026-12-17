@@ -1,27 +1,120 @@
-<div id="action-description">
-    <p>
-        This sample shows the gold medal count scored by each country at the summer olympics 2024 games using smart labels on the chart.
-    </p>
-</div>
-<div class="control-section">
-    <div>
-        <ejs-accumulationchart id='container' style='display:block; width: 92%' [legendSettings]="legendSettings" [tooltip]="tooltip" [title]="title" [subTitle]="subTitle" [enableSmartLabels]='true' (load)='onLoad($event)' [enableBorderOnMouseMove]='false'>
-            <e-accumulation-series-collection>
-                <e-accumulation-series name='RIO' [dataSource]='data' xName='x' yName='y' [startAngle]="startAngle" [radius]="radius" innerRadius="0%"  [dataLabel]="dataLabel"> </e-accumulation-series>
-            </e-accumulation-series-collection>
-        </ejs-accumulationchart>
+<div class="col-lg-8 control-section sb-property-border">
+    <div class="sdl-shell">
+<div id="container">
+            <ejs-accumulationchart #pie id="sdl-pie" [height]="compact ? '440px' : '540px'" [title]="title" [subTitle]="subTitle"
+                [titleStyle]="titleStyle" [subTitleStyle]="subTitleStyle"
+                 [enableSmartLabels]="true" [enableBorderOnMouseMove]="false"
+                [legendSettings]="legendSettings" [tooltip]="tooltip" [accessibility]="accessibility"
+                (resized)="resized($event)" (pointRender)="pointRender($event)" (load)="load($event)" (textRender)="textRender($event)" (tooltipRender)="tooltipRender($event)">
+                <e-accumulation-series-collection>
+                    <e-accumulation-series type="Pie" [dataSource]="points" xName="x" yName="y" name="GDP" [startAngle]="30"
+                        [radius]="narrow ? '40%' : '66%'" groupMode="Point" [groupTo]="groupTo" legendShape="Circle"
+                        [border]="border" [animation]="animation" [dataLabel]="dataLabel">
+                    </e-accumulation-series>
+                </e-accumulation-series-collection>
+            </ejs-accumulationchart>
+        </div>
     </div>
 </div>
+<div class="col-lg-4 property-section">
+    <div class="property-panel-section">
+        <div class="property-panel-header">Properties</div>
+        <div class="property-panel-content">
+            <table id="property" class="property-panel-table" title="Properties" style="width: 100%">
+                <tr style="height: 50px">
+                    <td style="width: 55%"><div id="sdl-smart-label">Smart Labels</div></td>
+                    <td style="width: 45%"><ejs-switch id="sdl-smart" [checked]="true" (change)="smartChange($event)" aria-labelledby="sdl-smart-label"></ejs-switch></td>
+                </tr>
+                <tr style="height: 60px">
+                    <td style="width: 55%"><div id="sdl-count-label">Slices Before Others <span id="sdl-count-value">{{ countText }}</span></div></td>
+                    <td style="width: 45%">
+                        <input type="range" id="sdl-count"
+                            min="10" [max]="countMax" step="10" [value]="slices"
+                            (touchmove)="countChange($event)" (change)="countChange($event)"
+                            autocomplete="off" style="width:100%" aria-label="Count">
+                    </td>
+                </tr>
+                <tr style="height: 50px">
+                    <td style="width: 55%"><div id="sdl-overflow-label">Long Labels</div></td>
+                    <td style="width: 45%">
+                        <ejs-dropdownlist id="sdl-overflow" width="100%" [dataSource]="overflowList" [fields]="listFields" value="Ellipsis" (change)="overflowChange($event)"></ejs-dropdownlist>
+                    </td>
+                </tr>
+                <tr style="height: 60px">
+                    <td style="width: 55%"><div id="sdl-width-label">Maximum Label Width (px)</div></td>
+                    <td style="width: 45%">
+                        <input type="range" id="sdl-width"
+                            min="50" max="160" step="10" [value]="narrow ? 65 : 100"
+                            (touchmove)="widthChange($event)" (change)="widthChange($event)"
+                            autocomplete="off" style="width:100%" aria-label="Width">
+                    </td>
+                </tr>
+                <tr style="height: 50px">
+                    <td style="width: 55%"><div id="sdl-connector-label">Connector</div></td>
+                    <td style="width: 45%">
+                        <ejs-dropdownlist id="sdl-connector" width="100%" [dataSource]="connectorList" [fields]="listFields" value="Line" (change)="connectorChange($event)"></ejs-dropdownlist>
+                    </td>
+                </tr>
+                <tr style="height: 50px">
+                    <td style="width: 55%"><div id="sdl-text-label">Label Text</div></td>
+                    <td style="width: 45%">
+                        <ejs-dropdownlist id="sdl-text" width="100%" [dataSource]="textList" [fields]="textFields" value="name" (change)="textChange($event)"></ejs-dropdownlist>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+<div id="action-description">
+    <p>
+        This sample breaks down world GDP by economy using the latest World Bank figures. It demonstrates how smart data
+        labels in the Accumulation Chart keep a crowded pie readable with outside placement, connectors and trimmed or
+        wrapped text.
+    </p>
+</div>
 <div id="description">
-    <p> In this example, you can see how the labels can be arranged smartly without overlapping. You can use the <code>EnableSmartLabels</code> property to enable or disable the support.</p>
-    <p><code>Tooltips</code> are enabled in this example, to see the tooltip in action, hover a point or tap on a point in
-    touch enabled devices.</p>
-    <p style="font-weight: 500"> Injecting Module </p>
-    <p> Accumulation chart component features are segregated into individual feature-wise modules. To use DataLabel, we need to inject <code>AccumulationDataLabel</code> into the <code>&#64;NgModule.providers</code> section.</p>
-    <p>More information on the smart labels can be found in this <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/accumulation-chart/data-label/#smart-labels" aria-label="Navigate to the documentation for Smart Labels in Angular Accumulation Chart component">documentation section</a>.</p>
+    <p>
+        In this example, about two hundred economies share one pie, and most slices are only a few pixels wide. With
+        <code>enableSmartLabels</code> turned on, the chart arranges outside labels into columns on each side of the pie
+        and hides any label that cannot be placed without overlapping another. Turn the <b>Smart Labels</b> switch off to
+        compare the result.
+    </p>
+    <p>
+        Labels are placed with <code>dataLabel.position</code> set to <code>Outside</code> and joined to their slices
+        through <code>connectorStyle</code>, whose <code>type</code> can be <code>Line</code> or <code>Curve</code>.
+        <code>maxWidth</code> limits label width, <code>textOverflow</code> trims long names with an ellipsis or clips
+        them, and <code>textWrap</code> breaks them across lines. Series grouping through <code>groupMode</code> and
+        <code>groupTo</code> combines the smallest economies into an Others slice. The <code>textRender</code> event adds
+        the share to each label.
+    </p>
+    <p>
+        GDP figures come from the World Bank (CC BY 4.0). Hover over or tap a slice to see its value, share and rank.
+    </p>
+    <p style="font-weight: 500"><b>Injecting Module</b></p>
+    <p>
+        Accumulation chart component features are segregated into individual feature-wise modules. To use data labels,
+        inject <code>AccumulationDataLabel</code> using the <code>AccumulationChart.Inject(AccumulationDataLabel)</code> method.
+    </p>
+    <p>
+        More information on smart labels can be found in this
+        <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/accumulation-chart/data-label/#smart-labels"
+            aria-label="Navigate to the documentation for Smart Labels in Angular Accumulation Chart control">documentation section</a>.
+    </p>
 </div>
 <style>
-    .control-section {
-        min-height: 450px;
+    .sdl-shell { padding: 4px 8px 0; --sdl-line: rgba(0, 0, 0, .14); --sdl-muted: #5b6472; }
+    body.dark-theme .sdl-shell, .e-dark-mode .sdl-shell, .fluent2-dark .sdl-shell, .material3-dark .sdl-shell,
+    .tailwind-dark .sdl-shell, .tailwind3-dark .sdl-shell, .bootstrap5-dark .sdl-shell, .fabric-dark .sdl-shell,
+    .bootstrap4-dark .sdl-shell, .highcontrast .sdl-shell { --sdl-line: rgba(255, 255, 255, .22); --sdl-muted: #cbd5e1; }
+    .highcontrast .sdl-shell { --sdl-line: #ffffff; --sdl-muted: #ffffff; }
+    .sdl-shell { --sdl-accent: #2563eb; --sdl-tint: rgba(37, 99, 235, .08); }
+    body.dark-theme .sdl-shell, .e-dark-mode .sdl-shell, .fluent2-dark .sdl-shell, .material3-dark .sdl-shell,
+    .tailwind-dark .sdl-shell, .tailwind3-dark .sdl-shell, .bootstrap5-dark .sdl-shell, .fabric-dark .sdl-shell,
+    .bootstrap4-dark .sdl-shell { --sdl-accent: #60a5fa; --sdl-tint: rgba(96, 165, 250, .16); }
+    .highcontrast .sdl-shell { --sdl-accent: #ffd700; --sdl-tint: rgba(255, 215, 0, .14); }
+    #container { min-height: 460px; }
+    .sdl-selection { margin: 4px 0 8px; font-size: 13px; min-height: 1.5em; }
+    @media (max-width: 640px) {
+        #container { min-height: 400px; }
     }
 </style>

@@ -6646,3 +6646,1115 @@ export let hierarchyCheckboxData: Object[] = [
         Duration: 2, Progress: 0, Predecessor: '29'
     }
 ];
+
+export let rollupTaskData: Object[] = [
+    { TaskID: 1, TaskName: 'Artist management' },
+    { TaskID: 2, TaskName: 'Contracts & agreements', ParentID: 1, isRollup: true, isExpanded: false },
+    { TaskID: 3, TaskName: 'Headliner contract', ParentID: 2, StartDate: '2026-03-01', Duration: 3, Progress: 100, isRollup: true },
+    { TaskID: 4, TaskName: 'Supporting artists contract', ParentID: 2, StartDate: '2026-03-05', Duration: 3, Progress: 75, Predecessor: '3FS', isRollup: true },
+    { TaskID: 5, TaskName: 'Artist contracts approved', ParentID: 2, StartDate: '2026-03-09', Duration: 0, Progress: 100, Milestone: true, Predecessor: '4FS', isRollup: true },
+    { TaskID: 6, TaskName: 'Logistics', ParentID: 1, isExpanded: false },
+    { TaskID: 7, TaskName: 'Travel arrangements', ParentID: 6, StartDate: '2026-03-18', Duration: 4, Progress: 45, Predecessor: '8FS', isRollup: true },
+    { TaskID: 8, TaskName: 'Accommodation booking', ParentID: 6, StartDate: '2026-03-13', Duration: 3, Progress: 80, Predecessor: '5FS', isRollup: true },
+    { TaskID: 9, TaskName: 'Artist arrival confirmed', ParentID: 6, StartDate: '2026-03-12', Duration: 0, Progress: 100, Milestone: true, Predecessor: '7FS', isRollup: true },
+    { TaskID: 10, TaskName: 'Venue & infrastructure' },
+    { TaskID: 11, TaskName: 'Main stage', ParentID: 10 },
+    { TaskID: 12, TaskName: 'Stage construction', ParentID: 11, StartDate: '2026-03-01', Duration: 5, Progress: 100, isRollup: true },
+    { TaskID: 13, TaskName: 'Lighting setup', ParentID: 11, StartDate: '2026-03-07', Duration: 3, Progress: 70, isRollup: true },
+    { TaskID: 14, TaskName: 'Sound system installation', ParentID: 11, StartDate: '2026-03-10', Duration: 4, Progress: 40, Predecessor: '13FS', isRollup: true },
+    { TaskID: 15, TaskName: 'Stage ready', ParentID: 11, StartDate: '2026-03-15', Duration: 0, Progress: 100, Milestone: true, isRollup: true },
+    { TaskID: 16, TaskName: 'Festival grounds', ParentID: 10 },
+    { TaskID: 17, TaskName: 'Crowd barrier setup', ParentID: 16, StartDate: '2026-03-05', Duration: 3, Progress: 90, isRollup: true },
+    { TaskID: 18, TaskName: 'Food court installation', ParentID: 16, StartDate: '2026-03-17', Duration: 4, Progress: 55, Predecessor: '17FS', isRollup: true },
+    { TaskID: 19, TaskName: 'Grounds inspection', ParentID: 16, StartDate: '2026-03-14', Duration: 0, Progress: 100, Milestone: true, Predecessor: '18FS', isRollup: true },
+    { TaskID: 20, TaskName: 'Marketing & operations', isExpanded: false },
+    { TaskID: 21, TaskName: 'Marketing campaign', ParentID: 20 },
+    { TaskID: 22, TaskName: 'Social media promotion', ParentID: 21, StartDate: '2026-03-01', Duration: 4, Progress: 100, isRollup: true },
+    { TaskID: 23, TaskName: 'Influencer outreach', ParentID: 21, StartDate: '2026-03-06', Duration: 3, Progress: 65, Predecessor: '22FS', isRollup: true },
+    { TaskID: 24, TaskName: 'Ticket sales open', ParentID: 21, StartDate: '2026-03-10', Duration: 0, Progress: 100, Milestone: true, Predecessor: '23FS', isRollup: true },
+    { TaskID: 25, TaskName: 'Event operations', ParentID: 20 },
+    { TaskID: 26, TaskName: 'Security planning', ParentID: 25, StartDate: '2026-03-07', Duration: 4, Progress: 85, isRollup: true },
+    { TaskID: 27, TaskName: 'Volunteer training', ParentID: 25, StartDate: '2026-03-12', Duration: 3, Progress: 60, Predecessor: '26FS', isRollup: true },
+    { TaskID: 28, TaskName: 'Vendor coordination', ParentID: 25, StartDate: '2026-03-16', Duration: 3, Progress: 35, Predecessor: '27FS', isRollup: true },
+    { TaskID: 29, TaskName: 'Operations approved', ParentID: 25, StartDate: '2026-03-20', Duration: 0, Progress: 100, Milestone: true, Predecessor: '28FS', isRollup: true },
+    { TaskID: 30, TaskName: 'Festival opening day', StartDate: '2026-03-25', Duration: 0, Progress: 0, Milestone: true, Predecessor: '29FS' }
+];
+
+export let sCurveData: Object[] = [
+    {
+        TaskID: 1,
+        TaskName: 'Office fit-out',
+        subtasks: [
+            {
+                TaskID: 2,
+                TaskName: 'Pre-construction',
+                subtasks: [
+                    { TaskID: 3, TaskName: 'Site survey', StartDate: new Date('10/05/2026'), Duration: 3, Progress: 40 },
+                    { TaskID: 4, TaskName: 'Utility locate', StartDate: new Date('10/09/2026'), Duration: 2, Progress: 75 },
+                    { TaskID: 5, TaskName: 'Layout review', StartDate: new Date('10/12/2026'), Duration: 4, Progress: 20, Predecessor: '4' },
+                    { TaskID: 6, TaskName: 'Permit approval', StartDate: new Date('10/16/2026'), Duration: 0, Progress: 80 },
+                    { TaskID: 7, TaskName: 'Material submittals', StartDate: new Date('10/17/2026'), Duration: 2, Progress: 100, }
+                ]
+            },
+            {
+                TaskID: 8,
+                TaskName: 'Mobilization',
+                subtasks: [
+                    { TaskID: 9, TaskName: 'Site protection', StartDate: new Date('10/12/2026'), Duration: 3, Progress: 30 },
+                    { TaskID: 10, TaskName: 'Material staging', StartDate: new Date('10/20/2026'), Duration: 2, Progress: 60 },
+                    { TaskID: 11, TaskName: 'Service isolation', StartDate: new Date('10/23/2026'), Duration: 2, Progress: 50 },
+                    { TaskID: 12, TaskName: 'Site office setup', StartDate: new Date('10/26/2026'), Duration: 2, Progress: 10, Predecessor: '11' },
+                    { TaskID: 13, TaskName: 'Site handover', StartDate: new Date('11/02/2026'), Duration: 0, Progress: 0 }
+                ]
+            },
+            {
+                TaskID: 14,
+                TaskName: 'Strip-out & framing',
+                subtasks: [
+                    { TaskID: 15, TaskName: 'Partition removal', StartDate: new Date('10/23/2026'), Duration: 3, Progress: 40 },
+                    { TaskID: 16, TaskName: 'Finish removal', StartDate: new Date('11/09/2026'), Duration: 2, Progress: 10 },
+                    { TaskID: 17, TaskName: 'Room framing', StartDate: new Date('11/11/2026'), Duration: 1, Progress: 25 },
+                    { TaskID: 18, TaskName: 'Door frames', StartDate: new Date('11/18/2026'), Duration: 2, Progress: 30, Predecessor: '17' },
+                    { TaskID: 19, TaskName: 'Frame inspection', StartDate: new Date('11/23/2026'), Duration: 0, Progress: 25, Predecessor: '18' }
+                ]
+            },
+            {
+                TaskID: 20,
+                TaskName: 'Services & finishes',
+                subtasks: [
+                    { TaskID: 21, TaskName: 'Electrical rough-in', StartDate: new Date('10/22/2026'), Duration: 3, Progress: 25 },
+                    { TaskID: 22, TaskName: 'HVAC rough-in', StartDate: new Date('12/01/2026'), Duration: 2, Progress: 10, Predecessor: '21+10' },
+                    { TaskID: 23, TaskName: 'Plumbing rough-in', StartDate: new Date('10/28/2026'), Duration: 1, Progress: 30 },
+                    { TaskID: 24, TaskName: 'Drywall close-up', StartDate: new Date('12/10/2026'), Duration: 2, Progress: 20, Predecessor: '23+10' },
+                    { TaskID: 25, TaskName: 'Services inspection', StartDate: new Date('10/20/2026'), Duration: 2, Progress: 25 }
+                ]
+            },
+            {
+                TaskID: 26,
+                TaskName: 'Handover',
+                subtasks: [
+                    { TaskID: 27, TaskName: 'Final painting', StartDate: new Date('12/18/2026'), Duration: 1, Progress: 60 },
+                    { TaskID: 28, TaskName: 'Flooring', StartDate: new Date('12/24/2026'), Duration: 4, Progress: 70, Predecessor: '27' },
+                    { TaskID: 29, TaskName: 'Systems testing', StartDate: new Date('12/29/2026'), Duration: 1, Progress: 30, Predecessor: '28' },
+                    { TaskID: 30, TaskName: 'Client sign-off', StartDate: new Date('12/31/2026'), Duration: 0, Progress: 0, Predecessor: '29' }
+                ]
+            },
+            { TaskID: 31, TaskName: 'Requirements gathering', StartDate: new Date('10/14/2026'), Duration: 2, Progress: 40 },
+            { TaskID: 32, TaskName: 'Vendor evaluation', StartDate: new Date('10/11/2026'), Duration: 1, Progress: 75 },
+            { TaskID: 33, TaskName: 'Budget approval', StartDate: new Date('10/26/2026'), Duration: 1, Progress: 20 },
+            { TaskID: 34, TaskName: 'Contract finalization', StartDate: new Date('10/20/2026'), Duration: 0, Progress: 80 },
+            { TaskID: 35, TaskName: 'Procurement planning', StartDate: new Date('10/24/2026'), Duration: 2, Progress: 100, }
+        ]
+    }
+];
+
+export let inActiveTaskData: Object[] = [
+    { TaskID: 1, TaskName: 'Project planning', StartDate: new Date('04/02/2025'), Duration: 10, Progress: 40 },
+    { TaskID: 2, TaskName: 'Requirements gathering', StartDate: new Date('04/02/2025'), Duration: 3, Progress: 50, ParentId: 1, inActive: false },
+    { TaskID: 3, TaskName: 'Stakeholder interviews', StartDate: new Date('04/07/2025'), Duration: 2, Progress: 30, ParentId: 1, inActive: true },
+    { TaskID: 4, TaskName: 'Plan approval', StartDate: new Date('04/09/2025'), Duration: 0, Progress: 100, ParentId: 1, inActive: false },
+    { TaskID: 5, TaskName: 'Design phase', StartDate: new Date('04/10/2025'), Duration: 10, Progress: 20, inActive: false },
+    { TaskID: 6, TaskName: 'UI design', StartDate: new Date('04/10/2025'), Duration: 5, Progress: 50, ParentId: 5, inActive: true },
+    { TaskID: 7, TaskName: 'Create wireframes', StartDate: new Date('04/03/2025'), Duration: 2, Progress: 80, ParentId: 6, inActive: false },
+    { TaskID: 8, TaskName: 'Review wireframes', StartDate: new Date('04/14/2025'), Duration: 2, Progress: 25, ParentId: 6, inActive: true },
+    { TaskID: 9, TaskName: 'Build prototype', StartDate: new Date('04/15/2025'), Duration: 4, Progress: 10, ParentId: 5, inActive: false },
+    { TaskID: 10, TaskName: 'Development', StartDate: new Date('04/20/2025'), Duration: 10, Progress: 30, inActive: true },
+    { TaskID: 11, TaskName: 'Frontend implementation', StartDate: new Date('04/06/2025'), Duration: 5, Progress: 60, ParentId: 10, inActive: false },
+    { TaskID: 12, TaskName: 'Backend implementation', StartDate: new Date('04/20/2025'), Duration: 5, Progress: 35, ParentId: 10, inActive: true },
+    { TaskID: 13, TaskName: 'Testing', StartDate: new Date('04/01/2025'), Duration: 5, Progress: 0, inActive: false },
+    { TaskID: 14, TaskName: 'Functional testing', StartDate: new Date('04/01/2025'), Duration: 3, Progress: 40, ParentId: 13, inActive: true },
+    { TaskID: 15, TaskName: 'Regression testing', StartDate: new Date('04/04/2025'), Duration: 2, Progress: 90, ParentId: 13, inActive: false }
+];
+
+export let progressLineData: Object[] = [
+    { TaskID: 1, TaskName: 'Satellite launch mission' },
+    { TaskID: 2, TaskName: 'Mission definition', ParentID: 1 },
+    { TaskID: 3, TaskName: 'Mission approval', ParentID: 2, StartDate: '2026-06-01', Duration: 3, Progress: 100 },
+    { TaskID: 4, TaskName: 'Payload requirements', ParentID: 2, StartDate: '2026-06-04', Duration: 4, Progress: 60 },
+    { TaskID: 5, TaskName: 'Mission requirements baseline', ParentID: 2, StartDate: '2026-06-06', Duration: 0, Progress: 100, Milestone: true, Predecessor: '4FS' },
+    { TaskID: 6, TaskName: 'Spacecraft engineering', ParentID: 1 },
+    { TaskID: 7, TaskName: 'Payload design', ParentID: 6, StartDate: '2026-06-16', Duration: 5, Progress: 95 },
+    { TaskID: 8, TaskName: 'Communication system design', ParentID: 6, StartDate: '2026-06-08', Duration: 4, Progress: 88 },
+    { TaskID: 9, TaskName: 'Power system design', ParentID: 6, StartDate: '2026-06-10', Duration: 4, Progress: 82 },
+    { TaskID: 10, TaskName: 'Critical design review', ParentID: 6, StartDate: '2026-06-14', Duration: 0, Progress: 100, Milestone: true },
+    { TaskID: 11, TaskName: 'Satellite assembly', ParentID: 1 },
+    { TaskID: 12, TaskName: 'Bus assembly', ParentID: 11, StartDate: '2026-06-16', Duration: 5, Progress: 78 },
+    { TaskID: 13, TaskName: 'Solar panel integration', ParentID: 11, StartDate: '2026-06-09', Duration: 4, Progress: 72 },
+    { TaskID: 14, TaskName: 'Antenna integration', ParentID: 11, StartDate: '2026-06-15', Duration: 3, Progress: 100 },
+    { TaskID: 15, TaskName: 'Payload integration', ParentID: 11, StartDate: '2026-06-04', Duration: 5, Progress: 58 },
+    { TaskID: 16, TaskName: 'Verification & testing' },
+    { TaskID: 17, TaskName: 'Functional testing', ParentID: 16, StartDate: '2026-06-04', Duration: 4, Progress: 64 },
+    { TaskID: 18, TaskName: 'Environmental testing', ParentID: 16, StartDate: '2026-06-10', Duration: 5, Progress: 49 },
+    { TaskID: 19, TaskName: 'Vibration testing', ParentID: 16, StartDate: '2026-06-22', Duration: 3, Progress: 41 },
+    { TaskID: 20, TaskName: 'Thermal vacuum testing', ParentID: 16, StartDate: '2026-07-07', Duration: 4, Progress: 33 },
+    { TaskID: 21, TaskName: 'Flight readiness review', ParentID: 16, StartDate: '2026-07-11', Duration: 0, Progress: 0, Milestone: true },
+    { TaskID: 23, TaskName: 'Launch operations', ParentID: 16 },
+    { TaskID: 24, TaskName: 'Launch vehicle preparation', ParentID: 23, StartDate: '2026-06-03', Duration: 5, Progress: 71 },
+    { TaskID: 25, TaskName: 'Launch pad integration', ParentID: 23, StartDate: '2026-06-10', Duration: 4, Progress: 57 },
+    { TaskID: 26, TaskName: 'Ground systems validation', ParentID: 23, StartDate: '2026-06-16', Duration: 3, Progress: 35 },
+    { TaskID: 27, TaskName: 'Wet dress rehearsal', ParentID: 23, StartDate: '2026-07-19', Duration: 2, Progress: 18 },
+    { TaskID: 28, TaskName: 'Launch readiness review', ParentID: 23, StartDate: '2026-07-21', Duration: 0, Progress: 0, Milestone: true },
+    { TaskID: 29, TaskName: 'Launch day', ParentID: 23, StartDate: '2026-07-25', Duration: 0, Progress: 100, Milestone: true },
+    { TaskID: 30, TaskName: 'Orbit insertion successful', ParentID: 23, StartDate: '2026-07-26', Duration: 0, Progress: 0, Milestone: true }
+];
+
+export let stackedHeaderData: Object[] = [
+    {
+        TaskID: 1,
+        TaskName: 'Product release planning',
+        StartDate: new Date('01/06/2026'),
+        EndDate: new Date('01/12/2026'),
+        Progress: 100,
+        subtasks: [
+            {
+                TaskID: 2,
+                TaskName: 'Requirements analysis',
+                StartDate: new Date('01/06/2026'),
+                EndDate: new Date('01/08/2026'),
+                BaselineStartDate: new Date('01/05/2026'),
+                BaselineEndDate: new Date('01/07/2026'),
+                Progress: 60
+            },
+            {
+                TaskID: 3,
+                TaskName: 'Stakeholder approval',
+                StartDate: new Date('01/11/2026'),
+                EndDate: new Date('01/15/2026'),
+                Progress: 35
+            },
+            {
+                TaskID: 4,
+                TaskName: 'Project kickoff',
+                StartDate: new Date('01/13/2026'),
+                EndDate: new Date('01/12/2026'),
+                Duration: 0,
+                BaselineStartDate: new Date('01/13/2026'),
+                BaselineEndDate: new Date('01/12/2026'),
+                BaselineDuration: 0,
+                Progress: 100
+            }
+        ]
+    },
+    {
+        TaskID: 5,
+        TaskName: 'Solution design',
+        StartDate: new Date('01/13/2026'),
+        EndDate: new Date('01/24/2026'),
+        Progress: 90,
+        subtasks: [
+            {
+                TaskID: 6,
+                TaskName: 'Architecture design',
+                StartDate: new Date('01/13/2026'),
+                EndDate: new Date('01/17/2026'),
+                BaselineStartDate: new Date('01/13/2026'),
+                BaselineEndDate: new Date('01/16/2026'),
+                Progress: 50
+            },
+            {
+                TaskID: 7,
+                TaskName: 'Database modeling',
+                StartDate: new Date('01/06/2026'),
+                EndDate: new Date('01/09/2026'),
+                Progress: 90
+            },
+            {
+                TaskID: 8,
+                TaskName: 'User interface design',
+                StartDate: new Date('01/21/2026'),
+                EndDate: new Date('01/24/2026'),
+                Progress: 80
+            }
+        ]
+    },
+    {
+        TaskID: 9,
+        TaskName: 'Application development',
+        StartDate: new Date('01/25/2026'),
+        EndDate: new Date('02/18/2026'),
+        Progress: 65,
+        subtasks: [
+            {
+                TaskID: 10,
+                TaskName: 'Frontend development',
+                StartDate: new Date('01/25/2026'),
+                EndDate: new Date('01/30/2026'),
+                BaselineStartDate: new Date('01/24/2026'),
+                BaselineEndDate: new Date('01/29/2026'),
+                Progress: 100
+            },
+            {
+                TaskID: 11,
+                TaskName: 'Backend development',
+                StartDate: new Date('01/31/2026'),
+                EndDate: new Date('02/05/2026'),
+                BaselineStartDate: new Date('01/30/2026'),
+                BaselineEndDate: new Date('02/04/2026'),
+                Progress: 90
+            },
+            {
+                TaskID: 12,
+                TaskName: 'API integration',
+                StartDate: new Date('01/13/2026'),
+                EndDate: new Date('01/17/2026'),
+                BaselineStartDate: new Date('01/15/2026'),
+                BaselineEndDate: new Date('01/17/2026'),
+                Progress: 60
+            },
+            {
+                TaskID: 13,
+                TaskName: 'Feature validation',
+                StartDate: new Date('02/12/2026'),
+                EndDate: new Date('02/18/2026'),
+                BaselineStartDate: new Date('02/11/2026'),
+                BaselineEndDate: new Date('02/17/2026'),
+                Progress: 30
+            }
+        ]
+    },
+    {
+        TaskID: 14,
+        TaskName: 'Quality assurance',
+        StartDate: new Date('02/19/2026'),
+        EndDate: new Date('03/04/2026'),
+        Progress: 40,
+        subtasks: [
+            {
+                TaskID: 15,
+                TaskName: 'Unit testing',
+                StartDate: new Date('02/19/2026'),
+                EndDate: new Date('02/21/2026'),
+                BaselineStartDate: new Date('02/18/2026'),
+                BaselineEndDate: new Date('02/20/2026'),
+                Progress: 100
+            },
+            {
+                TaskID: 16,
+                TaskName: 'Integration testing',
+                StartDate: new Date('01/12/2026'),
+                EndDate: new Date('01/17/2026'),
+                BaselineStartDate: new Date('01/14/2026'),
+                BaselineEndDate: new Date('01/17/2026'),
+                Progress: 50
+            },
+            {
+                TaskID: 17,
+                TaskName: 'System testing',
+                StartDate: new Date('02/26/2026'),
+                EndDate: new Date('02/28/2026'),
+                BaselineStartDate: new Date('02/25/2026'),
+                BaselineEndDate: new Date('02/27/2026'),
+                Progress: 20
+            },
+            {
+                TaskID: 18,
+                TaskName: 'User acceptance testing',
+                StartDate: new Date('03/01/2026'),
+                EndDate: new Date('03/04/2026'),
+                BaselineStartDate: new Date('02/28/2026'),
+                BaselineEndDate: new Date('03/03/2026'),
+                Progress: 0
+            }
+        ]
+    },
+    {
+        TaskID: 19,
+        TaskName: 'Production deployment',
+        StartDate: new Date('01/15/2026'),
+        EndDate: new Date('01/23/2026'),
+        Progress: 0,
+        subtasks: [
+            {
+                TaskID: 20,
+                TaskName: 'Environment preparation',
+                StartDate: new Date('01/14/2026'),
+                EndDate: new Date('01/17/2026'),
+                BaselineStartDate: new Date('01/13/2026'),
+                BaselineEndDate: new Date('01/16/2026'),
+                Progress: 0
+            },
+            {
+                TaskID: 21,
+                TaskName: 'Go-live activities',
+                StartDate: new Date('01/19/2026'),
+                EndDate: new Date('01/23/2026'),
+                BaselineStartDate: new Date('01/21/2026'),
+                BaselineEndDate: new Date('01/24/2026'),
+                Progress: 0
+            },
+            {
+                TaskID: 22,
+                TaskName: 'Post-deployment verification',
+                StartDate: new Date('01/27/2026'),
+                EndDate: new Date('01/30/2026'),
+                BaselineStartDate: new Date('01/28/2026'),
+                BaselineEndDate: new Date('01/30/2026'),
+                Progress: 0
+            }
+        ]
+    }
+];
+
+export let defaultAggregateData: Object[] = [
+    // Site Preparation
+    {
+        TaskID: 1,
+        TaskName: 'Site Preparation',
+        StartDate: new Date('01/01/2026'),
+        Duration: 15,
+        Progress: 100,
+        Cost: 50000
+    },
+    {
+        TaskID: 2,
+        ParentID: 1,
+        TaskName: 'Land Survey',
+        StartDate: new Date('01/01/2026'),
+        Duration: 3,
+        Progress: 25,
+        Cost: 10000
+    },
+    {
+        TaskID: 3,
+        ParentID: 1,
+        TaskName: 'Excavation',
+        StartDate: new Date('01/04/2026'),
+        Duration: 6,
+        Progress: 85,
+        Cost: 25000
+    },
+    {
+        TaskID: 4,
+        ParentID: 1,
+        TaskName: 'Site Clearing',
+        StartDate: new Date('01/10/2026'),
+        Duration: 4,
+        Progress: 30,
+        Cost: 15000,
+        Predecessor: '3FS'
+    },
+
+    // Foundation Works
+    {
+        TaskID: 5,
+        TaskName: 'Foundation Works',
+        StartDate: new Date('01/16/2026'),
+        Duration: 20,
+        Progress: 90,
+        Cost: 150000
+    },
+    {
+        TaskID: 6,
+        ParentID: 5,
+        TaskName: 'Footing Construction',
+        StartDate: new Date('01/05/2026'),
+        Duration: 7,
+        Progress: 45,
+        Cost: 50000
+    },
+    {
+        TaskID: 7,
+        ParentID: 5,
+        TaskName: 'Reinforcement Installation',
+        StartDate: new Date('01/23/2026'),
+        Duration: 5,
+        Progress: 80,
+        Cost: 40000,
+        Predecessor: '6FS'
+    },
+    {
+        TaskID: 8,
+        ParentID: 5,
+        TaskName: 'Concrete Pouring',
+        StartDate: new Date('01/28/2026'),
+        Duration: 8,
+        Progress: 70,
+        Cost: 60000,
+        Predecessor: '7FS'
+    },
+
+    // Structural Framework
+    {
+        TaskID: 9,
+        TaskName: 'Structural Framework',
+        StartDate: new Date('02/05/2026'),
+        Duration: 30,
+        Progress: 60,
+        Cost: 280000
+    },
+    {
+        TaskID: 10,
+        ParentID: 9,
+        TaskName: 'Ground Floor Columns',
+        StartDate: new Date('01/05/2026'),
+        Duration: 10,
+        Progress: 100,
+        Cost: 70000
+    },
+    {
+        TaskID: 11,
+        ParentID: 9,
+        TaskName: 'First Floor Slab',
+        StartDate: new Date('02/15/2026'),
+        Duration: 10,
+        Progress: 70,
+        Cost: 90000,
+        Predecessor: '10FS'
+    },
+    {
+        TaskID: 12,
+        ParentID: 9,
+        TaskName: 'Second Floor Slab',
+        StartDate: new Date('02/25/2026'),
+        Duration: 10,
+        Progress: 20,
+        Cost: 120000,
+        Predecessor: '11FS'
+    },
+
+    // MEP Installation
+    {
+        TaskID: 13,
+        TaskName: 'MEP Installation',
+        StartDate: new Date('03/10/2026'),
+        Duration: 25,
+        Progress: 40,
+        Cost: 180000
+    },
+    {
+        TaskID: 14,
+        ParentID: 13,
+        TaskName: 'Electrical Works',
+        StartDate: new Date('01/16/2026'),
+        Duration: 8,
+        Progress: 60,
+        Cost: 60000
+    },
+    {
+        TaskID: 15,
+        ParentID: 13,
+        TaskName: 'Plumbing Works',
+        StartDate: new Date('03/18/2026'),
+        Duration: 8,
+        Progress: 40,
+        Cost: 50000,
+        Predecessor: '14FS'
+    },
+    {
+        TaskID: 16,
+        ParentID: 13,
+        TaskName: 'HVAC Installation',
+        StartDate: new Date('03/26/2026'),
+        Duration: 9,
+        Progress: 20,
+        Cost: 70000,
+        Predecessor: '15FS'
+    },
+
+    // Interior Finishing
+    {
+        TaskID: 17,
+        TaskName: 'Interior Finishing',
+        StartDate: new Date('04/05/2026'),
+        Duration: 30,
+        Progress: 15,
+        Cost: 190000
+    },
+    {
+        TaskID: 18,
+        ParentID: 17,
+        TaskName: 'Wall Finishing',
+        StartDate: new Date('02/09/2026'),
+        Duration: 10,
+        Progress: 20,
+        Cost: 60000
+    },
+    {
+        TaskID: 19,
+        ParentID: 17,
+        TaskName: 'Flooring',
+        StartDate: new Date('04/15/2026'),
+        Duration: 10,
+        Progress: 10,
+        Cost: 70000,
+        Predecessor: '18FS'
+    },
+    {
+        TaskID: 20,
+        ParentID: 17,
+        TaskName: 'Painting Works',
+        StartDate: new Date('04/25/2026'),
+        Duration: 10,
+        Progress: 0,
+        Cost: 60000,
+        Predecessor: '19FS'
+    }
+];
+
+export let customAggregateData: Object[] = [
+    // Land Acquisition & Approvals
+    {
+        TaskID: 1,
+        TaskName: 'Land Acquisition & Approvals',
+        StartDate: new Date('01/01/2026'),
+        EndDate: new Date('01/15/2026'),
+        Duration: 11,
+        Progress: 100,
+        PlannedBudget: 1500000,
+        ActualCost: 1400000
+    },
+    {
+        TaskID: 2,
+        ParentID: 1,
+        TaskName: 'Site Survey',
+        StartDate: new Date('01/01/2026'),
+        EndDate: new Date('01/03/2026'),
+        Duration: 3,
+        Progress: 58,
+        PlannedBudget: 250000,
+        ActualCost: 220000
+    },
+    {
+        TaskID: 3,
+        ParentID: 1,
+        TaskName: 'Environmental Clearance',
+        StartDate: new Date('01/06/2026'),
+        EndDate: new Date('01/10/2026'),
+        Duration: 5,
+        Progress: 26,
+        PlannedBudget: 500000,
+        ActualCost: 480000,
+        Predecessor: '2FS'
+    },
+    {
+        TaskID: 4,
+        ParentID: 1,
+        TaskName: 'Land Registration',
+        StartDate: new Date('01/13/2026'),
+        EndDate: new Date('01/15/2026'),
+        Duration: 3,
+        Progress: 70,
+        PlannedBudget: 750000,
+        ActualCost: 700000,
+        Predecessor: '3FS'
+    },
+
+    // Factory Infrastructure Development
+    {
+        TaskID: 5,
+        TaskName: 'Factory Infrastructure Development',
+        StartDate: new Date('01/16/2026'),
+        EndDate: new Date('02/17/2026'),
+        Duration: 23,
+        Progress: 60,
+        PlannedBudget: 4000000,
+        ActualCost: 3500000
+    },
+    {
+        TaskID: 6,
+        ParentID: 5,
+        TaskName: 'Site Preparation',
+        StartDate: new Date('01/05/2026'),
+        EndDate: new Date('01/20/2026'),
+        Duration: 5,
+        Progress: 30,
+        PlannedBudget: 500000,
+        ActualCost: 450000
+    },
+    {
+        TaskID: 7,
+        ParentID: 5,
+        TaskName: 'Foundation Construction',
+        StartDate: new Date('01/21/2026'),
+        EndDate: new Date('01/27/2026'),
+        Duration: 5,
+        Progress: 90,
+        PlannedBudget: 950000,
+        ActualCost: 820000,
+        Predecessor: '6FS'
+    },
+    {
+        TaskID: 8,
+        ParentID: 5,
+        TaskName: 'Structural Framework',
+        StartDate: new Date('01/28/2026'),
+        EndDate: new Date('02/03/2026'),
+        Duration: 5,
+        Progress: 75,
+        PlannedBudget: 1200000,
+        ActualCost: 1100000,
+        Predecessor: '7FS'
+    },
+    {
+        TaskID: 9,
+        ParentID: 5,
+        TaskName: 'Roofing Installation',
+        StartDate: new Date('02/04/2026'),
+        EndDate: new Date('02/10/2026'),
+        Duration: 5,
+        Progress: 60,
+        PlannedBudget: 650000,
+        ActualCost: 580000,
+        Predecessor: '8FS'
+    },
+    {
+        TaskID: 10,
+        ParentID: 5,
+        TaskName: 'Interior Utilities Setup',
+        StartDate: new Date('02/11/2026'),
+        EndDate: new Date('02/17/2026'),
+        Duration: 5,
+        Progress: 35,
+        PlannedBudget: 700000,
+        ActualCost: 550000,
+        Predecessor: '9FS'
+    },
+
+    // Battery Production Facility
+    {
+        TaskID: 11,
+        TaskName: 'Battery Production Facility',
+        StartDate: new Date('02/18/2026'),
+        EndDate: new Date('03/11/2026'),
+        Duration: 16,
+        Progress: 60,
+        PlannedBudget: 2500000,
+        ActualCost: 2100000
+    },
+    {
+        TaskID: 12,
+        ParentID: 11,
+        TaskName: 'Cell Manufacturing Area',
+        StartDate: new Date('01/09/2026'),
+        EndDate: new Date('01/11/2026'),
+        Duration: 3,
+        Progress: 100,
+        PlannedBudget: 700000,
+        ActualCost: 650000
+    },
+    {
+        TaskID: 13,
+        ParentID: 11,
+        TaskName: 'Battery Pack Assembly Line',
+        StartDate: new Date('02/23/2026'),
+        EndDate: new Date('02/27/2026'),
+        Duration: 5,
+        Progress: 80,
+        PlannedBudget: 800000,
+        ActualCost: 700000,
+        Predecessor: '12FS'
+    },
+    {
+        TaskID: 14,
+        ParentID: 11,
+        TaskName: 'Thermal Testing Lab',
+        StartDate: new Date('02/28/2026'),
+        EndDate: new Date('03/04/2026'),
+        Duration: 3,
+        Progress: 40,
+        PlannedBudget: 500000,
+        ActualCost: 380000,
+        Predecessor: '13FS'
+    },
+    {
+        TaskID: 15,
+        ParentID: 11,
+        TaskName: 'Quality Validation Center',
+        StartDate: new Date('03/05/2026'),
+        EndDate: new Date('03/11/2026'),
+        Duration: 5,
+        Progress: 20,
+        PlannedBudget: 500000,
+        ActualCost: 370000,
+        Predecessor: '14FS'
+    },
+
+    // Vehicle Assembly Line Setup
+    {
+        TaskID: 16,
+        TaskName: 'Vehicle Assembly Line Setup',
+        StartDate: new Date('03/12/2026'),
+        EndDate: new Date('04/01/2026'),
+        Duration: 15,
+        Progress: 45,
+        PlannedBudget: 2800000,
+        ActualCost: 2300000
+    },
+    {
+        TaskID: 17,
+        ParentID: 16,
+        TaskName: 'Equipment Procurement',
+        StartDate: new Date('01/19/2026'),
+        EndDate: new Date('01/21/2026'),
+        Duration: 3,
+        Progress: 100,
+        PlannedBudget: 750000,
+        ActualCost: 700000
+    },
+    {
+        TaskID: 18,
+        ParentID: 16,
+        TaskName: 'Robotic Arm Installation',
+        StartDate: new Date('03/17/2026'),
+        EndDate: new Date('03/21/2026'),
+        Duration: 5,
+        Progress: 70,
+        PlannedBudget: 650000,
+        ActualCost: 550000,
+        Predecessor: '17FS'
+    },
+    {
+        TaskID: 19,
+        ParentID: 16,
+        TaskName: 'Conveyor System Integration',
+        StartDate: new Date('03/22/2026'),
+        EndDate: new Date('03/26/2026'),
+        Duration: 5,
+        Progress: 50,
+        PlannedBudget: 500000,
+        ActualCost: 420000,
+        Predecessor: '18FS'
+    },
+    {
+        TaskID: 20,
+        ParentID: 16,
+        TaskName: 'Paint Shop Setup',
+        StartDate: new Date('03/27/2026'),
+        EndDate: new Date('03/29/2026'),
+        Duration: 3,
+        Progress: 20,
+        PlannedBudget: 450000,
+        ActualCost: 300000,
+        Predecessor: '19FS'
+    },
+    {
+        TaskID: 21,
+        ParentID: 16,
+        TaskName: 'Calibration & Dry Run',
+        StartDate: new Date('03/30/2026'),
+        EndDate: new Date('04/01/2026'),
+        Duration: 3,
+        Progress: 10,
+        PlannedBudget: 450000,
+        ActualCost: 330000,
+        Predecessor: '20FS'
+    },
+
+    // Workforce Onboarding
+    {
+        TaskID: 22,
+        TaskName: 'Workforce Onboarding',
+        StartDate: new Date('04/02/2026'),
+        EndDate: new Date('04/22/2026'),
+        Duration: 15,
+        Progress: 60,
+        PlannedBudget: 700000,
+        ActualCost: 600000
+    },
+    {
+        TaskID: 23,
+        ParentID: 22,
+        TaskName: 'Recruitment & Technical Training',
+        StartDate: new Date('01/28/2026'),
+        EndDate: new Date('02/05/2026'),
+        Duration: 7,
+        Progress: 70,
+        PlannedBudget: 400000,
+        ActualCost: 340000
+    },
+    {
+        TaskID: 24,
+        ParentID: 22,
+        TaskName: 'Production Line Certification',
+        StartDate: new Date('04/13/2026'),
+        EndDate: new Date('04/22/2026'),
+        Duration: 8,
+        Progress: 50,
+        PlannedBudget: 300000,
+        ActualCost: 260000,
+        Predecessor: '23FS'
+    }
+];
+
+export let multipleBaselineData: Object[] = [
+    {
+        TaskID: 1,
+        TaskName: 'Global product launch campaign',
+        StartDate: new Date('2026-03-02'),
+        Duration: 24,
+        Progress: 58,
+        subtasks: [
+            {
+                TaskID: 2,
+                TaskName: 'Market research',
+                StartDate: new Date('2026-03-02'),
+                Duration: 3,
+                Progress: 70,
+                BaselineStartDate1: new Date('2026-03-02'),
+                BaselineEndDate1: new Date('2026-03-04'),
+                BaselineStartDate2: new Date('2026-03-03'),
+                BaselineEndDate2: new Date('2026-03-05'),
+                BaselineStartDate3: new Date('2026-03-04'),
+                BaselineEndDate3: new Date('2026-03-06')
+            },
+            {
+                TaskID: 3,
+                TaskName: 'Audience segmentation',
+                StartDate: new Date('2026-03-05'),
+                Duration: 2,
+                Progress: 50,
+                BaselineStartDate1: new Date('2026-03-04'),
+                BaselineEndDate1: new Date('2026-03-05'),
+                BaselineStartDate2: new Date('2026-03-05'),
+                BaselineEndDate2: new Date('2026-03-06'),
+                BaselineStartDate3: new Date('2026-03-06'),
+                BaselineEndDate3: new Date('2026-03-07')
+            },
+            {  TaskID: 4,
+                TaskName: 'Campaign strategy',
+                StartDate: new Date('2026-03-09'),
+                Duration: 0,
+                Progress: 95,
+                BaselineStartDate1: new Date('2026-03-09'), BaselineEndDate1: new Date('2026-03-08'),BaselineDuration1: 0, BaselineStartDate2: new Date('2026-03-09'), BaselineEndDate2: new Date('2026-03-10'), BaselineDuration2: 0, BaselineStartDate3: new Date('2026-03-09'), BaselineEndDate3: new Date('2026-03-11'), BaselineDuration3: 0
+            },
+            {
+                TaskID: 5,
+                TaskName: 'Creative preparation',
+                StartDate: new Date('2026-03-12'),
+                Duration: 4,
+                Progress: 85,
+                BaselineStartDate1: new Date('2026-03-09'),
+                BaselineEndDate1: new Date('2026-03-12'),
+                BaselineStartDate2: new Date('2026-03-11'),
+                BaselineEndDate2: new Date('2026-03-14'),
+                BaselineStartDate3: new Date('2026-03-12'),
+                BaselineEndDate3: new Date('2026-03-15')
+            },
+            {
+                TaskID: 6,
+                TaskName: 'Content production',
+                StartDate: new Date('2026-03-17'),
+                Duration: 4,
+                Progress: 72,
+                BaselineStartDate1: new Date('2026-03-13'),
+                BaselineEndDate1: new Date('2026-03-16'),
+                BaselineStartDate2: new Date('2026-03-16'),
+                BaselineEndDate2: new Date('2026-03-19'),
+                BaselineStartDate3: new Date('2026-03-17'),
+                BaselineEndDate3: new Date('2026-03-20')
+            },
+            {
+                TaskID: 7,
+                TaskName: 'Brand approval',
+                StartDate: new Date('2026-03-21'),
+                Duration: 0,
+                Milestone: true,
+                Progress: 100,
+                BaselineStartDate1: new Date('2026-03-17'),
+                BaselineEndDate1: new Date('2026-03-17'),
+                BaselineStartDate2: new Date('2026-03-19'),
+                BaselineEndDate2: new Date('2026-03-19'),
+                BaselineStartDate3: new Date('2026-03-21'),
+                BaselineEndDate3: new Date('2026-03-21')
+            }
+        ]
+    },
+    {
+        TaskID: 8,
+        TaskName: 'Digital marketing preparation',
+        StartDate: new Date('2026-03-22'),
+        Duration: 10,
+        Progress: 60,
+        subtasks: [
+            {
+                TaskID: 9,
+                TaskName: 'Website updates',
+                StartDate: new Date('2026-03-05'),
+                Duration: 3,
+                Progress: 65,
+                BaselineStartDate1: new Date('2026-03-04'),
+                BaselineEndDate1: new Date('2026-03-07'),
+                BaselineStartDate2: new Date('2026-03-06'),
+                BaselineEndDate2: new Date('2026-03-09'),
+                BaselineStartDate3: new Date('2026-03-05'),
+                BaselineEndDate3: new Date('2026-03-11')
+            },
+            {
+                TaskID: 10,
+                TaskName: 'Digital advertising setup',
+                StartDate: new Date('2026-03-20'),
+                Duration: 3,
+                Progress: 60,
+                BaselineStartDate1: new Date('2026-03-18'),
+                BaselineEndDate1: new Date('2026-03-20'),
+                BaselineStartDate2: new Date('2026-03-19'),
+                BaselineEndDate2: new Date('2026-03-21'),
+                BaselineStartDate3: new Date('2026-03-20'),
+                BaselineEndDate3: new Date('2026-03-22')
+            },
+            {
+                TaskID: 11,
+                TaskName: 'Influencer coordination',
+                StartDate: new Date('2026-03-21'),
+                Duration: 2,
+                Progress: 55,
+                BaselineStartDate1: new Date('2026-03-19'),
+                BaselineEndDate1: new Date('2026-03-20'),
+                BaselineStartDate2: new Date('2026-03-20'),
+                BaselineEndDate2: new Date('2026-03-21'),
+                BaselineStartDate3: new Date('2026-03-21'),
+                BaselineEndDate3: new Date('2026-03-22')
+            },
+            {
+                TaskID: 12,
+                TaskName: 'Media partner coordination',
+                StartDate: new Date('2026-03-22'),
+                Duration: 2,
+                Progress: 50,
+                BaselineStartDate1: new Date('2026-03-20'),
+                BaselineEndDate1: new Date('2026-03-21'),
+                BaselineStartDate2: new Date('2026-03-21'),
+                BaselineEndDate2: new Date('2026-03-22'),
+                BaselineStartDate3: new Date('2026-03-22'),
+                BaselineEndDate3: new Date('2026-03-23')
+            },
+            {
+                TaskID: 13,
+                TaskName: 'PR announcement planning',
+                StartDate: new Date('2026-03-23'),
+                Duration: 2,
+                Progress: 45,
+                BaselineStartDate1: new Date('2026-03-21'),
+                BaselineEndDate1: new Date('2026-03-22'),
+                BaselineStartDate2: new Date('2026-03-22'),
+                BaselineEndDate2: new Date('2026-03-23'),
+                BaselineStartDate3: new Date('2026-03-23'),
+                BaselineEndDate3: new Date('2026-03-24')
+            }
+        ]
+    },
+    {
+        TaskID: 14,
+        TaskName: 'Regional rollout',
+        StartDate: new Date('2026-03-10'),
+        Duration: 12,
+        Progress: 77,
+        subtasks: [
+            {
+                TaskID: 15,
+                TaskName: 'North America campaign',
+                StartDate: new Date('2026-03-10'),
+                Duration: 3,
+                Progress: 90,
+                BaselineStartDate1: new Date('2026-03-08'),
+                BaselineEndDate1: new Date('2026-03-10'),
+                BaselineStartDate2: new Date('2026-03-09'),
+                BaselineEndDate2: new Date('2026-03-11'),
+                BaselineStartDate3: new Date('2026-03-10'),
+                BaselineEndDate3: new Date('2026-03-12')
+            },
+            {
+                TaskID: 16,
+                TaskName: 'Europe campaign',
+                StartDate: new Date('2026-03-15'),
+                Duration: 3,
+                Progress: 78,
+                BaselineStartDate1: new Date('2026-03-12'),
+                BaselineEndDate1: new Date('2026-03-14'),
+                BaselineStartDate2: new Date('2026-03-14'),
+                BaselineEndDate2: new Date('2026-03-16'),
+                BaselineStartDate3: new Date('2026-03-15'),
+                BaselineEndDate3: new Date('2026-03-17')
+            },
+            {
+                TaskID: 17,
+                TaskName: 'Regional campaign sign-off',
+                StartDate: new Date('2026-03-18'),
+                Duration: 0,
+                Milestone: true,
+                Progress: 100,
+                BaselineStartDate1: new Date('2026-03-15'),
+                BaselineEndDate1: new Date('2026-03-15'),
+                BaselineStartDate2: new Date('2026-03-17'),
+                BaselineEndDate2: new Date('2026-03-17'),
+                BaselineStartDate3: new Date('2026-03-18'),
+                BaselineEndDate3: new Date('2026-03-18')
+            },
+            {
+                TaskID: 18,
+                TaskName: 'Asia campaign',
+                StartDate: new Date('2026-03-19'),
+                Duration: 3,
+                Progress: 63,
+                BaselineStartDate1: new Date('2026-03-16'),
+                BaselineEndDate1: new Date('2026-03-18'),
+                BaselineStartDate2: new Date('2026-03-18'),
+                BaselineEndDate2: new Date('2026-03-20'),
+                BaselineStartDate3: new Date('2026-03-19'),
+                BaselineEndDate3: new Date('2026-03-21')
+            }
+        ]
+    },
+    {
+        TaskID: 19,
+        TaskName: 'Launch activities',
+        StartDate: new Date('2026-03-21'),
+        Duration: 5,
+        Progress: 30,
+        subtasks: [
+            {
+                TaskID: 20,
+                TaskName: 'Launch readiness review',
+                StartDate: new Date('2026-03-21'),
+                Duration: 2,
+                Progress: 40,
+                BaselineStartDate1: new Date('2026-03-19'),
+                BaselineEndDate1: new Date('2026-03-20'),
+                BaselineStartDate2: new Date('2026-03-20'),
+                BaselineEndDate2: new Date('2026-03-21'),
+                BaselineStartDate3: new Date('2026-03-21'),
+                BaselineEndDate3: new Date('2026-03-22')
+            },
+            {
+                TaskID: 21,
+                TaskName: 'Sales enablement',
+                StartDate: new Date('2026-03-04'),
+                Duration: 2,
+                Progress: 32,
+                BaselineStartDate1: new Date('2026-03-06'),
+                BaselineEndDate1: new Date('2026-03-07'),
+                BaselineStartDate2: new Date('2026-03-05'),
+                BaselineEndDate2: new Date('2026-03-07'),
+                BaselineStartDate3: new Date('2026-03-07'),
+                BaselineEndDate3: new Date('2026-03-11')
+            },
+            {
+                TaskID: 22,
+                TaskName: 'Launch monitoring',
+                StartDate: new Date('2026-03-24'),
+                Duration: 2,
+                Progress: 15,
+                BaselineStartDate1: new Date('2026-03-22'),
+                BaselineEndDate1: new Date('2026-03-23'),
+                BaselineStartDate2: new Date('2026-03-23'),
+                BaselineEndDate2: new Date('2026-03-24'),
+                BaselineStartDate3: new Date('2026-03-24'),
+                BaselineEndDate3: new Date('2026-03-25')
+            },
+            {
+                TaskID: 23,
+                TaskName: 'Performance reporting',
+                StartDate: new Date('2026-03-25'),
+                Duration: 0,
+                Milestone: true,
+                Progress: 0,
+                BaselineStartDate1: new Date('2026-03-23'),
+                BaselineEndDate1: new Date('2026-03-23'),
+                BaselineStartDate2: new Date('2026-03-24'),
+                BaselineEndDate2: new Date('2026-03-24'),
+                BaselineStartDate3: new Date('2026-03-25'),
+                BaselineEndDate3: new Date('2026-03-25')
+            }
+        ]
+    }
+];

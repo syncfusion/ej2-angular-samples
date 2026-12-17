@@ -28,9 +28,12 @@
       <div id="assistviewWrapper" class="ask-ai-assistview">
         <div id="aiAssistView" ejs-aiassistview 
           [enableStreaming]="true"
+          [showConversationHistory]="false"
           [promptSuggestions]="notionSuggestions"
           [promptSuggestionItemTemplate]="promptTemplate"
           (promptRequest)="onPromptRequest($event)"
+          (conversationSave)="onConversationSave($event)"
+          (conversationChanged)="onConversationChanged($event)"
           [bannerTemplate]="bannerTemplate"
           [toolbarSettings]="toolbarSettings"
           [footerToolbarSettings]="footerToolbarSettings"
@@ -48,7 +51,7 @@
     </ejs-dialog>
     <ng-template #bannerTemplate>
       <div class="banner-content">
-        <div class="e-icons e-assistview-icon"></div>
+        <div class="e-icons e-ai-chat"></div>
         <h3>How can I help you today ?</h3>
       </div>
     </ng-template>
@@ -68,8 +71,8 @@
       width="400px"
       position="Right"
       [enableGestures]="false"
-      animate="false"
-      isOpen="false"
+      [animate]="false"
+      [isOpen]="false"
       #sidebarRef>
     </ejs-sidebar>
 

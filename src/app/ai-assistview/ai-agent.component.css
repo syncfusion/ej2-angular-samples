@@ -1,0 +1,15 @@
+.agent-plans-aiassistview {
+    height: 620px;
+    width: 70vw;
+    margin: 0 auto;
+}
+
+.agent-plans-aiassistview .banner-content .e-list-unordered:before {
+    font-size: 35px;
+}
+
+@media only screen and (max-width: 750px) {
+    .agent-plans-aiassistview {
+        width: 100%;
+    }
+}

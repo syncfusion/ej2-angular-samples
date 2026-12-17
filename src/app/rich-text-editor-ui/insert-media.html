@@ -1,0 +1,39 @@
+<div class="control-section">
+    <div class="sample-container">
+        <div class="default-section">
+            <ejs-richtexteditor-ui
+                id='editor'
+                [value]='value'
+                valueFormat='html'
+                [toolbarSettings]='tools'
+                [videoSettings]='videoSettings'
+                [audioSettings]='audioSettings'
+                [extensions]='extensions'>
+            </ejs-richtexteditor-ui>
+        </div>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates the option to insert the media into the Rich Text Editor UI content. Click the audio and video button from the toolbar item to insert the media, or drag and drop audio and video files directly into the editor.</p>
+</div>
+
+<div id="description">
+    <p>Video tools are used to insert a video into the Rich Text Editor UI and click on the video to customize it using a quick toolbar. The quick toolbar has the following items:</p>
+    <ul>
+        <li><code>Replace</code> – can replace the video with some other video.</li>
+        <li><code>Align</code> – align the video with left, right, and justify.</li>
+        <li><code>Delete</code> – delete the video.</li>
+        <li><code>LayoutOption</code> – display the video as inline or with a break.</li>
+        <li><code>Resize</code> – resize the video dimension with resize options.</li>
+    </ul>
+    <p>Audio tools are used to insert audio and customize it using a quick toolbar. The quick toolbar has the following items:</p>
+    <ul>
+        <li><code>Replace</code> – can replace the audio with some other audio.</li>
+        <li><code>Delete</code> – delete the audio.</li>
+        <li><code>Display</code> – display the audio as inline or with a break.</li>
+    </ul>
+    <p>Image tools are used to insert an image into the content. Click the image to use the quick toolbar to replace, align, display, dimension, or delete it.</p>
+    <p><b>Enabling Extensions</b></p>
+    <p>The above features are provided as extensions and have to be included in your application. Add <code>audioExtension</code> and <code>videoExtension</code> to the <code>extensions</code> collection of the editor to use them.</p>
+</div>

@@ -42,8 +42,15 @@ export class HistoryManagerDiagramComponent {
     public stackLimitValue: number = 0;
     private lastSyncedValue: number = 0;
 
+    private diagramCreated: boolean = false;
     public created(): void {
+        this.diagramCreated = true;
         this.diagram.fitToPage();
+    }
+    public load(): void {
+        if (this.diagramCreated) {
+            this.diagram.fitToPage();
+        }
     }
     
     public textBoxCreated(): void {

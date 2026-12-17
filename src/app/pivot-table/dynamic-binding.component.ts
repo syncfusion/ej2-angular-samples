@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewEncapsulation, ViewChild,ElementRef, ChangeDetectorRef, } from '@angular/core';
 import {
     IDataOptions, PivotView, FieldListService, CalculatedFieldService, ToolbarService,
-    ConditionalFormattingService, ToolbarItems, DisplayOption, IDataSet, NumberFormattingService, PivotViewModule, OlapEngine, PivotEngine, ExcelExportService, PDFExportService
+    ConditionalFormattingService, ToolbarItems, DisplayOption, IDataSet, NumberFormattingService, PivotViewModule, OlapEngine, PivotEngine, ExcelExportService, PDFExportService, HtmlExportService
 } from '@syncfusion/ej2-angular-pivotview';
 import { FormsModule } from '@angular/forms';
 import { GridSettings } from '@syncfusion/ej2-pivotview/src/pivotview/model/gridsettings';
@@ -28,7 +28,7 @@ let data: IDataSet[] = require('./Pivot_Data.json');
     templateUrl: 'dynamic-binding.html',
     encapsulation: ViewEncapsulation.None,
     styleUrls: ['dynamic-binding.css'],
-    providers: [CalculatedFieldService, ToolbarService, ConditionalFormattingService, FieldListService, NumberFormattingService, PDFExportService, ExcelExportService],
+    providers: [CalculatedFieldService, ToolbarService, ConditionalFormattingService, FieldListService, NumberFormattingService, PDFExportService, ExcelExportService, HtmlExportService],
     standalone: true,
     imports: [PivotViewModule, ButtonModule, DialogModule, FormsModule, CommonModule, TextBoxModule, DropDownListModule,SBActionDescriptionComponent, SBDescriptionComponent]
 })
@@ -117,33 +117,53 @@ export class DynamicBindingComponent implements OnInit {
     if (!pivot) return;
 
     const download = (content: string, mime: string, filename: string) => {
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
     };
 
     try {
-      const persisted = pivot.getPersistData();
-      let parsed: any = JSON.parse(persisted);
+        const persisted = pivot.getPersistData();
+        let parsed: any = JSON.parse(persisted);
 
-      const isOlapReport = parsed?.dataSourceSettings?.providerType === 'SSAS';
-      if (!isOlapReport && parsed?.dataSourceSettings) {
-        parsed.dataSourceSettings.dataSource = [];
-      }
-      if (parsed && typeof parsed === 'object' && 'pivotValues' in parsed) {
-        delete parsed.pivotValues;
-      }
+        const isOlapReport = parsed?.dataSourceSettings?.providerType === 'SSAS';
+        if (!isOlapReport && parsed?.dataSourceSettings) {
+            parsed.dataSourceSettings.dataSource = [];
+        }
+        if (parsed && typeof parsed === 'object' && 'pivotValues' in parsed) {
+            delete parsed.pivotValues;
+        }
+        const hasInline =
+            Array.isArray(parsed.dataSourceSettings?.dataSource) &&
+            parsed.dataSourceSettings.dataSource.length > 0;
+        if (
+            !hasInline &&
+            this.lastRemote &&
+            this.lastRemote.url &&
+            !parsed.dataSourceSettings?.dataUrl &&
+            !parsed.dataSourceSettings?.csvUrl
+        ) {
+            if (this.lastRemote.kind === 'JSON') {
+                parsed.dataSourceSettings.dataUrl = this.lastRemote.url;
+                parsed.dataSourceSettings.type = 'JSON';
+            }
 
-      download(JSON.stringify(parsed, null, 2), 'application/json', 'pivot.json');
+            if (this.lastRemote.kind === 'CSV') {
+                parsed.dataSourceSettings.csvUrl = this.lastRemote.url;
+                parsed.dataSourceSettings.type = 'CSV';
+            }
+        }
+
+        download(JSON.stringify(parsed, null, 2), 'application/json', 'pivot.json');
     } catch (err: any) {
-      console.error('Save failed:', err);
-      alert(`Failed to save: ${err.message}`);
+        console.error('Save failed:', err);
+        alert(`Failed to save: ${err.message}`);
     }
   }
 
@@ -233,7 +253,7 @@ export class DynamicBindingComponent implements OnInit {
   onEnginePopulated(args: any) {
     if (this.shouldAutoConfig && this.pivotObj) {
       this.shouldAutoConfig = false;
-      this.pivotObj.displayOption = { view: 'Both', primary: 'Table' };
+      this.pivotObj.displayOption = { view: 'Both', primary: this.pivotObj.displayOption.primary };
       if (this.pivotObj.dataSourceSettings.values?.length === 0) {
         (
           this.pivotObj.pivotFieldListModule.dialogRenderer as any

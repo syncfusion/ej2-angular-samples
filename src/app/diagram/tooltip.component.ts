@@ -237,8 +237,15 @@ export class TooltipDiagramComponent {
         this.diagram.tooltip.animation.close.duration = args.value;
         this.diagram.tooltip.animation.open.duration = args.value;
     }
+    private diagramCreated: boolean = false;
     public created(): void {
+        this.diagramCreated = true;
         this.diagram.fitToPage({ mode: 'Width' });
+    }
+    public load(): void {
+        if (this.diagramCreated) {
+            this.diagram.fitToPage({ mode: 'Width' });
+        }
     }
     //Enable or disable the sticky mode
     public isStickyChange(args: CheckBoxChangeEventArgs): void {

@@ -1,0 +1,22 @@
+{
+  "name": "QR Code",
+  "directory": "qrcode",
+  "category": "Data Visualization",
+  "ftName": "qrcode",
+  "type": "update",
+  "samples": [
+    {
+      "url": "qrCode",
+      "name": "QR Code",
+      "description": "This sample displays a machine-readable optical label that contains information about the item to which it is attached.",
+      "category": "Getting Started"
+    },
+    {
+      "url": "gs1qrcode",
+      "name": "GS1 QR Code",
+      "description": "This sample demonstrates how to generate a GS1 QR Code. It encodes GS1 application identifiers in a two-dimensional symbol that can carry product and traceability data for supply-chain use.",
+      "category": "Getting Started",
+      "type": "new"
+    }
+  ]
+}

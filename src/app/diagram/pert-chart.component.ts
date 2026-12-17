@@ -90,9 +90,16 @@ export class PertChartDiagramComponent {
         textElement.relativeMode = 'Object';
         return textElement;
     }
+    private diagramCreated: boolean = false;
     // Function to fit diagram to the page after creation
     public create(args: Object): void {
+        this.diagramCreated = true;
         this.diagram.fitToPage();
+    }
+    public load(): void {
+        if (this.diagramCreated) {
+            this.diagram.fitToPage();
+        }
     }
     // Function to add rows to the stack panel
     private addRows(column: StackPanel, node: NodeModel): void {

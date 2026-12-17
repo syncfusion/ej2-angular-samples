@@ -1,0 +1,15 @@
+.quote-reply-aiassistview {
+    height: 620px;
+    width: 70vw;
+    margin: 0 auto;
+}
+
+.quote-reply-aiassistview .banner-content .e-blockquote:before {
+    font-size: 35px;
+}
+
+@media only screen and (max-width: 750px) {
+    .quote-reply-aiassistview {
+        width: 100%;
+    }
+}

@@ -1,6 +1,6 @@
 .integration-speechtotext-section {
-  height: 550px;
-  width: 550px;
+  height: 620px;
+  width: 70vw;
   margin: 0 auto;
 }
 
@@ -10,17 +10,10 @@
 .integration-speechtotext-section .e-banner-view {
   margin-left: 0;
 }
-.integration-speechtotext-section .banner-info .e-listen-icon:before {
+.integration-speechtotext-section .banner-content .e-listen-icon:before {
     font-size: 35px;
 }
 
-.integration-speechtotext-section .banner-info {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 330px;
-    text-align: center;
-}
 
 @media only screen and (max-width: 750px) {
   .integration-speechtotext-section {

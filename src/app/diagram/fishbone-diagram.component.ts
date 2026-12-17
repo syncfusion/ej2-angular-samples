@@ -126,10 +126,17 @@ export class FishboneDiagramComponent {
     // Specify constraints for snapping behavior 
     public snapSettings: SnapSettingsModel = { constraints: 0 };
 
+    private diagramCreated: boolean = false;
     // Creates a diagram based on the provided arguments.
     public diagramCreate(args: Object): void {
+        this.diagramCreated = true;
         // Adjusts the diagram to fit the page based on height.
         this.diagram.fitToPage({ mode: 'Height' });
+    }
+    public load(): void {
+        if (this.diagramCreated) {
+            this.diagram.fitToPage({ mode: 'Height' });
+        }
     }
 
 

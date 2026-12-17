@@ -1,0 +1,19 @@
+<div class="col-lg-12 control-section">
+    <div class="primitive-prompt-input">
+        <div class="demo-layout">
+            <section class="demo-chat" aria-label="Chat">
+                <div class="demo-thread" id="thread" #thread aria-live="polite">
+                    <p class="demo-empty" id="empty" #empty>Type a message, press Enter, attach a file, drop one on the card or try the microphone.</p>
+                </div>
+                <div id="prompt" #prompt></div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates the Prompt Input primitive, a chat composer with attachments, dictation and a send-to-stop cycle.</p>
+</div>
+<div id="description">
+    <p>In this example, the <code>PromptInputPrimitive</code> is a composer with auto-grow, attachments with upload progress, dictation, drag and drop, a character counter and events such as <code>beforeSend</code>, <code>beforeStop</code> and <code>attachmentAdd</code>. The application owns <code>status</code>: send a message to see it move through Submitted and Streaming and back to Ready.</p>
+</div>

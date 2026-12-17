@@ -4,7 +4,6 @@ import { createSalesDataSource, salesDataSource } from './data';
 import { SBDescriptionComponent } from '../common/dp.component';
 import { ButtonModule, ButtonComponent } from '@syncfusion/ej2-angular-buttons';
 import { SBActionDescriptionComponent } from '../common/adp.component';
-import { NgIf } from '@angular/common';
 
 @Component({
     selector: 'ej2-gridinfinite-scroll',
@@ -13,7 +12,7 @@ import { NgIf } from '@angular/common';
     encapsulation: ViewEncapsulation.None,
     providers: [InfiniteScrollService, VirtualScrollService, AggregateService, SortService, FilterService],
     standalone: true,
-    imports: [SBActionDescriptionComponent, ButtonModule, GridModule, SBDescriptionComponent, NgIf]
+    imports: [SBActionDescriptionComponent, ButtonModule, GridModule, SBDescriptionComponent]
 })
 export class InfiniteScrollingComponent implements OnInit {
     public vData: Object[] = [];

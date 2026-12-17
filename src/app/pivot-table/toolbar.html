@@ -83,6 +83,12 @@
         </td>
         <td>Provides option to alter the report dynamically through UI.</td>
         </tr>
+        <tr>
+        <td style="vertical-align: top;padding: 4px 0;">
+        <code>Full Screen:</code>
+        </td>
+        <td>Allows user to view the pivot table in full-screen mode.</td>
+        </tr>
     </table><br />
     <p>
         More information on the toolbar can be found in this <a target="_blank"
@@ -94,7 +100,7 @@
 <div class="control-section" id="pivot-table-section">
     <div>
         <ejs-pivotview #pivotview id='PivotView' [dataSourceSettings]=dataSourceSettings allowExcelExport='true'
-            allowConditionalFormatting='true' allowNumberFormatting='true' allowPdfExport='true' showToolbar='true' allowCalculatedField='true'
+            allowConditionalFormatting='true' allowNumberFormatting='true' allowPdfExport='true' allowHtmlExport='true' allowImageExport='true' showToolbar='true' allowCalculatedField='true'
             showFieldList='true' width='100%' [chartSettings]='chartSettings' [displayOption]='displayOption'
             height='450' [gridSettings]='gridSettings' [toolbar]='toolbarOptions' (saveReport)='saveReport($event)'
             (loadReport)='loadReport($event)' (fetchReport)='fetchReport($event)' (renameReport)='renameReport($event)'

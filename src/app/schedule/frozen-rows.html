@@ -1,0 +1,90 @@
+<div class="col-lg-12 control-section">
+    <div class="content-wrapper">
+        <ejs-schedule #scheduleObj width="100%" height="650px" cssClass="frozen-rows-schedule"
+            [selectedDate]="selectedDate" [currentView]="currentView" [rowAutoHeight]="false"
+            [allowDragAndDrop]="true" [allowResizing]="true" [group]="group"
+            [eventSettings]="eventSettings" (actionBegin)="onActionBegin($event)">
+            <e-views>
+                <e-view option="TimelineDay"></e-view>
+                <e-view option="TimelineWeek"></e-view>
+            </e-views>
+            <e-resources>
+                <e-resource field="MemberId" title="Team Member" name="Members" [allowMultiple]="false"
+                    [dataSource]="members" textField="text" idField="id" colorField="color" fixedField="fixed">
+                </e-resource>
+            </e-resources>
+            <ng-template #resourceHeaderTemplate let-data>
+                <div class="member-header">
+                    <span class="member-fav" [class.pinned]="data.isFixed"
+                        [attr.title]="data.isFixed ? 'Click to unpin' : 'Click to pin'"
+                        role="button" tabindex="0"
+                        (click)="togglePin($event, data)"
+                        (keydown)="onKeydown($event, data)">
+                        {{ data.isFixed ? '&#9733;' : '&#9734;' }}
+                    </span>
+                    <div class="member-avatar" [style.background]="data.resourceData.color">
+                        {{ data.resourceData.text.charAt(0) }}
+                    </div>
+                    <div class="member-info">
+                        <span class="member-name">{{ data.resourceData.text }}</span>
+                        <span class="member-designation">{{ data.resourceData.designation }}</span>
+                    </div>
+                </div>
+            </ng-template>
+        </ejs-schedule>
+        <ejs-toast #pinLimitToast id="fixed-row-limit-toast" cssClass="e-toast-warning"
+            [position]="toastPosition" [newestOnTop]="true" [showCloseButton]="true"
+            [timeOut]="3000" target=".frozen-rows-schedule">
+        </ejs-toast>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>
+        This demo showcases the Scheduler Frozen Rows capability with a dedicated Fav
+        column. Critical team members &mdash; managers and leads &mdash; remain pinned at the
+        top while the rest of the team scrolls independently, keeping high-priority
+        schedules always visible in large resource-oriented timeline layouts.
+    </p>
+</div>
+
+<div id="description">
+    <p>
+        In this example, the Scheduler opens in <code>TimelineWeek</code> view and also
+        supports <code>TimelineDay</code>. The Engineering Manager, Delivery Lead and
+        Product Manager are pinned by default, with a starred (<b>&#9733;</b>) Fav column
+        that visually distinguishes pinned resources from unpinned ones (<b>&#9734;</b>).
+        The <code>actionBegin</code> handler limits the pinned region to a maximum of 3 rows.
+    </p>
+    <p><b>How frozen rows work</b></p>
+    <p>
+        The <code>fixedField</code> of a resource collection maps to a boolean field
+        that marks rows to pin. The <code>group.fixedRows</code> settings control the
+        frozen region: <code>enable</code> turns it on or off,
+        <code>showSeparator</code> draws a separator between the two sections, and
+        <code>separatorTemplate</code> customises the separator content. The
+        <code>FixedRows</code> module (injected alongside the timeline views) is
+        required.
+    </p>
+    <p><b>Fav column and interactive pinning</b></p>
+    <p>
+        The resource header template includes a star icon: a filled star
+        (<b>&#9733;</b>) indicates a pinned resource, while an empty star
+        (<b>&#9734;</b>) indicates an unpinned resource. Clicking the star immediately
+        moves the resource between the frozen and scrollable sections without a page
+        refresh or loading indicator. The template context provides
+        <code>isFixed</code>, <code>canPin</code>, <code>canUnpin</code>,
+        <code>pin()</code> and <code>unpin()</code>.
+    </p>
+    <p><b>What stays consistent</b></p>
+    <p>
+        Frozen rows stay fixed while the rows below scroll vertically. Timeline headers
+        and appointments remain aligned between the two regions. Selection, the Quick
+        Info popup, event editor, drag-and-drop and resizing work identically in both
+        the frozen and scrollable areas. Switching between <code>TimelineDay</code> and
+        <code>TimelineWeek</code> keeps all pinned states intact.
+    </p>
+    <p>
+        Looking for the full Angular Scheduler component overview, features, pricing, and documentation? Visit our <a target="_blank" href="https://www.syncfusion.com/scheduler-sdk/angular-scheduler">Angular Scheduler</a> component page.
+    </p>
+</div>

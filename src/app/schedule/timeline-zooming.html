@@ -1,0 +1,114 @@
+<div class="control-section">
+  <div class="col-lg-12 content-wrapper">
+    <ejs-schedule #scheduleObj id="Schedule" cssClass="timeline-zooming-schedule" width="100%" height="650px"
+      [selectedDate]="selectedDate" [workDays]="[0, 1, 2, 3, 4, 5]" [allowDragAndDrop]="true" [allowResizing]="true"
+      [group]="group" [eventSettings]="eventSettings" [zoomLevels]="zoomLevels" [zoomLevel]="zoomLevel"
+      (actionComplete)="onActionComplete($event)">
+      <e-resources>
+        <e-resource field="OwnerId" title="Staff" name="Owners" [allowMultiple]="allowMultiple"
+          [dataSource]="resourceDataSource" textField="Text" idField="Id" colorField="Color">
+        </e-resource>
+      </e-resources>
+
+      <ng-template #headerIndentTemplate>
+        <div class="resource-header-text">
+          Staff
+        </div>
+      </ng-template>
+
+      <ng-template #resourceHeaderTemplate let-data>
+        <div class="resource-template">
+          <div class="resource-avatar">
+            <img *ngIf="data.resourceData.ImageSrc" class="resource-image"
+              src="./assets/schedule/images/{{data.resourceData.ImageSrc}}.png" alt="{{data.resourceData.Text}}" />
+            <div *ngIf="!data.resourceData.ImageSrc" class="resource-initial"
+              [style.background]="data.resourceData.Color">
+              {{data.resourceData.Initial}}
+            </div>
+          </div>
+          <div class="resource-details">
+            <div class="resource-name">
+              {{data.resourceData.Text}}
+            </div>
+            <div class="resource-designation">
+              {{data.resourceData.Designation}}
+            </div>
+          </div>
+        </div>
+      </ng-template>
+
+      <e-toolbaritems>
+        <e-toolbaritem name="Previous" align="Left">
+        </e-toolbaritem>
+
+        <e-toolbaritem name="Next" align="Left">
+        </e-toolbaritem>
+
+        <e-toolbaritem name="DateRangeText" align="Left">
+        </e-toolbaritem>
+
+        <e-toolbaritem name="Today" align="Right">
+        </e-toolbaritem>
+
+        <e-toolbaritem name="Custom" type="Input" align="Right" cssClass="zoom-slider-item">
+          <ng-template #template>
+            <div class="zoom-toolbar-wrapper">
+              <span id="zoom-level-label" class="zoom-level-label">
+                Zoom {{ currentZoomIndex + 1 }} of
+                {{ zoomLevels.length }}
+              </span>
+
+              <ejs-slider id="zoom-slider" [min]="0" [max]="zoomLevels.length - 1" [value]="currentZoomIndex" [step]="1"
+                [showButtons]="true" (changed)="onSliderChange($event)">
+              </ejs-slider>
+            </div>
+          </ng-template>
+        </e-toolbaritem>
+      </e-toolbaritems>
+    </ejs-schedule>
+  </div>
+
+  <div id="action-description">
+    <p>
+      This demo showcases the Angular Scheduler with the built-in timeline zooming
+      feature. Drag the Syncfusion Slider on the right side of the toolbar to switch between
+      ten predefined zoom presets - from a year-long Timeline view down to a one-day view -
+      and inspect the project allocation of each team member at the desired level of detail.
+    </p>
+  </div>
+
+  <div id="description">
+    <p>
+      In this sample, the Scheduler is grouped by the <code>Owners</code> resource so the
+      appointments of each team member are rendered in their own row. The Scheduler is
+      configured with ten zoom presets through the <code>zoomLevels</code> property:
+      <code>Timeline Year</code> - Vertical,
+      <code>Timeline Month</code> (Compact, Medium, Wide),
+      <code>Timeline Week</code> 60m (Compact, Medium, Wide), and
+      <code>Timeline Day</code> 60m (Compact, Medium, Wide). A custom toolbar entry of
+      type <code>Input</code> hosts a Syncfusion <code>Slider</code> that drives the active
+      preset by updating the <code>zoomLevel</code> property. The
+      <code>Zoom X of 10</code> label inside the toolbar stays in sync with the selected
+      preset.
+    </p>
+
+    <p>
+      The <code>resourceHeaderTemplate</code> renders a circular avatar for each resource
+      - a real photo when one is available, otherwise a colored circle with the resource
+      initial - along with the resource name and designation. The
+      <code>headerIndentTemplate</code> shows the <code>Staff</code> label above the
+      resource column. In the <code>Timeline Year</code> preset, the appointment subject is
+      sized to <code>12px</code> and the appointment time text is hidden so the
+      year-long view remains compact and readable.
+    </p>
+
+    <p>
+      Looking for the full Angular Scheduler component overview, features, pricing, and
+      documentation? Visit our
+      <a href="https://www.syncfusion.com/scheduler-sdk/angular-scheduler" target="_blank" rel="noopener noreferrer">
+        Angular Scheduler
+      </a>
+      page.
+    </p>
+  </div>
+</div>

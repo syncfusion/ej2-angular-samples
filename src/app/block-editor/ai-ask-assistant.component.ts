@@ -4,6 +4,7 @@ import {
   AIAssistViewModule,
   AIAssistViewComponent,
   PromptRequestEventArgs,
+  ConversationEventArgs,
   ToolbarItemClickedEventArgs,
   AttachmentSettingsModel,
   SpeechToTextSettingsModel,
@@ -23,7 +24,6 @@ import { getUserID, AI_SERVICE_URL } from '../common/ai-service';
 interface ChatSession {
   id: string;
   title: string;
-  prompts: any[];
 }
 
 @Component({
@@ -62,7 +62,6 @@ export class AskAIAssistantComponent implements OnDestroy {
   // State properties
   public sessionChats: ChatSession[] = [];
   public activeSessionId: string | null = null;
-  public isFirstSessionAdded: boolean = false;
   public currentMode: string = 'Sidebar';
   public notionSuggestions: string[] = blockData['notionSuggestions'];
   public iconMapByIndex: { [key: number]: string } = blockData['iconMapByIndex'];
@@ -100,7 +99,7 @@ export class AskAIAssistantComponent implements OnDestroy {
         cssClass: 'history-icon'
       },
       {
-        iconCss: 'e-icons e-edit-notes',
+        iconCss: 'e-icons e-assist-edit',
         align: 'Right',
         tooltip: 'Start New chat'
       },
@@ -120,22 +119,7 @@ export class AskAIAssistantComponent implements OnDestroy {
   };
 
   public footerToolbarSettings: FooterToolbarSettingsModel = {
-    toolbarPosition: 'Bottom',
-    items: [
-      {
-        iconCss: 'e-icons e-assist-attachment-icon',
-        align: 'Left',
-        tooltip: 'Attach File'
-      },
-      {
-        iconCss: 'e-icons e-assist-speech-to-text',
-        align: 'Right'
-      },
-      {
-        iconCss: 'e-icons e-assist-send',
-        align: 'Right'
-      }
-    ]
+    toolbarPosition: 'Bottom'
   };
 
   public responseToolbarSettings: ResponseToolbarSettingsModel = {
@@ -215,10 +199,6 @@ export class AskAIAssistantComponent implements OnDestroy {
   };
 
   public onPromptRequest = (args: PromptRequestEventArgs): void => {
-    if (this.aiAssistView) {
-      this.aiAssistView.promptSuggestions = [];
-    }
-
     getUserID().then((userID: string) => {
       try {
         this.abortControllerRef = new AbortController();
@@ -331,11 +311,6 @@ export class AskAIAssistantComponent implements OnDestroy {
               }
               if (this.aiAssistView) {
                 this.aiAssistView.addPromptResponse(aiResponse);
-                if (!this.isFirstSessionAdded && !this.activeSessionId) {
-                  this.createNewSession(true);
-                  this.isFirstSessionAdded = true;
-                }
-                this.aiAssistView.promptSuggestions = [];
               }
             }
           })
@@ -349,11 +324,6 @@ export class AskAIAssistantComponent implements OnDestroy {
                 'We could not reach the AI service; please try again later.';
               if (this.aiAssistView) {
                 this.aiAssistView.addPromptResponse(fallbackResponse);
-                if (!this.isFirstSessionAdded && !this.activeSessionId) {
-                  this.createNewSession(true);
-                  this.isFirstSessionAdded = true;
-                }
-                this.aiAssistView.promptSuggestions = [];
               }
             }, 1000);
           });
@@ -364,12 +334,7 @@ export class AskAIAssistantComponent implements OnDestroy {
   };
 
   private onToolbarItemClicked = (args: ToolbarItemClickedEventArgs): void => {
-    if (args.item.iconCss === 'e-icons e-edit-notes') {
-      this.createNewSession();
-      if (this.aiAssistView) {
-        this.aiAssistView.promptSuggestions = this.notionSuggestions;
-      }
-    } else if (args.item.iconCss === 'e-icons e-horizontal-line' || args.item.iconCss === 'e-icons e-chevron-right-double') {
+    if (args.item.iconCss === 'e-icons e-horizontal-line' || args.item.iconCss === 'e-icons e-chevron-right-double') {
       // Move wrapper back to dialogElem before hiding
       const dialogElem = document.querySelector('#dialogElem');
       const wrapper = document.getElementById('assistviewWrapper');
@@ -393,7 +358,7 @@ export class AskAIAssistantComponent implements OnDestroy {
     if (args.item.iconCss === 'e-icons e-block-add-icon') {
       const dataIndex = (args as any).dataIndex;
       if (dataIndex !== undefined && dataIndex !== null && this.aiAssistView) {
-        const prompts = this.aiAssistView.prompts;
+        const prompts = this.getPrompts();
         if (prompts && prompts[dataIndex]) {
           const response =
             prompts[dataIndex].response || 'We could not reach the AI service; please try again later.';
@@ -429,8 +394,8 @@ export class AskAIAssistantComponent implements OnDestroy {
   };
 
   private toggleIconClass = (selectorIconClass: string, replaceIconClass: string): void => {
-    const icon = (this.aiAssistView as any)?.toolbarHeader?.querySelector(
-      `.${selectorIconClass}`
+    const icon = (this.aiAssistView as any)?.element?.querySelector(
+      `.e-assist-header-toolbar .${selectorIconClass}`
     );
     if (icon) {
       icon.className = `e-icons ${replaceIconClass}`;
@@ -448,70 +413,42 @@ export class AskAIAssistantComponent implements OnDestroy {
     }
   };
 
-  private persistActiveSession = (): void => {
-    if (!this.activeSessionId || !this.aiAssistView) return;
-    const session = this.sessionChats.find((s) => s.id === this.activeSessionId);
+  // The component reports each conversation here after every prompt and answer, so the list follows its conversations.
+  public onConversationSave = (args: ConversationEventArgs): void => {
+    const title: string = args.title || 'New chat';
+    const session = this.sessionChats.find((s) => s.id === args.conversationId);
     if (session) {
-      session.prompts = this.aiAssistView.prompts;
-    }
-  };
-
-  private createNewSession = (isAuto: boolean = false): void => {
-    const prompts = this.aiAssistView?.prompts;
-    if (!prompts || prompts.length === 0) {
-      this.activeSessionId = null;
-      if (this.aiAssistView) {
-        this.aiAssistView.prompts = [];
-        this.aiAssistView.dataBind();
-      }
-      return;
-    }
-    if (this.activeSessionId) {
-      this.persistActiveSession();
+      session.title = title;
     } else {
-      const session: ChatSession = {
-        id: String(Date.now()),
-        title: prompts[0] ? prompts[0].prompt : 'New Chat',
-        prompts
-      };
-      this.sessionChats.push(session);
-      this.activeSessionId = session.id;
-      this.updateHistoryDropdown(this.sessionChats);
+      this.sessionChats.push({ id: args.conversationId, title: title });
     }
-    if (!isAuto) {
-      this.activeSessionId = null;
-      if (this.aiAssistView) {
-        this.aiAssistView.prompts = [];
-        this.aiAssistView.dataBind();
-      }
+    this.activeSessionId = args.conversationId;
+    this.updateHistoryDropdown(this.sessionChats);
+  };
+
+  public onConversationChanged = (args: ConversationEventArgs): void => {
+    if (args.action === 'selected' || args.action === 'created') {
+      this.activeSessionId = args.conversationId;
     }
   };
 
-  private ensureCurrentChatIsSaved = (): void => {
-    const prompts = this.aiAssistView?.prompts;
-    if (!prompts || prompts.length === 0) return;
-    if (this.activeSessionId) {
-      this.persistActiveSession();
-      return;
-    }
-    const session: ChatSession = {
-      id: String(Date.now()),
-      title: prompts[0] ? prompts[0].prompt : 'New Chat',
-      prompts
-    };
-    this.sessionChats.push(session);
-    this.updateHistoryDropdown(this.sessionChats);
+  // The prompts property is not updated as the user chats, so rebuild the pairs from the live messages.
+  private getPrompts = (): any[] => {
+    const result: any[] = [];
+    const messages = this.aiAssistView?.getMessages() || [];
+    messages.forEach((m) => {
+      if (m.role === 'user') {
+        result.push({ prompt: m.content, response: '' });
+      } else if (m.role === 'assistant' && result.length) {
+        result[result.length - 1].response = m.content;
+      }
+    });
+    return result;
   };
 
   private loadSession = (sessionId: string): void => {
     if (sessionId === this.activeSessionId) return;
-    this.ensureCurrentChatIsSaved();
-    const session = this.sessionChats.find((s) => s.id === sessionId);
-    if (!session || !this.aiAssistView) return;
-    this.activeSessionId = sessionId;
-    this.aiAssistView.prompts = session.prompts;
-    this.aiAssistView.promptSuggestions = [];
-    this.aiAssistView.dataBind();
+    this.aiAssistView?.selectConversation(sessionId);
   };
 
   private moveAssistview = (mode: string): void => {

@@ -1,0 +1,19 @@
+<div class="col-lg-12 control-section">
+    <ejs-workflowdesigner #workflow id="workflow"
+        style="border: 1px solid #e5e7eb;"
+        height="760px"
+        [stepPaletteSettings]="stepPaletteSettings"
+        (notificationRequested)="onNotifyRequested($event)"
+        (customStepRequested)="onCustomExecutionRequested($event)"
+        (created)="onCreated()">
+    </ejs-workflowdesigner>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates all 18 step types of the Angular Workflow Designer in one restock review. Low-stock products are priced, approved when over budget and ordered, and the buyer is notified.</p>
+</div>
+
+<div id="description">
+    <p>The step collection groups steps into <strong>Triggers</strong>, <strong>Actions</strong>, <strong>Flow</strong>, <strong>Human</strong>, <strong>AI</strong>, <strong>Output</strong>, and <strong>Custom</strong> categories. Triggers start a workflow; actions retrieve and process data; flow steps branch, loop, and wait; human steps request approval or send notifications; the AI step calls a language model; output steps format results and end each path; and custom steps pass work to your application. Select a step and open its <strong>Properties</strong> to view its configuration.</p>
+    <p>Any of the four triggers can start the review. The <strong>API Request</strong>, <strong>Filter</strong>, and <strong>Sort</strong> steps find the highest-rated low-stock products. A <strong>Loop</strong> formats each product, and <strong>Set Variable</strong> calculates the budget. Budgets over 500 require manager approval. Approved or within-budget requests reach the <strong>Custom</strong> step, which creates the purchase order. The <strong>AI</strong> step then drafts a summary, and <strong>Notify</strong> emails the buyer. If the request is declined, <strong>Notify</strong> informs the requester instead. <strong>Run Workflow</strong> to start the review.</p>
+</div>

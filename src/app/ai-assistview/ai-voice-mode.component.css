@@ -1,0 +1,15 @@
+.voice-mode-aiassistview {
+    height: 620px;
+    width: 70vw;
+    margin: 0 auto;
+}
+
+.voice-mode-aiassistview .banner-content .e-audio-lines:before {
+    font-size: 35px;
+}
+
+@media only screen and (max-width: 750px) {
+    .voice-mode-aiassistview {
+        width: 100%;
+    }
+}

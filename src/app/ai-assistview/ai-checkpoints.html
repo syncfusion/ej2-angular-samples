@@ -1,0 +1,30 @@
+<div class="control-section">
+    <div class="checkpoints-aiassistview">
+        <ejs-aiassistview #checkpointsAIAssistView id="aiAssistView"
+            [bannerTemplate]="bannerTemplate"
+            [promptSuggestions]="promptSuggestions"
+            layout="Full"
+            [showHeader]="true"
+            [showCheckpoints]="showCheckpoints"
+            [conversationStorage]="conversationStorage"
+            (promptRequest)="onPromptRequest($event)"
+            (checkpointRestore)="onCheckpointRestore($event)"
+            (stopRespondingClick)="stopRespondingClick()" [showConversationHistory]="true">
+            <ng-template #bannerTemplate>
+                <div class="banner-content">
+                    <div class="e-icons e-redo"></div>
+                    <h3>Checkpoints</h3>
+                    <p>A restore point is saved before each README edit. Restore puts the document back.</p>
+                </div>
+            </ng-template>
+        </ejs-aiassistview>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates checkpoints in the AI AssistView control. A restore point is recorded before each README edit, and Restore puts the document back.</p>
+</div>
+<div id="description">
+    <p>In this example, send a suggestion to edit an in-memory README. <code>addCheckpoint</code> saves the document before each change, and <code>addDiff</code> shows the edit. <code>showCheckpoints</code> and <code>showHeader</code> keep those restore points available from the header. Restore raises <code>checkpointRestore</code>, which writes the saved text back. The assistant reply comes from the AI service through <code>addPromptResponse</code>.</p>
+    <p><a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptrequest">promptRequest</a> handles the prompt, and <code>stopRespondingClick</code> aborts the request. <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner, and <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers the README edits. <code>conversationStorage</code> set to <code>Memory</code> keeps the conversation for the session.</p>
+</div>

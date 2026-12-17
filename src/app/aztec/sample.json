@@ -1,0 +1,16 @@
+{
+  "name": "Aztec",
+  "directory": "aztec",
+  "category": "Data Visualization",
+  "ftName": "aztec",
+  "type": "new",
+  "samples": [
+    {
+      "url": "aztec",
+      "name": "Aztec",
+      "description": "This sample demonstrates how to generate an Aztec barcode, with options to customize the symbol form, number of layers and error correction percentage.",
+      "category": "Getting Started",
+      "type": "new"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<div class="col-lg-12 control-section">
+    <ejs-workflowdesigner #workflow id="workflow"
+        style="border: 1px solid #e5e7eb;"
+        height="560px"
+        [stepPaletteSettings]="stepPaletteSettings"
+        (notificationRequested)="onNotifyRequested($event)"
+        (customStepRequested)="onCustomExecutionRequested($event)"
+        (created)="onCreated()">
+    </ejs-workflowdesigner>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates how a workflow hands work to the host application in the Angular Workflow Designer. A customer-onboarding workflow creates an account and a workspace through application code and emails the workspace link.</p>
+</div>
+
+<div id="description">
+    <p>A <strong>Custom</strong> step triggers the <code>customStepRequested</code> event. The values configured on the step, with expressions already resolved, are available through <code>args.step.props</code>. The application performs the custom action and calls <code>args.complete(result)</code> when it succeeds or <code>args.fail(error)</code> when it fails. The returned result becomes the step response. A <strong>Notify</strong> step works similarly through the <code>notificationRequested</code> event. Use these events to connect workflows to your application services.</p>
+    <p>Select <strong>Execute</strong> and submit the onboarding form. The <strong>Create the Account</strong> step runs the <code>accounts.create</code> action and returns an account ID. The <strong>Create the Workspace</strong> step runs <code>workspaces.create</code>, using the account ID to create and return a workspace URL.</p>
+</div>

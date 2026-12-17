@@ -1,0 +1,44 @@
+<div class="col-lg-12 control-section">
+    <div class="wf-layout">
+        <div class="wf-designer">
+            <ejs-workflowdesigner #workflow id="workflow"
+                style="border: 1px solid #e5e7eb;"
+                height="600px"
+                [toolbarSettings]="toolbarSettings"
+                (notificationRequested)="onNotifyRequested($event)"
+                (workflowChanged)="onChanged()"
+                (created)="onCreated()">
+            </ejs-workflowdesigner>
+        </div>
+        <aside class="wf-panel wf-panel-wide" aria-label="Save and load">
+            <p [class]="'wf-status is-' + status.kind" role="status">{{ status.text }}</p>
+            <div class="wf-section">
+                <span class="wf-label">Workflow Actions</span>
+                <div class="wf-row">
+                    <button ejs-button [isPrimary]="true" (click)="save()">Save Workflow</button>
+                    <button ejs-button (click)="revert()">Revert to Saved</button>
+                    <button ejs-button (click)="download()">Download JSON</button>
+                    <button ejs-button (click)="openFile()">Open JSON File</button>
+                </div>
+            </div>
+            <div class="wf-section wf-json">
+                <label class="wf-label" for="wf-workflow-json">Workflow JSON</label>
+                <!-- The id goes on the inner text area through htmlAttributes so the label stays associated with it. -->
+                <ejs-textbox #workflowText [multiline]="true" [htmlAttributes]="{ id: 'wf-workflow-json' }"></ejs-textbox>
+                <div class="wf-row wf-row-1">
+                    <button ejs-button (click)="loadJson()">Apply JSON</button>
+                </div>
+            </div>
+            <input #fileInput type="file" accept="application/json" style="display: none;" tabindex="-1" aria-hidden="true" (change)="fileChanged()" />
+        </aside>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates how to save and load workflows as JSON in the Angular Workflow Designer. You can take snapshots, revert changes, edit the JSON directly and move workflows through files.</p>
+</div>
+
+<div id="description">
+    <p><code>saveWorkflow</code> returns the workflow as JSON, including its steps, settings, positions, connections, and sticky notes. The exported JSON can be stored in a database, maintained in source control, or shared with others. AI step keys and credential header values are excluded. <code>loadWorkflow</code> accepts a JSON string, an object, or a file, validates its structure, and replaces the workflow on the canvas.</p>
+    <p>Edit the workflow and select <strong>Save Workflow</strong> to save a snapshot. Select <strong>Revert to Saved</strong> to restore that snapshot. You can also edit the content under <strong>Workflow JSON</strong> and select <strong>Apply JSON</strong>, or use <strong>Download JSON</strong> and <strong>Open JSON File</strong> to move workflows between sessions. The status message uses the <code>workflowChanged</code> event to indicate unsaved changes.</p>
+</div>

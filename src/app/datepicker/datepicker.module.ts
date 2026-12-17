@@ -13,6 +13,7 @@ import { FormatDatePickerComponent } from './date-format.component';
 import { MonthPickerComponent } from './month-picker.component';
 import { ReactiveFormDatePickerComponent } from './reactiveform.component';
 import { MaskSupportDatePickerComponent} from './input-mask.component';
+import { SearchNavigationDatePickerComponent } from './search-navigation.component';
 
 export const datePickerAppRoutes: Object[] = [
     { path: ':theme/datepicker/default', component: DefaultDatePickerComponent, name: 'Default Functionalities', description: 'A simple Angular DatePicker directive with two way binding support to select date values easily with rich user interface and cross browser compatibility', category: 'DatePicker' },
@@ -21,6 +22,7 @@ export const datePickerAppRoutes: Object[] = [
     { path: ':theme/datepicker/special-dates', component: SpecialDatePickerComponent, name: 'Special Dates', description: 'Datepicker directive for Angular to highlight multiple dates like weekends, holidays, add special events with options to add custom styles and/or description' , category: 'DatePicker' },
     { path: ':theme/datepicker/disabled', component: DisabledDatePickerComponent, name: 'Disable Dates', description: 'Customizable Datepicker directive for Angular with disabled dates that restricts date selection of defined set of days like weekends, holidays, past days etc', category: 'DatePicker' },
     { path: ':theme/datepicker/input-mask', component: MaskSupportDatePickerComponent, name: 'Mask Support', description: 'This example demonstrates how to render the date time format in the input field using enableMask in a angular DatePicker', category: 'DatePicker' },
+    { path: ':theme/datepicker/search-navigation', component: SearchNavigationDatePickerComponent, name: 'Search Navigation', description: 'This example demonstrates how the calendar popup navigates to a date typed in the input using enableSearchNavigation in an Angular DatePicker', category: 'DatePicker', type: 'new' },
     { path: ':theme/datepicker/month-picker', component: MonthPickerComponent, name: 'Month Picker', description:'The Angular DatePicker component can act as a month and year picker. It helps you to select a month or year quickly with all month related properties', category: 'DatePicker' },
     { path: ':theme/datepicker/reactiveform', component: ReactiveFormDatePickerComponent, name: 'Reactive', order: '02', description: 'Compatible Datepicker directive that confirms with the built in Angular validation to display error messages based on the validation state of the component', category: 'Forms Support'}
 

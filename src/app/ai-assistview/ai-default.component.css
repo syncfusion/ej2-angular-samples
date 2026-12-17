@@ -1,7 +1,7 @@
 
 .default-aiassistview {
-    height: 600px;
-    width: 60vw;
+    height: 620px;
+    width: 70vw;
     margin: 0 auto;
 }
 
@@ -9,13 +9,7 @@
     font-size: 35px;
 }
 
-.default-aiassistview .banner-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 330px;
-    text-align: center;
-}
+
 
 @media only screen and (max-width: 750px) {
     .default-aiassistview {

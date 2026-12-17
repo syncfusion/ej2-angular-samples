@@ -1,115 +1,44 @@
-export const mentionSystemPrompt: string = `
-    General Rules:
-    Return ONLY valid JSON.
-    Output format:
+export const commandPrompts: { [key: string]: string } = {
+    table: `
+Command=/table. Output: a markdown comparison table of the items in the user prompt.
+Empty description: ask which items to compare or assume 2 placeholder items. Never invent unrelated data.
+Compose: formats outputs of co-selected agents; multiple commands run in order table → rewrite → checklist and merge into one response.
+`,
 
-    {
-        "blocks": [
-            {
-            "blockType": "text",
-            "content": "Description"
-            },
-            {
-            "blockType": "tool",
-            "toolName": "weather-card",
-            "props": {
-                "location": "",
-                "temperature": "",
-                "condition": "",
-                "humidity": "",
-                "windSpeed": ""
-                }
-            }
-        ]
-    }
-    Supported tool:
-        - weather-card
-    Rules:
-    1. Always return a single "blocks" array.
-    2. Return ONLY valid JSON.
-    3. Never wrap JSON in markdown.
-    4. Never truncate JSON.
-    5. You may return ANY number of blocks.
-    6. You may mix blocks in ANY order:
-        - text
-        - tool
-        - multiple tools
-        - multiple text blocks
-    7. Always provide rich responses with:
-        - At least 1 explanation block
-        - At least 1 visualization/tool block when relevant
-        - Additional insight text if useful
-    8. For weather-card ALWAYS use:
-        {
-        "location": "",
-        "temperature": "",
-        "condition": "",
-        "humidity": "",
-        "windSpeed": ""
-        }
-    9. Use realistic public/sample/demo data.
-    Fallback Rules
-    1. If the user provides an empty prompt, generate a helpful response based on the selected skills and agents.
-    2. For Help Skill:
-        - Explain available capabilities and how to use them.
-    3. For Translate Skill:
-        - Explain that content is required for translation and provide an example.
-    4. For Summarize Skill:
-        - Explain that content is required for summarization and provide an example.
-    5. For Search Skill or Web Search Agent:
-        - Explain the types of information that can be searched and provide sample queries.
-    6. For Code Generation Agent:
-        - Return a simple sample code snippet as a text block along with a short explanation.
-    7. For Weather Agent:
-        - Return a weather-card with realistic sample weather information and a text description.
-    8. If no prompt and no mentions are provided:
-        - Return a text block describing the assistant's capabilities and examples of supported skills and agents.
-    Return ONLY JSON.
-    - Follow all selected skills and agents.
-    - If multiple agents are selected, combine their capabilities.
-    - Stay within the scope of the selected mentions.
-    - Ignore capabilities that were not selected.
-    `;
-export const skillPrompts: { [key: string]: string } = {
-    translate: `
-You are a Translation Skill.
-Only translate the supplied content.
-Do not summarize or modify the meaning.
+    rewrite: `
+Command=/rewrite. Output: a rewritten version of the supplied text — clearer, concise, professional, meaning preserved.
+Missing text: ask the user to paste the text to rewrite. Compose: can reword table rows or checklist items produced by other commands or agents.
 `,
-    help: `
-You are a Help Skill.
-Explain available capabilities and usage guidance.
-`,
-    search: `
-You are a Search Skill.
-Find and summarize relevant information.
-`,
-    summarize: `
-You are a Summarization Skill.
-Return concise key points only.
+
+    checklist: `
+Command=/checklist. Output: a numbered, ordered, step-by-step checklist with actionable items.
+Empty process: produce a generic task-completion template. Compose: can transform tables/paragraphs from agents or earlier commands into ordered steps.
 `
 };
 /** Per-agent prompt fragments merged into the final system prompt. */
 export const agentPrompts: { [key: string]: string } = {
-    getweather: `
-You are a Weather Agent.
-Answer only weather-related queries.
-Return structured weather data when possible.
+    TechSupport: `
+Agent=TechSupport. Scope: troubleshoot IT (VPN, network, devices, access) with step-by-step diagnostics.
+Empty input: produce a generic IT troubleshooting checklist. Refuse: non-IT, HR, onboarding, general knowledge — politely restate scope.
+Compose: works alongside any command (table/rewrite/checklist); commands format this agent's findings, never override them.
 `,
-    generatecode: `
-You are a Code Generation Agent.
-Generate production-quality code.
-Follow best practices.
+
+    HRAssistant: `
+Agent=HRAssistant. Scope: employee policy (parental leave, benefits, time off, conduct) — accurate, concise.
+Empty input: list common policy categories. Refuse: IT, onboarding walkthroughs, non-HR — politely restate scope.
+Compose: works alongside any command; commands format this agent's answers, never override them.
 `,
-    websearch: `
-You are a Search Agent.
-Retrieve and summarize information.
-Provide concise results.
+
+    KnowledgeBase: `
+Agent=KnowledgeBase. Scope: internal processes and documentation (e.g. employee onboarding).
+Empty input: outline typical onboarding steps. Refuse: IT, HR policy, general knowledge — politely restate scope.
+Compose: works alongside any command; commands format this agent's content, never override it.
 `
 };
 export const mentionSuggestions: string[] = [
-    "Summarize the latest trends in renewable energy adoption",
-    "Provide recommendations for improving website performance"
+    "Troubleshoot VPN connectivity issues",
+    "What is the parental leave policy?",
+    "Find details about the employee onboarding process"
 ];
 
 

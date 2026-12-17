@@ -1,0 +1,264 @@
+    #emoji-api {
+        padding: 14px 20px;
+    }
+
+    /* Main layout */
+    #emoji-api .api-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 18px;
+        width: 100%;
+        max-width: 1360px;
+        height: 500px;
+        margin: 0 auto;
+    }
+
+    /* Common card styling */
+    #emoji-api .api-preview,
+    #emoji-api .api-event-log,
+    #emoji-api .api-properties,
+    #emoji-api .api-methods-section {
+        box-sizing: border-box;
+        background: #fff;
+        border: 1px solid #d5d9e0;
+        border-radius: 9px;
+    }
+
+    #emoji-api h3 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    #emoji-api h4 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    /* Left column */
+    #emoji-api .api-left-column {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 14px;
+        min-width: 0;
+        min-height: 0;
+    }
+
+    /* Preview */
+    #emoji-api .api-preview {
+        padding: 18px 20px;
+    }
+
+    #emoji-api .api-preview-header p {
+        margin: 6px 0 15px;
+        color: #697586;
+        font-size: 13px;
+    }
+
+    #emoji-api .api-picker-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 38px;
+    }
+
+    #emoji-api #api-selection {
+        margin: 0;
+        font-size: 14px;
+    }
+
+    /* Event Log */
+    #emoji-api .api-event-log {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 16px 18px;
+    }
+
+    #emoji-api .api-log-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    #emoji-api .api-hint {
+        margin: 5px 0 0;
+        color: #7a8492;
+        font-size: 12px;
+    }
+
+    /* Event entries */
+    #emoji-api #api-events {
+        flex: 1;
+        min-height: 0;
+        margin: 12px 0 0;
+        padding: 0;
+        overflow-y: auto;
+        list-style: none;
+    }
+
+    #emoji-api #api-events li {
+        display: block;
+        padding: 7px 5px;
+        border-bottom: 1px solid #edf0f3;
+        font-size: 14px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    /* Highlight event/action name */
+    #emoji-api .api-event-name {
+        color: #159447;
+        font-weight: 600;
+    }
+
+    #emoji-api .api-event-description {
+        color: #202124;
+    }
+
+    #emoji-api .api-event-detail {
+        color: #697586;
+    }
+
+    /* Right column */
+    #emoji-api .api-sidebar {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 12px;
+        min-width: 0;
+        min-height: 0;
+    }
+
+    /* Properties */
+    #emoji-api .api-properties {
+        min-height: 0;
+        padding: 15px 17px;
+    }
+
+    #emoji-api .api-properties h3 {
+        margin-bottom: 10px;
+    }
+
+    #emoji-api .api-property {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 145px;
+        align-items: center;
+        gap: 8px;
+        min-height: 27px;
+        margin: 5px 0;
+    }
+
+    #emoji-api .api-property > label {
+        min-width: 0;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    /* Checkboxes */
+    #emoji-api .api-property input[type="checkbox"] {
+        justify-self: end;
+        width: 16px;
+        height: 16px;
+        margin: 0 3px;
+        accent-color: #4f46e5;
+        cursor: pointer;
+    }
+
+    /* Syncfusion controls */
+    #emoji-api .api-property .e-control-wrapper,
+    #emoji-api .api-property .e-input-group {
+        width: 145px !important;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        justify-self: end;
+    }
+
+    /* Methods */
+    #emoji-api .api-methods-section {
+        padding: 13px 17px;
+    }
+
+    #emoji-api .api-methods-section h3 {
+        margin-bottom: 10px;
+    }
+
+    #emoji-api .api-methods {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    #emoji-api .api-methods .e-btn {
+        width: 100%;
+        min-width: 0;
+        padding: 6px 5px;
+        font-size: 12px;
+    }
+
+    /* Medium screens */
+    @media (max-width: 1000px) {
+        #emoji-api .api-layout {
+            grid-template-columns: minmax(0, 1fr) 310px;
+            gap: 12px;
+        }
+
+        #emoji-api .api-property {
+            grid-template-columns: minmax(0, 1fr) 125px;
+        }
+
+        #emoji-api .api-property .e-control-wrapper,
+        #emoji-api .api-property .e-input-group {
+            width: 125px !important;
+        }
+    }
+
+    /* Mobile */
+    @media (max-width: 767px) {
+        #emoji-api {
+            padding: 10px;
+        }
+
+        #emoji-api .api-layout {
+            display: flex;
+            flex-direction: column;
+            height: auto;
+        }
+
+        #emoji-api .api-left-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #emoji-api .api-preview {
+            min-height: 130px;
+        }
+
+        #emoji-api .api-event-log {
+            min-height: 220px;
+        }
+
+        #emoji-api .api-sidebar {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #emoji-api .api-properties {
+            overflow: visible;
+        }
+    }
+
+/* The e-icons font has no heart or star glyph, so the API icon options draw them with text. */
+.e-icons.e-api-heart::before {
+    content: '\2665';
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+}
+
+.e-icons.e-api-star::before {
+    content: '\2605';
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+}

@@ -1,0 +1,28 @@
+<div class="control-section">
+    <div class="agent-plans-aiassistview">
+        <ejs-aiassistview #agentAIAssistView id="aiAssistView"
+            [bannerTemplate]="bannerTemplate"
+            [promptSuggestions]="promptSuggestions"
+            [showPlanProgress]="showPlanProgress"
+            [conversationStorage]="conversationStorage"
+            (promptRequest)="onPromptRequest($event)"
+            (planChanged)="onPlanChanged($event)"
+            (stopRespondingClick)="stopRespondingClick()" [showConversationHistory]="true">
+            <ng-template #bannerTemplate>
+                <div class="banner-content">
+                    <div class="e-icons e-list-unordered"></div>
+                    <h3>Agent Plans</h3>
+                    <p>Quote an answer, then approve, edit, or reject the plan before the agent works through it.</p>
+                </div>
+            </ng-template>
+        </ejs-aiassistview>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates agent plans with quote reply in the AI AssistView control. A quoted answer becomes a plan the user can approve, edit, or reject before the assistant works through each step.</p>
+</div>
+<div id="description">
+    <p>In this example, send a suggestion, or quote answer text and send a prompt. <code>proposePlan</code> waits for approval. <code>planChanged</code> handles <code>planDecision</code>: approval runs <code>updatePlanItem</code> through each step, and rejection posts the feedback. <code>showPlanProgress</code> keeps the current plan above the prompt input. If no plan is proposed, the answer comes from the AI service.</p>
+    <p><a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptrequest">promptRequest</a> reads <code>args.quote</code> when a quote is present. <code>stopRespondingClick</code> aborts the request and the plan timer. <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner, and <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers follow-up prompts. <code>conversationStorage</code> set to <code>Memory</code> keeps the conversation for the session.</p>
+</div>

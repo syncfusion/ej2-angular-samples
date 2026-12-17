@@ -1,11 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { DayMarkersService, EditService, GanttComponent, GanttModule, SelectionService, ToolbarService } from '@syncfusion/ej2-angular-gantt';
+import { DayMarkersService, EditService, GanttComponent, GanttModule, SelectionService, ToolbarService, NotesEditorService } from '@syncfusion/ej2-angular-gantt';
 import { constraintData } from './data';
 
 @Component({
   selector: 'ej2-ganttconstraint',
   templateUrl: 'constraints.html',
-  providers: [EditService, SelectionService, DayMarkersService, ToolbarService],
+  providers: [EditService, SelectionService, DayMarkersService, ToolbarService, NotesEditorService],
   standalone: true,
   imports: [GanttModule]
 })
@@ -43,6 +43,7 @@ export class GanttConstraintComponent implements OnInit {
       constraintDate: 'ConstraintDate',
       dependency: 'Predecessor',
       parentID: 'ParentID',
+      notes: 'info',
       resourceInfo: 'resources'
     };
     this.columns = [

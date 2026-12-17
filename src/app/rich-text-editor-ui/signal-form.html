@@ -1,0 +1,69 @@
+<div class="control-section">
+    <div class="sample-container">
+        <div class="default-section">
+            <div id="content" class="e-rte-ui-box-form" style="margin: 0 auto; max-width: 750px; padding: 25px;">
+                <form novalidate (submit)="$event.preventDefault(); onSubmit()">
+                    <div class="e-rte-ui-form-group">
+                        <ejs-richtexteditor-ui #rteRef [formField]="rteForm.editor" [enableFormSupport]="true"
+                            [valueFormat]="valueFormat" [extensions]="extensions" [toolbarSettings]="toolbarSettings"
+                            (created)="rteCreated()" [saveInterval]="1" placeholder="Type something...">
+                        </ejs-richtexteditor-ui>
+                    </div>
+                    <div class="e-rte-ui-form-group">
+                        <button type="submit" ejs-button [disabled]="!rteForm().valid()">
+                            Submit
+                        </button>
+                        <button type="button" ejs-button (click)="onReset()" style="margin-left: 20px;">
+                            Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<ejs-toast #formToast id="formToast" [position]="{ X: 'Right', Y: 'Top' }" [showProgressBar]="false"
+    [newestOnTop]="true" [timeOut]="2500" [showCloseButton]="true">
+</ejs-toast>
+<div id="action-description">
+    <p>
+        This sample demonstrates Angular Signal Forms integration with the
+        Rich Text Editor UI. The editor is bound directly to a signal form
+        field through the <code>[formField]</code> directive, enabling value
+        synchronization, validation, and form state management.
+    </p>
+</div>
+<div id="description">
+    <p>
+        The Rich Text Editor UI integrates with Angular Signal Forms through
+        the <code>[formField]</code> directive. The editor value, validation
+        state, and form status are synchronized with the signal form model.
+        The Submit button is enabled only when the editor content satisfies
+        the validation rules.
+    </p>
+    <ul>
+        <li>
+            <code>form(model, schemaFn)</code> - Creates a signal form
+            from a writable signal model.
+        </li>
+        <li>
+            <code>required(path.editor)</code> - Marks the editor content
+            as a required field.
+        </li>
+        <li>
+            <code>validate(path.editor, ...)</code> - Adds custom validation
+            to check the plain-text content length.
+        </li>
+        <li>
+            <code>[formField]="rteForm.editor"</code> - Binds the Rich Text Editor
+            UI to the signal form field.
+        </li>
+        <li>
+            <code>reset()</code> - Resets the signal form to the specified initial values and clears the form interaction state.
+        </li>
+        <li>
+            <code>Toast</code> - Displays a confirmation message after
+            successful form submission.
+        </li>
+    </ul>
+</div>

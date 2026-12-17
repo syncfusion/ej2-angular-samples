@@ -1,0 +1,32 @@
+.primitive-agent-selector {
+    max-width: 720px;
+    margin: 0 auto;
+}
+.primitive-agent-selector .demo-section {
+    margin-bottom: 32px;
+}
+.primitive-agent-selector .demo-composer {
+    border: 1px solid #c8c8c8;
+    border-radius: 12px;
+    padding: 8px;
+    max-width: 640px;
+}
+.primitive-agent-selector .demo-composer textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 0;
+    resize: none;
+    font: inherit;
+    outline: none;
+}
+.primitive-agent-selector .demo-composer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.primitive-agent-selector .demo-pickers {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}

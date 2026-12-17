@@ -1,0 +1,70 @@
+<div id="scheduleUndoRedo" class="col-lg-12 control-section">
+  <div class="content-wrapper undo-redo-sample-wrapper">
+    <div class="undo-redo-toolbar-container">
+      <div class="undo-redo-action-group">
+        <button id="undoBtn" class="e-btn undo-redo-btn" title="Revert last action (Ctrl+Z)"
+          [disabled]="undoCount === 0" (click)="onUndo()">
+          <span class="e-btn-icon e-icons e-undo"></span>
+          <span class="e-tbar-btn-text">Undo</span>
+          <span id="undoCount">{{ undoCount }}</span>
+        </button>
+        <button id="redoBtn" class="e-btn undo-redo-btn" title="Re-apply reverted action (Ctrl+Y)"
+          [disabled]="redoCount === 0" (click)="onRedo()">
+          <span class="e-btn-icon e-icons e-redo"></span>
+          <span class="e-tbar-btn-text">Redo</span>
+          <span id="redoCount">{{ redoCount }}</span>
+        </button>
+        <div class="undo-redo-separator"></div>
+        <button id="clearBtn" class="e-btn e-flat undo-redo-btn" title="Clear all history"
+          [disabled]="undoCount === 0 && redoCount === 0" (click)="onClear()">
+          <span class="e-btn-icon e-icons e-trash"></span>
+          <span class="e-tbar-btn-text">Clear History</span>
+        </button>
+      </div>
+    </div>
+
+    <ejs-schedule #scheduleObj id="Schedule" width="100%" height="650px" [selectedDate]="selectedDate"
+      currentView="Week" [views]="views" [undoRedoSettings]="undoRedoSettings" [eventSettings]="eventSettings"
+      (eventRendered)="onEventRendered($event)" (actionComplete)="onActionComplete($event)">
+    </ejs-schedule>
+  </div>
+</div>
+
+<div id="action-description">
+  <p>
+    This demo showcases the <strong>Undo and Redo</strong> capability of the Scheduler component in a Team Task Planning scenario. Users can effortlessly revert and re-apply event creations, updates, deletions, drag-and-drop movements, and duration resizes.
+  </p>
+</div>
+
+<div id="description">
+    <p>
+        The <strong>Undo / Redo</strong> feature enables complete tracking of user modifications in the Scheduler. Once the <code>UndoRedo</code> module is injected, all add, edit, delete, drag, and resize actions are automatically recorded and can be reverted or restored as needed.
+    </p>
+    <p>
+        In this demo, a compact right-aligned toolbar provides immediate control and visibility over action history:
+    </p>
+    <ul>
+        <li>
+            <strong>Undo:</strong> Reverts the last add, edit, delete, drag, or resize operation, or can be triggered using the standard Undo keyboard shortcut
+            (<code>Ctrl + Z</code> on Windows/Linux, <code>⌘ + Z</code> on macOS).
+        </li>
+        <li>
+            <strong>Redo:</strong> Re-applies the most recently reverted action, or can be triggered using the standard Redo keyboard shortcut
+            (<code>Ctrl + Y</code> or <code>Ctrl + Shift + Z</code> on Windows/Linux,
+            <code>⌘ + Shift + Z</code> on macOS).
+        </li>
+        <li>
+            <strong>Clear History:</strong> Clears both undo and redo stacks, removing all recorded action history.
+        </li>
+    </ul>
+    <p>
+        <strong>Module Injection</strong>
+    </p>
+    <p>
+        To enable undo and redo support, import the <code>UndoRedo</code> module from <code>@syncfusion/ej2-angular-schedule</code> and inject it using <code>Schedule.Inject(UndoRedo)</code>.
+    </p>
+
+    <p>
+      Looking for the full Angular Scheduler component overview, features, pricing, and documentation? Visit our <a target="_blank" href="https://www.syncfusion.com/scheduler-sdk/angular-scheduler">Angular Scheduler</a> component page.
+    </p>
+</div>

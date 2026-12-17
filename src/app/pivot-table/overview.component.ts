@@ -2,7 +2,7 @@ import { Component, OnInit, ViewEncapsulation, ViewChild } from '@angular/core';
 import {
     IDataOptions, PivotView, FieldListService, CalculatedFieldService,
     ToolbarService, ConditionalFormattingService, ToolbarItems, DisplayOption, IDataSet,
-    NumberFormattingService,PivotViewModule, IAxisSet, GroupingBarService, GroupingService, VirtualScrollService, DrillThroughService, QueryCellInfoEventArgs, PDFExportService, ExcelExportService
+    NumberFormattingService,PivotViewModule, IAxisSet, GroupingBarService, GroupingService, VirtualScrollService, DrillThroughService, QueryCellInfoEventArgs, PDFExportService, HtmlExportService, ExcelExportService
 } from '@syncfusion/ej2-angular-pivotview';
 import { GridSettings } from '@syncfusion/ej2-pivotview/src/pivotview/model/gridsettings';
 import { enableRipple, createElement, select, Browser } from '@syncfusion/ej2-base';
@@ -24,7 +24,7 @@ let Universitydata: IDataSet[] = require('./universitydata.json');
     templateUrl: 'overview.html',
     encapsulation: ViewEncapsulation.None,
     styleUrls: ['overview.css'],
-    providers: [CalculatedFieldService, ToolbarService, ConditionalFormattingService, FieldListService, NumberFormattingService, GroupingBarService, GroupingService, VirtualScrollService, DrillThroughService, PDFExportService, ExcelExportService],
+    providers: [CalculatedFieldService, ToolbarService, ConditionalFormattingService, FieldListService, NumberFormattingService, GroupingBarService, GroupingService, VirtualScrollService, DrillThroughService, PDFExportService, HtmlExportService, ExcelExportService],
     standalone: true,
     imports: [PivotViewModule, SBActionDescriptionComponent, SBDescriptionComponent]
 })

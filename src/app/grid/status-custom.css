@@ -1,0 +1,94 @@
+#status-bar-custom .control-section.sb-property-border {
+    border-right: none;
+}
+
+.status-custom-console hr {
+    margin: 1px 10px 1px 0;
+}
+
+.status-custom-console {
+    border-top: 1px solid #d6d6d6;
+    padding: 18px 16px 0;
+}
+
+.status-custom-console .console-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.status-custom-console .console-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.material3 .status-custom-console button,
+.material3-dark .status-custom-console button {
+    border: 1px solid #d1d5db;
+    box-shadow: none;
+}
+
+.status-custom-console .console-output {
+    height: 110px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+.status-custom-console .event-log {
+    display: block;
+    text-align: left;
+    width: 100%;
+}
+
+.status-custom-console .console-message {
+    display: block;
+}
+
+.market-summary-panel {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 8px;
+}
+
+.market-summary-panel .panel-label {
+    font-weight: 600;
+}
+
+.market-summary-panel.market-summary {
+    color: #2563eb;
+}
+
+.market-summary-panel.filtered-records {
+    color: #16a34a;
+}
+
+.market-summary-panel.selected-records {
+    color: #dc2626;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.market-summary-panel.selected-records .selected-rows-button {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    height: 26px;
+    margin-left: 8px;
+    padding: 0px 12px;
+    width: 82px;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.material3 #status-bar-custom .selected-rows-button,
+.material3-dark #status-bar-custom .selected-rows-button {
+    border: 1px solid #d1d5db;
+}
+
+.market-summary-panel.filtered-records .panel-value,
+.market-summary-panel.market-summary .panel-value {
+    font-weight: 500;
+}

@@ -56,7 +56,12 @@ import { StockChartSampleModule } from '../stock-chart/stock-chart.module';
 import { TreemapSampleModule } from '../treemap/treemap.module';
 import { HeatmapSampleModule } from '../heatmap-chart/heatmap-chart.module';
 import { DiagramSampleModule } from '../diagram/diagram.module';
+import { WorkflowDesignerSampleModule } from '../workflow-designer/workflow-designer.module';
 import { BarcodeSampleModule } from '../barcode/barcode.module';
+import { AztecSampleModule } from '../aztec/aztec.module';
+import { DatamatrixSampleModule } from '../datamatrix/datamatrix.module';
+import { DotcodeSampleModule } from '../dotcode/dotcode.module';
+import { QrcodeSampleModule } from '../qrcode/qrcode.module';
 import { SparklineSampleModule } from '../sparkline/sparkline.module';
 import { SmithchartSampleModule } from '../smith-chart/smith-chart.module';
 import { ColorPickerSampleModule } from '../color-picker/color-picker.module';
@@ -104,6 +109,7 @@ import { SankeySampleModule } from '../sankey-chart/sankey-chart.module';
 import { InlineAIAssistSampleModule } from '../inline-ai-assist/inline-ai-assist.module';
 import { FormBuilderSampleModule } from '../form-builder/form-builder.module';
 import { RTEUISampleModule } from '../rich-text-editor-ui/rich-text-editor-ui.module';
+import { EmojiPickerSampleModule } from '../emoji-picker/emoji-picker.module';
 
 const appRoutes: any = [
     //SmartPasteButton
@@ -156,6 +162,7 @@ const appRoutes: any = [
     { path: 'arcgauge', loadChildren: import('../arc-gauge/arc-gauge.module').then(m=>m.ArcGaugeSampleModule) },
     { path: 'circulargauge', loadChildren: import('../circular-gauge/circular-gauge.module').then(m=>m.CircularGaugeSampleModule) },
     { path: 'diagram', loadChildren: import('../diagram/diagram.module').then(m=>m.DiagramSampleModule) },
+    { path: 'workflow-designer', loadChildren: import('../workflow-designer/workflow-designer.module').then(m=>m.WorkflowDesignerSampleModule) },
     { path: 'heatmap-chart', loadChildren: import('../heatmap-chart/heatmap-chart.module').then(m=>m.HeatmapSampleModule) },
     { path: 'lineargauge', loadChildren: import('../linear-gauge/linear-gauge.module').then(m=>m.LinearGaugeSampleModule) },
     { path: 'maps', loadChildren: import('../maps/maps.module').then(m=>m.MapsSampleModule) },
@@ -164,6 +171,10 @@ const appRoutes: any = [
     { path: ':theme/range-navigator/:sample', redirectTo: 'material/range-navigator/default' },
     { path: 'smithchart', loadChildren: import('../smith-chart/smith-chart.module').then(m=>m.SmithchartSampleModule) },
     { path: 'barcode', loadChildren: import('../barcode/barcode.module').then(m=>m.BarcodeSampleModule) },
+    { path: 'aztec', loadChildren: () => import('../aztec/aztec.module').then(m=>m.AztecSampleModule) },
+    { path: 'datamatrix', loadChildren: import('../datamatrix/datamatrix.module').then(m=>m.DatamatrixSampleModule) },
+    { path: 'qrcode', loadChildren: import('../qrcode/qrcode.module').then(m=>m.QrcodeSampleModule) },
+    { path: 'dotcode', loadChildren: import('../dotcode/dotcode.module').then(m=>m.DotcodeSampleModule) },
     { path: 'sparkline', loadChildren: import('../sparkline/sparkline.module').then(m=>m.SparklineSampleModule) },
     { path: 'treemap', loadChildren: import('../treemap/treemap.module').then(m=>m.TreemapSampleModule) },
     { path: 'bulletchart', loadChildren: import('../bullet-chart/bullet-chart.module').then(m=>m.BulletChartSampleModule) },
@@ -258,6 +269,8 @@ const appRoutes: any = [
     { path: ':theme/otp-input/:sample', redirectTo: 'material/otp-input/default' },
     { path: 'speech-to-text', loadChildren: import('../speech-to-text/speech-to-text.module').then(m=>m.SpeechToTextSampleModule) },
     { path: ':theme/speech-to-text/:sample', redirectTo: 'material/speech-to-text/default' },
+    { path: 'emoji-picker', loadChildren: import('../emoji-picker/emoji-picker.module').then(m=>m.EmojiPickerSampleModule) },
+    { path: ':theme/emoji-picker/:sample', redirectTo: 'material/emoji-picker/overview' },
     // layouts
     { path: ':theme/avatar/:sample', redirectTo: 'material/avatar/default' },
     { path: ':theme/card/:sample', redirectTo: 'material/card/default' },
@@ -309,12 +322,17 @@ const appRoutes: any = [
         ArcGaugeSampleModule,
         CircularGaugeSampleModule,
         DiagramSampleModule,
+        WorkflowDesignerSampleModule,
         HeatmapSampleModule,
         LinearGaugeSampleModule,
         MapsSampleModule,
         RangeNavigatorSampleModule,
         SmithchartSampleModule,
         BarcodeSampleModule,
+        AztecSampleModule,
+        DatamatrixSampleModule,
+        DotcodeSampleModule,
+        QrcodeSampleModule,
         SparklineSampleModule,
         TreemapSampleModule,
         BulletChartSampleModule,
@@ -362,6 +380,7 @@ const appRoutes: any = [
         RatingSampleModule,
         OtpInputSampleModule,
         SpeechToTextSampleModule,
+        EmojiPickerSampleModule,
         // calendars
         ScheduleSampleModule,
         CalendarSampleModule,

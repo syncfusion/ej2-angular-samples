@@ -65,8 +65,13 @@
             "upcE": "UPC-E",
             "code39": "Code39",
             "code39Extd": "Code 39 Extended",
-            "qrCode": "QR Code",
-            "datamatrix": "Data Matrix"
+            "pdf417": "PDF417"
+        }
+    },
+    "aztec": {
+        "ControlName": "Aztec",
+        "Samples": {
+            "aztec": "Aztec"
         }
     },
      "breadcrumb" : {
@@ -327,6 +332,13 @@
             "analytics-dashboard": "SEO Analytics Dashboard"
         }
     },
+    "datamatrix": {
+        "ControlName": "Datamatrix",
+        "Samples": {
+            "datamatrix": "Data Matrix",
+            "gs1datamatrix": "GS1 DataMatrix"
+        }
+    },
     "datepicker": {
         "ControlName": "DatePicker",
         "Samples": {
@@ -448,6 +460,22 @@
             "multiple-dialogs": "Multiple Dialogs"
         }
     },
+    "workflow-designer": {
+        "ControlName": "Workflow Designer",
+        "Samples": {
+            "default-functionalities": "Default Functionalities",
+            "expense-approval": "Expense Approval",
+            "invoice-match": "Invoice Match",
+            "onboarding": "Employee Onboarding"
+        }
+    },
+    "dotcode": {
+        "ControlName": "DotCode",
+        "Samples": {
+            "dotcode": "DotCode",
+            "gs1dotcode": "GS1 DotCode"
+        }
+    },
     "image-editor": {
         "ControlName": "Image Editor",
         "Samples": {
@@ -512,8 +540,7 @@
     "form-renderer": {
         "ControlName": "Form Renderer",
         "Samples": {
-            "default": "Default Functionalities",
-            "custom-components": "Custom components"
+            "default": "Default Functionalities"
         }
     },
     "gantt": {
@@ -938,6 +965,13 @@
             "grid": "Integration with Data Grid"
         }
     },
+    "qrcode": {
+        "ControlName": "QR Code",
+        "Samples": {
+            "qrCode": "QR Code",
+            "gs1qrcode": "GS1 QR Code"
+        }
+    },
     "range-navigator": {
         "ControlName": "Range Selector",
         "Samples": {
@@ -1005,14 +1039,27 @@
             "basic-editing": "Basic Editing",
             "full-featured-editing": "Full Featured Editing",
             "inline-editing": "Inline Editing",
+            "markdown-editor": "Markdown Editor",
+            "ai-assistant": "AI Assistant",
+            "comments": "Comments & Review",
+            "find-replace": "Find and Replace",
+            "word-import-export": "Word Import & Export",
+            "html-import-export": "HTML Import & Export",
+            "markdown-import-export": "Markdown Import & Export",
+            "pdf-export": "PDF Export",
+            "insert-media": "Insert Media",
+            "insert-special-characters": "Insert Special Characters",
             "toolbar": "Toolbar",
+            "resizable-editor": "Resizable Editor",
             "slash-commands": "Slash Commands",
             "properties": "Properties",
             "methods": "Methods",
             "events": "Events",
             "email-composer": "Email Composer",
             "forum-post-editor": "Forum Post Editor",
+            "form-validation": "Form Validation",
             "html-preview": "HTML Preview",
+            "custom-extension": "Custom Extensions",
             "editor-in-dialog": "Editor in Dialog",
             "chat-ui": "Chat UI",
             "tab": "Tab"
@@ -1174,6 +1221,14 @@
             "default": "Default Functionalities",
             "use-case": "Use Case",
             "integration": "AI AssistView"
+        }
+    },
+    "emoji-picker": {
+        "ControlName": "Emoji Picker",
+        "Samples": {
+            "overview": "Overview",
+            "chat-ui": "Chat UI",
+            "api": "API"
         }
     },
     "stepper": {

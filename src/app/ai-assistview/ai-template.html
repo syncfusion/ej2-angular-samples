@@ -1,11 +1,13 @@
 <div class="control-section">
     <div class="template-aiassistview">
-        <ejs-aiassistview #templateAiAssistView [promptSuggestionsHeader]="promptSuggestionsHeader" [responseAnimationTemplate]="responseAnimationTemplate" [promptSuggestions]="suggestion" [toolbarSettings]="toolbarSettings" (promptRequest)="promptRequest($event)" (created)="created()" [enableStreaming]="true">
+        <ejs-aiassistview #templateAiAssistView conversationStorage="Memory" [showResponseAvatar]="false" [promptSuggestions]="suggestion" [toolbarSettings]="toolbarSettings" (promptRequest)="promptRequest($event)" (created)="created()" [showConversationHistory]="true">
+            <!-- [promptSuggestionsHeader]="promptSuggestionsHeader" -->
+            <!-- [responseAnimationTemplate]="responseAnimationTemplate" -->
             <ng-template #bannerTemplate>
                 <div class="banner-content">
                     <h3><span class="e-icons e-assistview-icon"></span>AI Assistance</h3>
                     <div id="bannerCarousel">
-                        <ejs-carousel #carousel width="100%" height="60%" [buttonsVisibility]='buttonsVisibility' [showIndicators]='showIndicators' [partialVisible]="partialVisible" [dataSource]="dataSource">
+                        <ejs-carousel #carousel style="display:block;" width="100%" height="60%" (click)="handleAction($event)" (touchstart)="handleAction($event)" [buttonsVisibility]='buttonsVisibility' [showIndicators]='showIndicators' [partialVisible]="partialVisible" [dataSource]="dataSource">
                             <ng-template #itemTemplate let-data>
                                 <div class="carousel-template">
                                     <img src="{{data.imagePath}}" alt="{{data.title}}"/>
@@ -53,23 +55,27 @@
                     <div class="content" [innerHTML]='data.response'></div>
                 </div>
             </ng-template>
+            <!--
             <ng-template #promptSuggestionItemTemplate let-data>
                 <div class='suggestion-item active'>
                     <span class="e-icons e-circle-info"></span>
                     <div class="content">{{data.promptSuggestion}}</div>
                 </div>
             </ng-template>
+            -->
         </ejs-aiassistview>
     </div>
 </div>
 
 <div id="action-description">
-    <p>This sample demonstrates the template functionality of the AI AssistView component.</p>
+    <p>This sample demonstrates templates in AI AssistView. The banner, prompts, and responses use custom markup, and choosing a banner card sends that suggestion as a prompt.</p>
 </div>
 <div id="description">
-    <p>In this example, the AI AssistView component uses customizable templates for the banner, prompts, responses, loading indicator and suggestions. We have used the  <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a>,  <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptitemtemplate">promptItemTemplate</a>,  <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#responseitemtemplate">responseItemTemplate</a>,  <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptsuggestionitemtemplate">promptSuggestionItemTemplate</a> and responseAnimationTemplate to define the structure and appearance of these elements.
-    </p>
-    <p>
-        By using the  <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#executeprompt">executePrompt</a> method you can trigger the prompt request externally and generate the output based on the  <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptrequest">promptRequest</a> data returned. If found, the response will be displayed and suggestions updated.
-    </p>
+    <p>In this example, the sample demonstrates the following:</p>
+    <ul>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> hosts a carousel of suggestion cards.</li>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptitemtemplate">promptItemTemplate</a> and <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#responseitemtemplate">responseItemTemplate</a> set the prompt and response layout.</li>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#executeprompt">executePrompt</a> sends a carousel suggestion. <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptrequest">promptRequest</a> returns the answer, and <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> updates afterward.</li>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#toolbarsettings">toolbarSettings</a> adds a right-aligned user menu. <code>stopRespondingClick</code> aborts the streamed answer.</li>
+    </ul>
 </div>

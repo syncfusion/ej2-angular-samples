@@ -39,8 +39,15 @@ export class LineRoutingComponent {
     connector.targetDecorator = { style: { fill: '#707070 ', strokeColor: '#707070 ' } };
     return connector;
   }
+  private diagramCreated: boolean = false;
   public create(args: Object): void {
+    this.diagramCreated = true;
     this.diagram.fitToPage();
+  }
+  public load(): void {
+    if (this.diagramCreated) {
+      this.diagram.fitToPage();
+    }
   }
   ngOnInit(): void {
     this.constraints = DiagramConstraints.Default | (DiagramConstraints.Bridging | DiagramConstraints.LineRouting);

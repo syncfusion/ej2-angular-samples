@@ -1,0 +1,22 @@
+{
+  "name": "Data Matrix",
+  "directory": "datamatrix",
+  "category": "Data Visualization",
+  "ftName": "datamatrix",
+  "type": "update",
+  "samples": [
+    {
+      "url": "datamatrix",
+      "name": "Data Matrix",
+      "description": "This example shows how to display encoded text or numerical values as the label using the Barcode component",
+      "category": "Getting Started"
+    },
+    {
+      "url": "gs1datamatrix",
+      "name": "GS1 DataMatrix",
+      "description": "This sample demonstrates how to generate a GS1 DataMatrix barcode. Its compact two-dimensional symbol encodes GS1 application identifiers for item identification and traceability labels.",
+      "category": "Getting Started",
+      "type": "new"
+    }
+  ]
+}

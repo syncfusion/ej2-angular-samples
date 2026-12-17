@@ -1,0 +1,53 @@
+<div class="col-lg-12 control-section">
+    <div class="wf-layout">
+        <div class="wf-designer">
+            <ejs-workflowdesigner #workflow id="workflow"
+                style="border: 1px solid #e5e7eb;"
+                height="600px"
+                (notificationRequested)="onNotifyRequested($event)"
+                (created)="onCreated()">
+            </ejs-workflowdesigner>
+        </div>
+        <aside class="wf-panel" aria-label="Layout options">
+            <div class="wf-section">
+                <span class="wf-label">Top Toolbar</span>
+                <ejs-checkbox label="Show Toolbar" [checked]="true" (change)="toggleToolbar($event)"></ejs-checkbox>
+                <div class="wf-checks">
+                    @for (item of toolbarItems; track item.value) {
+                        <ejs-checkbox [label]="item.label" [checked]="true" (change)="toolbarItem(item.value, $event)"></ejs-checkbox>
+                    }
+                </div>
+            </div>
+            <div class="wf-section">
+                <span class="wf-label">Canvas Toolbar</span>
+                <div class="wf-checks">
+                    @for (item of canvasItems; track item.value) {
+                        <ejs-checkbox [label]="item.label" [checked]="true" (change)="canvasItem(item.value, $event)"></ejs-checkbox>
+                    }
+                </div>
+            </div>
+            <div class="wf-section">
+                <span class="wf-label">Step Collection</span>
+                <ejs-checkbox label="Show Step Collection" [checked]="true" (change)="toggleCollection($event)"></ejs-checkbox>
+            </div>
+            <div class="wf-section">
+                <span class="wf-label">Workflow Actions</span>
+                <div class="wf-row wf-row-1">
+                    <button ejs-button (click)="addNote()">Add Sticky Note</button>
+                    <button ejs-button (click)="removeEnd()">Remove End Step</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates how to configure the toolbars and panels of the Angular Workflow Designer. You choose which commands and panels appear and drive the canvas from your own buttons.</p>
+</div>
+
+<div id="description">
+    <p>The <strong>Top Toolbar</strong> provides the main workflow commands. Use it to arrange the workflow layout, execute the workflow, lock the canvas, and import or export workflows.</p>
+    <p>The <strong>Canvas Toolbar</strong> helps you work with the canvas. Use it to add and select elements, add sticky notes, move around the canvas, control the zoom level, fit the workflow to the screen, reset the zoom, or clear the canvas.</p>
+    <p>The <strong>Step Collection</strong> displays the available workflow steps that can be added to the canvas.</p>
+    <p>The <strong>Workflow Actions</strong> section provides quick actions to add a sticky note or remove the end step.</p>
+</div>

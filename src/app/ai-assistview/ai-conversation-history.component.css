@@ -1,0 +1,15 @@
+.conversation-history-aiassistview {
+    height: 620px;
+    width: 70vw;
+    margin: 0 auto;
+}
+
+.conversation-history-aiassistview .banner-content .e-history:before {
+    font-size: 35px;
+}
+
+@media only screen and (max-width: 750px) {
+    .conversation-history-aiassistview {
+        width: 100%;
+    }
+}

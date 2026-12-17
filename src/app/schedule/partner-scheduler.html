@@ -1,0 +1,71 @@
+<div class="col-lg-12 control-section">
+  <div class="content-wrapper partner-scheduler-wrapper">
+    <div class="partner-scheduler-container">
+      <ejs-schedule #scheduleObj1 id="Scheduler1" width='100%' height='375px' [selectedDate]="selectedDate"
+        currentView="TimelineWeek" [timeScale]="timeScale" startHour="06:00" endHour="20:00" [showHeaderBar]="true"
+        [rowAutoHeight]="true" [group]="group" [eventSettings]="eventSettings" (eventRendered)="onEventRendered($event)"
+        (scrollChange)="onScrollChange1($event)" (actionComplete)="onActionComplete($event, scheduleObj1)">
+        <e-resources>
+          <e-resource field='ResourceId' title='Resource' name='Projects' [allowMultiple]='false'
+            [dataSource]='schedule1Resources' textField='Text' idField='Id' colorField='Color'></e-resource>
+        </e-resources>
+        <e-views>
+          <e-view option="TimelineWeek"></e-view>
+        </e-views>
+        <ng-template #resourceHeaderTemplate let-data>
+          <div class="template-wrap">
+            <div class="resource-image {{getEmployeeImage(data)}}"></div>
+            <div class="resource-details">
+              <div class="resource-name">{{getEmployeeName(data)}}</div>
+              <div class="resource-designation">{{getEmployeeRole(data)}}</div>
+            </div>
+          </div>
+        </ng-template>
+      </ejs-schedule>
+      <ejs-schedule #scheduleObj2 id="Scheduler2" width='100%' height='300px' [selectedDate]="selectedDate"
+        currentView="TimelineWeek" [timeScale]="timeScale" startHour="06:00" endHour="20:00" [showHeaderBar]="true"
+        [rowAutoHeight]="true" [group]="group" [eventSettings]="eventSettings" (eventRendered)="onEventRendered($event)"
+        (scrollChange)="onScrollChange2($event)" (actionComplete)="onActionComplete($event, scheduleObj2)">
+        <e-resources>
+          <e-resource field='ResourceId' title='Resource' name='Projects' [allowMultiple]='false'
+            [dataSource]='schedule2Resources' textField='Text' idField='Id' colorField='Color'></e-resource>
+        </e-resources>
+        <e-views>
+          <e-view option="TimelineWeek"></e-view>
+        </e-views>
+        <ng-template #resourceHeaderTemplate let-data>
+          <div class="template-wrap">
+            <div class="resource-image {{getEmployeeImage(data)}}"></div>
+            <div class="resource-details">
+              <div class="resource-name">{{getEmployeeName(data)}}</div>
+              <div class="resource-designation">{{getEmployeeRole(data)}}</div>
+            </div>
+          </div>
+        </ng-template>
+      </ejs-schedule>
+    </div>
+  </div>
+</div>
+
+<div id="action-description">
+    <p>
+        This sample demonstrates how two Scheduler instances that stay synchronized. Scrolling (horizontal and
+        vertical), date and view navigation, and creating, editing, or deleting appointments in one Scheduler are
+        reflected in the other. Each Scheduler shows a different set of resources, so multiple teams can be compared
+        side by side on the same timeline.
+    </p>
+</div>
+<div id="description">
+    <p>
+        The <code>ScrollTracker</code> module is injected to stay synchronized two Scheduler instances while scrolling. When the <code>scrollChange</code> event is
+        triggered, the current scroll position is applied to the partner Scheduler with the
+        <code>setScrollPosition</code> method. A synchronization flag stops the two Schedulers from updating each
+        other in a loop, and the flag is reset with <code>requestAnimationFrame</code>.
+    </p>
+    <p>
+        Both Schedulers use the same appointment data source, so a change made in one is available to the other.
+        Navigation and appointment changes are synchronized in the <code>actionComplete</code> event.
+    </p>
+     Looking for the full Angular Scheduler component overview, features, pricing, and documentation? Visit our <a href="https://www.syncfusion.com/angular-components/angular-scheduler" target="_blank" rel="noopener noreferrer">Angular Scheduler</a> page.
+</div>
+

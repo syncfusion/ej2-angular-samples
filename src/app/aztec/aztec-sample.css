@@ -1,0 +1,51 @@
+.aztec-sample-preview {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 280px;
+  min-width: 280px;
+  margin: 14px 17px;
+  padding: 24px;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  border: 2px solid lightgray;
+}
+
+.aztec-sample-preview-control {
+  display: flex;
+  width: 100%;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.aztec-sample-preview-control svg,
+.aztec-sample-preview-control canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.aztec-sample-panel .row {
+  margin: 8px 0 0;
+}
+
+.aztec-sample-panel .top {
+  margin-top: 10px;
+}
+
+.aztec-sample-panel .barcode-panel-left {
+  padding-left: 0;
+}
+
+.aztec-sample-panel .property-panel-header {
+  margin-top: 12px;
+}
+
+.aztec-sample-error {
+  margin: 8px 14px 0;
+  padding: 8px 10px;
+  background: #fce8e6;
+  color: #b3261e;
+  font-size: 13px;
+  font-weight: 600;
+}

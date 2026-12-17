@@ -1,0 +1,26 @@
+<div class="control-section">
+    <div class="math-aiassistview">
+        <ejs-aiassistview #mathAIAssistView id="aiAssistView"
+            [bannerTemplate]="bannerTemplate"
+            [promptSuggestions]="promptSuggestions"
+            [conversationStorage]="conversationStorage"
+            (promptRequest)="onPromptRequest($event)"
+            (stopRespondingClick)="stopRespondingClick()" [showConversationHistory]="true">
+            <ng-template #bannerTemplate>
+                <div class="banner-content">
+                    <div class="e-icons e-calculation"></div>
+                    <h3>Math Equations</h3>
+                    <p>LaTeX formulas in answers render with KaTeX.</p>
+                </div>
+            </ng-template>
+        </ejs-aiassistview>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates math equations in the AI AssistView control. LaTeX formulas in answers render with KaTeX.</p>
+</div>
+<div id="description">
+    <p>In this example, pick a suggestion or ask a math question. <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptrequest">promptRequest</a> sends the prompt to the AI service, and <code>addPromptResponse</code> adds the answer so LaTeX in the response can render with KaTeX. <code>stopRespondingClick</code> aborts the request.</p>
+    <p><a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers the quadratic formula, compound interest, and the Fourier transform. <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner, and <code>conversationStorage</code> set to <code>Memory</code> keeps the conversation for the session.</p>
+</div>

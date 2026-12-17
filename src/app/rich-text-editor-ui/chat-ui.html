@@ -19,9 +19,9 @@
                             id="editor"
                             placeholder="Type a message..."
                             [valueFormat]="'html'"
-                            [slashCommandSettings]="slashCommandSettings"
+                            [dialogSettings]="dialogSettings"
                             [toolbarSettings]="toolbarSettings"
-                            (created)="onEditorCreated()">
+                            (created)="onEditorCreated()" [extensions]='extensions'>
                         </ejs-richtexteditor-ui>
                     </div>
                 </ng-template>
@@ -31,18 +31,14 @@
 </div>
 
 <div id="action-description">
-    <p>
-        This sample demonstrates a chat interface built using the Angular
-        Chat UI component and Rich Text Editor UI as the message composer.
-    </p>
+    <p>This sample demonstrates the Chat UI component integrated with the Rich Text Editor UI component, where the
+        editor is placed in the chat footer to compose and send rich messages.</p>
 </div>
 
 <div id="description">
-    <p>
-        The Chat UI component is rendered using Angular component integration
-        and the Rich Text Editor UI is used as the message composer.
-    </p>
-
+    <p>The Rich Text Editor UI is hosted inside the chat footer, where the available width is limited by the chat
+        panel. The built-in dialogs are therefore hosted on the document body so that they are not clipped by the
+        narrow footer.</p>
     <ul>
         <li>
             <code>Chat UI</code> is rendered declaratively using
@@ -58,6 +54,10 @@
         </li>
         <li>
             <code>Slash Command</code> is enabled in the editor.
+        </li>
+        <li>
+            <code>dialogSettings.target</code> - Set to <code>'body'</code> to host the built-in dialogs on
+            <code>document.body</code> instead of inside the editor container.
         </li>
     </ul>
 </div>

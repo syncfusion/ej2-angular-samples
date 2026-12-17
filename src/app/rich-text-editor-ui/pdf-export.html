@@ -1,0 +1,27 @@
+<div class="control-section">
+    <div class="sample-container">
+        <div class="default-section">
+            <ejs-richtexteditor-ui
+                id='editor'
+                #editor
+                [value]='value'
+                [valueFormat]='valueFormat'
+                [toolbarSettings]='tools'
+                [importExportSettings]='importExportSettings'
+                [extensions]='extensions'>
+            </ejs-richtexteditor-ui>
+        </div>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates exporting Rich Text Editor UI content as a PDF document.</p>
+</div>
+
+<div id="description">
+    <p>Use the <code>Export PDF</code> toolbar item to convert the current editor content to a PDF document and download it.</p>
+
+    <p>The PDF conversion service and downloaded file name are configured with the <code>importExportSettings.exportPDF.serviceUrl</code> and <code>importExportSettings.exportPDF.fileName</code> properties.</p>
+
+    <p>This sample uses the <code>basicExtension</code> for essential editing features and the <code>importExportExtension</code> for pdf export functionality, along with additional extensions for formatting and content editing.</p>
+</div>

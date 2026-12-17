@@ -1,0 +1,15 @@
+.citations-aiassistview {
+    height: 620px;
+    width: 70vw;
+    margin: 0 auto;
+}
+
+.citations-aiassistview .banner-content .e-bookmark:before {
+    font-size: 35px;
+}
+
+@media only screen and (max-width: 750px) {
+    .citations-aiassistview {
+        width: 100%;
+    }
+}

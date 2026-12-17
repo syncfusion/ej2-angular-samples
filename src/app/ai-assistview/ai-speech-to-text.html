@@ -4,17 +4,15 @@
           #assistView
           (promptRequest)="onPromptRequest($event)"
           [toolbarSettings]="toolbarSettings"
-          [footerToolbarSettings] ="footerToolbarSettings"
           [enableAttachments] = "enableAttachments"
           [attachmentSettings]="attachmentSettings"
           [speechToTextSettings] = "speechToTextSettings"
-          (stopRespondingClick)="stopRespondingClick()"
-        >
+          (stopRespondingClick)="stopRespondingClick()" [showConversationHistory]="true">
           <ng-template #bannerTemplate>
-            <div class="banner-info">
+            <div class="banner-content">
             <div class="e-icons e-listen-icon"></div>
             <h3>Speech To Text</h3>
-            <i>Click the below mic-button to convert your voice to text.</i>
+            <p>Click the below mic-button to convert your voice to text.</p>
         </div>
           </ng-template>
         </ejs-aiassistview>
@@ -33,9 +31,6 @@
       The sample demonstrates the following features:
     </p>
     <ul>
-      <li>
-        The <code>footerToolbarSettings</code> to customize the footer options with speech to text, attachments and a send icon.
-      </li>
       <li>
         The <code>speechToTextSettings</code> adds the speech to text button at the footer to captures voice input and transcribes it into text.
       </li>

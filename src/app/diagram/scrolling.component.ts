@@ -3,7 +3,8 @@ import { DiagramComponent, SymbolPaletteModule, DiagramModule } from '@syncfusio
 import {
   Diagram, NodeModel, UndoRedo, ConnectorModel, PointPortModel, Connector, FlowShapeModel,
   SymbolInfo, IDragEnterEventArgs, SnapSettingsModel, MarginModel, TextStyleModel, StrokeStyleModel,
-  OrthogonalSegmentModel, Node, PaletteModel, ScrollSettingsModel, Rect
+  OrthogonalSegmentModel, Node, PaletteModel, ScrollSettingsModel, Rect,
+  RulerSettingsModel
 } from '@syncfusion/ej2-diagrams';
 import { ExpandMode } from '@syncfusion/ej2-navigations';
 import { paletteIconClick } from './script/diagram-common';
@@ -30,9 +31,13 @@ export class ScrollingComponent {
   @ViewChild('diagram')
   //Diagram Properties
   public diagram: DiagramComponent;
-  constructor() {​​​​​​​
-    
-}​​​​​​​
+  constructor() {
+
+  } public rulerSettings: RulerSettingsModel = {
+    showRulers: true,
+    // Display the ruler values in inches.
+    measurementUnit: 'Pixel'
+  }
   public terminator: FlowShapeModel = { type: 'Flow', shape: 'Terminator' };
   public process: FlowShapeModel = { type: 'Flow', shape: 'Process' };
   public decision: FlowShapeModel = { type: 'Flow', shape: 'Decision' };
@@ -61,9 +66,7 @@ export class ScrollingComponent {
   public created(): void {
     var ScrollElement = document.getElementById('scrollableDiv');
     ScrollElement.className = "disabledbutton";
-    this.diagram.rulerSettings = {
-      showRulers : true
-    }
+    (this.diagram as Diagram).fitToPage({ region: 'Content' });
   }
   public interval: number[] = [
     1, 9, 0.25, 9.75, 0.25, 9.75, 0.25, 9.75, 0.25, 9.75, 0.25,
@@ -242,6 +245,35 @@ export class ScrollingComponent {
     }
     obj.style.strokeColor = '#757575';
   }
+  public getNodeDefaults(): NodeModel {
+    let node: NodeModel = {}
+    if (node.width === undefined) {
+      node.width = 145;
+    } else {
+      const ratio: number = 100 / node.width;
+      node.width = 100;
+
+      if (node.height !== undefined) {
+        node.height *= ratio;
+      }
+    }
+
+    node.style = {
+      fill: '#357BD2',
+      strokeColor: 'white'
+    };
+
+    node.annotations = [
+      {
+        style: {
+          color: 'white',
+          fill: 'transparent'
+        }
+      }
+    ];
+
+    return node;
+  }
    //Sets the scroll limit
 public  scrollLimitDatasource = [
     { text: 'Infinity', value: 'Infinity' }, { text: 'Diagram', value: 'Diagram' },
@@ -306,6 +338,33 @@ public scrollSettings : ScrollSettingsModel = {
   canAutoScroll: true, autoScrollBorder: { left: 10, right: 10, top: 10, bottom: 10 },
   scrollableArea: this.scrollableArea
 };
+// Default order-processing flowchart
+public flowNodes: NodeModel[] = [
+  { id: 'start', offsetX: 300, offsetY: 60, width: 120, height: 40, shape: { type: 'Flow', shape: 'Terminator' }, annotations: [{ content: 'Order Received' }] },
+  { id: 'inventory', offsetX: 300, offsetY: 160, width: 120, height: 50, shape: { type: 'Flow', shape: 'Process' }, annotations: [{ content: 'Check Inventory' }] },
+  { id: 'decision', offsetX: 300, offsetY: 270, width: 130, height: 70, shape: { type: 'Flow', shape: 'Decision' }, annotations: [{ content: 'Item Available?' }] },
+  { id: 'pack', offsetX: 180, offsetY: 390, width: 120, height: 50, shape: { type: 'Flow', shape: 'Process' }, annotations: [{ content: 'Pack Order' }] },
+  { id: 'backorder', offsetX: 420, offsetY: 390, width: 120, height: 50, shape: { type: 'Flow', shape: 'Process' }, annotations: [{ content: 'Backorder Item' }] },
+  { id: 'end', offsetX: 300, offsetY: 500, width: 120, height: 40, shape: { type: 'Flow', shape: 'Terminator' }, annotations: [{ content: 'Order Fulfilled' }] },
+];
+public flowConnectors: ConnectorModel[] = [
+  { id: 'c1', sourceID: 'start', targetID: 'inventory', type: 'Orthogonal' },
+  { id: 'c2', sourceID: 'inventory', targetID: 'decision', type: 'Orthogonal' },
+  { id: 'c3', sourceID: 'decision', targetID: 'pack', type: 'Orthogonal', annotations: [{ content: 'Yes' }] },
+  { id: 'c4', sourceID: 'decision', targetID: 'backorder', type: 'Orthogonal', annotations: [{ content: 'No' }] },
+  { id: 'c5', sourceID: 'pack', targetID: 'end', type: 'Orthogonal' },
+  { id: 'c6', sourceID: 'backorder', targetID: 'end', type: 'Orthogonal' },
+];
+public rulerUnitDatasource: any = [
+  { text: 'Pixel', value: 'Pixel' }, { text: 'Point', value: 'Point' }, { text: 'Inch', value: 'Inch' },
+  { text: 'Centimeter', value: 'Centimeter' }, { text: 'Millimeter', value: 'Millimeter' }
+];
+public restrictNegativeAxisFn(args: any): void {
+  this.diagram.scrollSettings.restrictNegativeAxis = args.checked;
+}
+public rulerUnitChange(args: any): void {
+  this.diagram.rulerSettings.measurementUnit = args.value;
+}
 
   public diagramCreate(args: Object): void {
     paletteIconClick();

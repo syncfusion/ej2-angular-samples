@@ -1,0 +1,16 @@
+<div id="action-description">
+    <p>This sample demonstrates the S-Curve feature in the Gantt Chart, visualizing cumulative duration and cumulative progress throughout an office fit-out project.</p>
+</div>
+<div class="control-section">
+    <ejs-gantt id="SCurve" height="650px" rowHeight="46" taskbarHeight="25" [dataSource]="data" [taskFields]="taskSettings"
+        [sCurveSettings]="sCurveSettings" [columns]="columns" [treeColumnIndex]="1" [splitterSettings]="splitterSettings"
+        [projectStartDate]="projectStartDate" [projectEndDate]="projectEndDate">
+    </ejs-gantt>
+</div>
+<div id="description">
+    <p>The S-Curve feature in the Gantt Chart visualizes project performance by plotting cumulative values over time. It helps track project trends by comparing cumulative duration and cumulative completion progress across the project timeline.</p>
+    <p>The <code>sCurveSettings.dataSet</code> property is configured with datasets that use the <code>field</code> property to visualize S-Curve metrics. The <code>Progress</code> field represents cumulative project completion, while the <code>Duration</code> field represents cumulative task duration. The <code>color</code> property is used to customize the appearance of each dataset in the S-Curve chart.</p>
+    <p>Gantt component features are segregated into individual feature-wise modules. To use the S-Curve feature, inject the <code>SCurveService</code> into the <code>&#64;NgModule.providers</code> section.</p>
+    <p>More information on the Essential<sup>®</sup> Angular Gantt Chart can be found in the <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/gantt/getting-started">Gantt Chart documentation</a>.</p>
+    <p>Looking for the full Angular Gantt Chart component overview, features, pricing, and documentation? Visit the <a target="_blank" href="https://www.syncfusion.com/angular-components/angular-gantt-chart">Angular Gantt Chart</a> page.</p>
+</div>

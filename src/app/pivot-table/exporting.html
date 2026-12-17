@@ -1,13 +1,15 @@
 <div id="action-description">
-    <p>This sample demonstrates client-side exporting of the pivot table to Excel, CSV and PDF formats.</p>
+    <p>This sample demonstrates client-side exporting of the pivot table to Excel, CSV, PDF, HTML and image (PNG, JPEG, SVG) formats.</p>
 </div>
 <div id="description">
     <p>
-        The pivot table supports client-side exporting and allows data to be exported in Excel, CSV, and PDF formats
+        The pivot table supports client-side exporting and allows data to be exported in Excel, CSV, PDF, HTML, and image (PNG, JPEG, SVG) formats
         using the
         <code>excelExport</code>,
-        <code>csvExport</code>, and
-        <code>pdfExport</code> methods.
+        <code>csvExport</code>,
+        <code>pdfExport</code>,
+        <code>exportToHTML</code>, and
+        <code>exportToImage</code> methods.
         To perform an export, the desired document type can be selected from the dropdown list in the property panel,
         followed by clicking the "Export" button.
     </p>
@@ -34,7 +36,7 @@
 </div>
 <div>
     <div class="col-lg-8 control-section sb-property-border">
-        <ejs-pivotview #pivotview id='PivotView' [dataSourceSettings]=dataSourceSettings showFieldList='true' width='100%' height='350' allowExcelExport='true' allowPdfExport='true' [gridSettings]='gridSettings' allowConditionalFormatting='true'>
+        <ejs-pivotview #pivotview id='PivotView' [dataSourceSettings]=dataSourceSettings showFieldList='true' width='100%' height='350' allowExcelExport='true' allowPdfExport='true' allowHtmlExport='true' allowImageExport='true' showToolbar='true' [toolbar]='toolbarOptions' (exportComplete)='onExportComplete($event)' [gridSettings]='gridSettings' allowConditionalFormatting='true'>
         </ejs-pivotview>
     </div>
     <div class="col-lg-4 property-section">

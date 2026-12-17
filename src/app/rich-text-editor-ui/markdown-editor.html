@@ -1,0 +1,49 @@
+<div class="control-section">
+    <div class="markdown-editor-sample-view">
+        <ejs-splitter id="markdown-editor-splitter"
+            cssClass="markdown-editor-splitter"
+            height="450px"
+            width="100%"
+            [orientation]="orientation"
+            [paneSettings]="paneSettings">
+            <div class="markdown-editor-editor-pane">
+                <ejs-richtexteditor-ui
+                    #editor
+                    id="editor"
+                    height="100%"
+                    valueFormat="markdown"
+                    [value]="value"
+                    [toolbarSettings]="toolbarSettings"
+                    [importExportSettings]="importExportSettings"
+                    [saveInterval]="1"
+                    (created)="syncPreview()"
+                    (commandExecuted)="syncPreview()"
+                    (change)="syncPreview()"
+                    [extensions]="extensions">
+                </ejs-richtexteditor-ui>
+            </div>
+            <div class="markdown-editor-header" [style.width]="orientation === 'Vertical' ? 'auto' : null">
+                <div class="markdown-editor-header-title">
+                    <div class="markdown-editor-header-content">
+                        <h6 class="markdown-editor-title"><b>MARKDOWN SOURCE</b></h6>
+                        <button ejs-button id="copyMarkdownBtn" class="e-btn e-flat" title="Copy Markdown to clipboard"
+                            (click)="onCopyMarkdown()">
+                            <span class="e-icons e-btn-icon e-copy"></span> Copy
+                        </button>
+                    </div>
+                </div>
+                <div class="markdown-editor-source-pane" #sourcePane></div>
+            </div>
+        </ejs-splitter>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates real-time Markdown editing and preview functionality in the Rich Text Editor UI component, along with Markdown import and export support.</p>
+</div>
+
+<div id="description">
+    <p>This sample demonstrates the Markdown editing capabilities of the Rich Text Editor UI component using a side-by-side layout. Edit and format the content in the Rich Text Editor UI on the left, and view the corresponding Markdown source in real time on the right.</p>
+
+    <p>The <code>valueFormat</code> property is set to <code>markdown</code> to work with Markdown content. This sample uses the <code>markdownExtension</code> for Markdown support and the <code>importExportExtension</code> for Markdown import and export functionality. Click the <b>Copy</b> button to copy the Markdown source to the clipboard.</p>
+</div>

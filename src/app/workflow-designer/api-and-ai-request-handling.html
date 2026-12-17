@@ -1,0 +1,18 @@
+<div class="col-lg-12 control-section">
+    <ejs-workflowdesigner #workflow id="workflow"
+        style="border: 1px solid #e5e7eb;"
+        height="600px"
+        (beforeRequestSend)="addWikipediaQuery($event)"
+        (executionStepStarted)="parseAiResponse($event)"
+        (created)="onCreated()">
+    </ejs-workflowdesigner>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates how to inspect and change outgoing requests with the <code>beforeRequestSend</code> event in the Angular Workflow Designer. A learning-notes workflow searches Wikipedia for each topic and writes notes with an AI step.</p>
+</div>
+
+<div id="description">
+    <p>The <code>beforeRequestSend</code> event is triggered before an API Request step, an AI step, or AI Assist sends a request. The event handler can modify the request using <code>args.request</code>, provide a response using <code>args.response</code>, or cancel the request using <code>args.cancel</code>. Use this event to add authentication, restrict requests to trusted hosts, or route AI requests through a custom service.</p>
+    <p>Select <strong>Execute</strong>, choose one or more topics, and submit the form. For each topic, the <code>beforeRequestSend</code> event adds the query parameter to the <strong>Search Wikipedia</strong> request, allowing the API to retrieve the relevant results. The <strong>Write Learning Notes</strong> step converts the results into short notes. The event also routes AI requests through the sample AI service and records each action in the <strong>Request Log</strong>. To test request blocking, change the <strong>Search Wikipedia</strong> URL to another host and run the workflow again.</p>
+</div>

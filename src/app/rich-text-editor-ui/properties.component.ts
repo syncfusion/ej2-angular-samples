@@ -1,5 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
-import { RichTextEditorUIComponent, RichTextEditorUIModule, ValueFormat } from '@syncfusion/ej2-angular-richtexteditor-ui';
+import { RichTextEditorUIComponent, RichTextEditorUIModule, ValueFormat, basicExtension, fullScreenExtension, markdownExtension, backgroundColorExtension, fontColorExtension, imageExtension, videoExtension, tableExtension, checklistExtension, audioExtension } from '@syncfusion/ej2-angular-richtexteditor-ui';
 import { DropDownListModule } from '@syncfusion/ej2-angular-dropdowns';
 import { CheckBoxModule } from '@syncfusion/ej2-angular-buttons';
 import { SBDescriptionComponent } from '../common/dp.component';
@@ -22,11 +22,17 @@ export class PropertiesComponent {
     public enablePersistence: boolean = true;
     public valueFormatData: { [key: string]: Object }[] = [
         { text: 'HTML', value: 'html' },
-        { text: 'JSON', value: 'json' }
+        { text: 'JSON', value: 'json' },
+        { text: 'MARKDOWN', value: 'markdown' }
     ]
+    public fullScreenModeData: { [key: string]: Object }[] = [
+        { text: 'Full View', value: 'fullView' },
+        { text: 'Document', value: 'document' }
+    ];
+    public fullScreenMode: string = 'fullView';
 
     public tools = {
-        items: ['Bold', 'Italic', 'Underline', 'Strikethrough', '|', 'Formats', 'Alignment', '|', 'NumberFormatList', 'BulletFormatList', '|', 'Link', 'Image', 'Table', '|', 'Undo', 'Redo']
+        items: ['Bold', 'Italic', 'Underline', 'Strikethrough', '|', 'FontColor', 'BackgroundColor',  '|', 'Formats', 'BulletList', 'NumberedList', 'Checklist', '|', 'Link', 'Image', 'Video', 'Audio', 'Table', '|', 'Undo', 'Redo', 'FullScreen']
     };
 
     public onEditorChange(): void {
@@ -43,12 +49,18 @@ export class PropertiesComponent {
         this.log(this.editor.value);
     }
 
+    public onFullScreenModeChange(args: any): void {
+        this.fullScreenMode = args.value;
+        this.editor.fullScreenMode = args.value;
+        this.editor.dataBind();
+    }
+
     public onEnableChange(args: any): void {
-        this.editor.enable = args.checked;
+        this.editor.enabled = args.checked;
     }
 
     public onReadOnlyChange(args: any): void {
-        this.editor.readonly = args.checked;
+        this.editor.readOnly = args.checked;
     }
 
     public onEnableRtlChange(args: any): void {
@@ -73,4 +85,8 @@ export class PropertiesComponent {
     public ngAfterViewInit(): void {
         this.log(this.editor.value);
     }
+    /**
+     * Extensions loaded by the Rich Text Editor UI.
+     */
+    public extensions = [basicExtension, videoExtension, audioExtension, fullScreenExtension, markdownExtension, backgroundColorExtension, fontColorExtension, imageExtension, videoExtension, tableExtension, checklistExtension];
 }

@@ -4,8 +4,8 @@ import {
   OnDestroy,
   ViewChild,
   ViewEncapsulation,
-} from "@angular/core";
-import { CommonModule } from "@angular/common";
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
 import {
   ConnectorConstraints,
   ConnectorModel,
@@ -18,9 +18,9 @@ import {
   ISelectionChangeEventArgs,
   UserHandleEventsArgs,
   UserHandleModel,
-} from "@syncfusion/ej2-angular-diagrams";
-import { SBActionDescriptionComponent } from "../common/adp.component";
-import { SBDescriptionComponent } from "../common/dp.component";
+} from '@syncfusion/ej2-angular-diagrams';
+import { SBActionDescriptionComponent } from '../common/adp.component';
+import { SBDescriptionComponent } from '../common/dp.component';
 
 type Stage = "draft" | "manager" | "purchase" | "completed" | "rejected";
 type Status =
@@ -58,8 +58,8 @@ interface NoteInfo {
 /** Purchase approval workflow sample. */
 @Component({
   selector: "control-content",
-  templateUrl: "purchase-approval-workflow.html",
-  styleUrls: ["diagram-style.css"],
+  templateUrl: 'purchase-approval-workflow.html',
+  styleUrls: ['diagram-style.css'],
   encapsulation: ViewEncapsulation.None,
   standalone: true,
   imports: [
@@ -426,7 +426,14 @@ export class PurchaseApprovalWorkflowDiagramComponent implements OnDestroy {
     };
   }
 
+  private diagramCreated: boolean = false;
+  public load(): void {
+    if (this.diagramCreated) {
+      this.diagram.fitToPage();
+    }
+  }
   public created(): void {
+    this.diagramCreated = true;
     this.diagramReady = true;
     this.diagram.zoomTo({ zoomFactor: 0.45 });
     this.diagram.fitToPage();

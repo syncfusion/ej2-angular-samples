@@ -116,6 +116,7 @@ import { ExportChartComponent } from './export.component';
 import { MultiLevelLabelsChartComponent } from './multi-level-label.component';
 import { LineSegmentChartComponent } from './line-segments.component';
 import { AxisCrossingChartComponent } from './axes-crossing.component';
+import { DecimalIntervalsChartComponent } from './decimal-intervals.component';
 import { MultiLineChartComponent } from './line-multi-color.component';
 import { AreaSegmentChartComponent } from './area-segments.component';
 import { DateTimeCategoryAxisChartComponent } from './date-time-category.component';
@@ -131,6 +132,8 @@ import { AreaNegativePointsComponent } from './area-negative-points.component';
 import { RangeStepAreaComponent } from './range-step-area.component';
 import { CylindricalColumnChartComponent } from './cylindrical-column.component';
 import { SynchronizedChartsComponent } from './synchronized-chart.component';
+import { SmartDataLabelsComponent } from './smart-data-labels.component';
+import { WebGLRenderingComponent } from './webgl-rendering.component';
 import { UpdateSplineComponent } from './update-spline.component';
 import { LiveStockDataComponent } from './live-stock-data.component';
 import { UpdateDataSourceComponent } from './update-data-source.component';
@@ -146,6 +149,7 @@ import { PieLegendTemplateComponent } from './pie-legend-template.component';
 import { ChartLegendTemplateComponent } from './chart-legend-template.component';
 import { NestedDonut } from './nested-donut.component';
 import { MultiAxisCombinationComponent } from './multi-axis-combination.component';
+import { AxisBreakChartComponent } from './axis-break.component';
 
 export const chartAppRoutes: Object[] = [
     { path: ':theme/chart/overview-chart', component: OverViewChartComponent, name: 'Overview', description: "This demo for overview of Essential<sup>®</sup> JS2 Chart for data about the annual, monthly and product wise sales with different types of charts.",
@@ -189,7 +193,7 @@ export const chartAppRoutes: Object[] = [
     { path: ':theme/chart/rounded-column', component: RoundedColumnChartComponent, name: 'Rounded Bar',description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render the rounded bar series.", order: '04', category: 'Bar Charts' },
     { path: ':theme/chart/stacked-column', component: StackedColumnChartComponent, name: 'Stacked Column', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render the stacking column series.", order: '04', category: 'Bar Charts' },
     { path: ':theme/chart/stacked-column-percent', component: PercentStackedColumnChartComponent, name: '100% Stacked Column', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render the 100 percent stacking column series.", order: '04', category: 'Bar Charts' },
-    { path: ':theme/chart/stacked-smart-labels', component: StackedSmartLabelsComponent, name: 'Stacked Smart Labels', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to arrange stacked column data labels smartly without overlapping with each other.", order: '04', category: 'Bar Charts', type: 'new' },
+    { path: ':theme/chart/stacked-smart-labels', component: StackedSmartLabelsComponent, name: 'Stacked Smart Labels', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to arrange stacked column data labels smartly without overlapping with each other.", order: '04', category: 'Bar Charts' },
     { path: ':theme/chart/stacked-bar', component: StackedBarChartComponent, name: 'Stacked Bar', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render the stacking bar series.", order: '04', category: 'Bar Charts' },
     { path: ':theme/chart/stacked-bar-percent', component: PercentStackedBarChartComponent, name: '100% Stacked Bar', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render the 100 percent stacking bar series.", order: '04', category: 'Bar Charts' },
     { path: ':theme/chart/negative-stack', component: TornadoChartComponent, name: 'Negative Stack', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render and configure the bar charts.", order: '04', category: 'Bar Charts' },
@@ -221,7 +225,7 @@ export const chartAppRoutes: Object[] = [
         path: ':theme/chart/semi-pie', component: SemiPieComponent, name: 'Semi Pie', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render semi-pie and doughnut charts.", order: '07', category: 'Accumulation Charts'
     },
     {
-        path: ':theme/chart/smart-labels', component: SmartLabelsComponent, name: 'Smart Labels', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to arrange the labels smartly without overlapping with each other.", order: '07', category: 'Accumulation Charts'
+        path: ':theme/chart/smart-labels', component: SmartLabelsComponent, name: 'Smart Labels', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to arrange the labels smartly without overlapping with each other.", order: '07', category: 'Accumulation Charts', type: 'update'
     },
     {
         path: ':theme/chart/drill-down-pie', component: DrilldownPieComponent, name: 'Drilldown', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to achieve the drill-down concept using pie charts.", order: '07', category: 'Accumulation Charts'
@@ -268,6 +272,7 @@ export const chartAppRoutes: Object[] = [
 
     { path: ':theme/chart/chart-performance', component: PerformanceChartComponent, name: 'Chart Performance', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows the performance when plotting large volumes of data and handling high frequency real-time data.", order: '10', category: 'Benchmark' },
 
+    { path: ':theme/chart/webgl-rendering', component: WebGLRenderingComponent, name: 'WebGL Rendering', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows WebGL boosted rendering of up to 25 million simulated samples with selectable points, series type and count.", order: '10', category: 'Benchmark', type: 'new' },
     { path: ':theme/chart/update-spline', component: UpdateSplineComponent, name: 'Spline updating each second', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows the real time charts", order: '17', category: 'Real-time Charts' },
     { path: ':theme/chart/live-stock-data', component: LiveStockDataComponent, name: 'Live stock data', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows the real time charts", order: '17', category: 'Real-time Charts' },
     { path: ':theme/chart/update-data-source', component: UpdateDataSourceComponent, name: 'Update data source', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows the real time charts", order: '17', category: 'Real-time Charts' },
@@ -301,17 +306,19 @@ export const chartAppRoutes: Object[] = [
     { path: ':theme/chart/axis-label-template', component: AxisLabelTemplateChartComponent, name: 'Axis Label Template', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render and configure the axis label template in charts.", order: '13', category: 'Chart Axes' },
     { path: ':theme/chart/multi-level-label', component: MultiLevelLabelsChartComponent, name: 'Multi Level Labels', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to group the axis labels.", order: '13', category: 'Chart Axes' },
     { path: ':theme/chart/axes-crossing', component: AxisCrossingChartComponent, name: 'Axes Crossing', description: "This demo for Essential<sup>®</sup> JS2 Chart control demonstrates the axis crossing behavior in chart.", order: '13', category: 'Chart Axes' },
-    { path: ':theme/chart/multi-axis-combination', component: MultiAxisCombinationComponent, name: 'Multi Axis Combination', description: "This demo for Essential<sup>®</sup> JS2 Chart control show how to render multiple axes in chart.", order: '13', category: 'Chart Axes', type: 'new' },
-
+    { path: ':theme/chart/decimal-intervals', component: DecimalIntervalsChartComponent, name: 'Decimal Intervals', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to restrict the axis labels to whole numbers using the allowDecimals property.", order: '13', category: 'Chart Axes', type: 'new' },
+    { path: ':theme/chart/multi-axis-combination', component: MultiAxisCombinationComponent, name: 'Multi Axis Combination', description: "This demo for Essential<sup>®</sup> JS2 Chart control show how to render multiple axes in chart.", order: '13', category: 'Chart Axes' },
+    { path: ':theme/chart/axis-break', component: AxisBreakChartComponent, name: 'Axis Break', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to hide an unused range of values on the numeric axis using axis breaks.", order: '13', category: 'Chart Axes', type: 'new' },
     { path: ':theme/chart/sorting', component: SortingChartComponent, name: 'Sorting', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to sort the series data in chart.", order: '14', category: 'Chart Customization' },
     { path: ':theme/chart/marker-chart', component: MarkerChartComponent, name: 'Marker Chart', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render the marker symbols for data points.", order: '14', category: 'Chart Customization' },
     { path: ':theme/chart/pie-annotation', component: AnnotationChartComponent, name: 'Annotation', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to add more information to the chart using annotation.", order: '14', category: 'Chart Customization' },
     { path: ':theme/chart/synchronized-chart', component: SynchronizedChartsComponent, name: 'Synchronized Charts', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render the Synchronized Charts.", order: '14', category: 'Chart Customization' },
     { path: ':theme/chart/rtl', component: RTLChartComponent, name: 'RTL', description: "This demo sample for Essential<sup>®</sup> JavaScript2 Chart control demonstrates how to render and configure the RTL feature in chart.", order: '14', category: 'Chart Customization' },
     { path: ':theme/chart/data-label-template', component: DataLabelComponent, name: 'Datalabel Template', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render and configure the data label template.", order: '14', category: 'Chart Customization' },
+    { path: ':theme/chart/smart-data-labels', component: SmartDataLabelsComponent, name: 'Smart Data Labels', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how smart data labels reposition colliding labels, hide overlaps and skip duplicate labels on a solar share chart.", order: '14', category: 'Chart Customization', type: 'new' },
     { path: ':theme/chart/tooltip-template', component: TooltipTemplateComponent, name: 'Tooltip Template', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render and configure the tooltip template.", order: '14', category: 'Chart Customization' },
     { path: ':theme/chart/vertical', component: VerticalChartComponent, name: 'Vertical Chart', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render and configure the vertical type charts.", order: '14', category: 'Chart Customization' },
-    { path: ':theme/chart/empty-point', component: EmptyPointChartComponent, name: 'Empty Points', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render and configure the empty points.", order: '14', category: 'Chart Customization'},
+    { path: ':theme/chart/empty-point', component: EmptyPointChartComponent, name: 'Empty Points', description: "This demo shows how the Chart control handles missing X category values and missing Y values using emptyPointSettings in series.", order: '14', category: 'Chart Customization', type: 'update' },
      { path: ':theme/chart/chart-legend-template', component: ChartLegendTemplateComponent, name: 'Legend Template', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render and configure the template in legendSettings of chart.", order: '14', category: 'Chart Customization'},
     { path: ':theme/chart/no-data-template', component: NodataTemplateChartComponent, name: 'No Data Template', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render and configure the no data template.", order: '14', category: 'Chart Customization' },
     { path: ':theme/chart/range-color-mapping', component: RangeColorMappingComponent, name: 'Range Color Mapping', description: "This demo for Essential<sup>®</sup> JS2 Chart control shows how to render and configure the range color mapping.", order: '14', category: 'Chart Customization'},

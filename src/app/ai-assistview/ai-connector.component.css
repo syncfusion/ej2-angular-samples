@@ -1,0 +1,15 @@
+.connector-aiassistview {
+    height: 620px;
+    width: 70vw;
+    margin: 0 auto;
+}
+
+.connector-aiassistview .banner-content .e-assistview-icon:before {
+    font-size: 35px;
+}
+
+@media only screen and (max-width: 750px) {
+    .connector-aiassistview {
+        width: 100%;
+    }
+}

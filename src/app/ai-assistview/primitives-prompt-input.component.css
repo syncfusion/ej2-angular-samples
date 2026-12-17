@@ -1,0 +1,55 @@
+.primitive-prompt-input {
+    max-width: 720px;
+    margin: 0 auto;
+}
+.primitive-prompt-input .demo-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+.primitive-prompt-input .demo-chat {
+    display: grid;
+    grid-template-rows: minmax(260px, 1fr) auto;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px;
+}
+.primitive-prompt-input .demo-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 260px;
+    max-height: 360px;
+    overflow-y: auto;
+}
+.primitive-prompt-input .demo-empty {
+    margin: auto;
+    font-size: 13px;
+    color: #777;
+    text-align: center;
+}
+.primitive-prompt-input .demo-msg {
+    max-width: 85%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 20px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.primitive-prompt-input .demo-msg[data-role="user"] {
+    align-self: flex-end;
+    background: #e8e1f5;
+    color: #1c1b1f;
+}
+.primitive-prompt-input .demo-msg[data-role="assistant"] {
+    align-self: flex-start;
+    border: 1px solid #e0e0e0;
+}
+.primitive-prompt-input .demo-msg small {
+    display: block;
+    margin-top: 4px;
+    opacity: .7;
+    font-size: 12px;
+}

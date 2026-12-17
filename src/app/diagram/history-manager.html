@@ -26,7 +26,7 @@
 
     <div id="historyControlSection" class="content-wrapper" style="width: 100%">
         <ejs-diagram #diagram id="diagram" width="100%" height="580px" [nodes]="nodes" [connectors]="connectors" (getNodeDefaults)="getNodeDefaults"
-            [snapSettings]="snapSettings" (historyChange)="historyChange()"  (created)="created()"></ejs-diagram>
+            [snapSettings]="snapSettings" (historyChange)="historyChange()"  (created)="created()" (load)="load()"></ejs-diagram>
     </div>
 </div>
 <div id="historyPropertySection" class="col-lg-4 property-section" style="padding-right: 0px">

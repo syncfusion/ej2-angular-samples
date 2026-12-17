@@ -37,7 +37,7 @@ export const INLINE_EDITING_CONTENT = {
                 },
                 {
                     type: 'text',
-                    text: 'Rich Text Editor',
+                    text: 'Modern Rich Text Editor',
                     attrs: {},
                     children: [],
                     marks: [

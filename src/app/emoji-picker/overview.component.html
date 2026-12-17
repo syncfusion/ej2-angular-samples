@@ -1,0 +1,33 @@
+<div class="col-lg-12 control-section">
+    <div id="overview-control">
+        <h3>Emoji Picker</h3>
+        <p>Pick an emoji from categories, search by name or keyword, and reuse recent ones.</p>
+        <div class="overview-card">
+            <div class="overview-picker-area">
+                <ejs-emojipicker id="overview-picker" #picker (select)="onSelect($event)"></ejs-emojipicker>
+            </div>
+            <div class="overview-result" aria-live="polite">
+                <span id="overview-emoji" class="overview-emoji" [class.has-value]="hasValue">{{ emoji }}</span>
+                <div class="overview-details">
+                    <span id="overview-name" class="overview-name">{{ name }}</span>
+                    <span id="overview-code" class="overview-code">{{ code }}</span>
+                    <span id="overview-category" class="overview-category">{{ category }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div id="action-description">
+    <p>This sample demonstrates the default Emoji Picker with built-in emoji categories, search functionality, and recently used emojis.</p>
+</div>
+<div id="description">
+    <ul>
+        <li>Displays the built-in emoji collection organized into seven categories.</li>
+        <li>Provides category navigation to browse emojis.</li>
+        <li>Supports searching emojis by name, keyword, or Unicode code point.</li>
+        <li>Displays the selected emoji's value, name, Unicode code points, and category.</li>
+        <li>Maintains a Recently Used category to access previously selected emojis.</li>
+        <li>Supports keyboard interaction, including Enter, Space, and Escape, with appropriate focus management.</li>
+    </ul>
+</div>

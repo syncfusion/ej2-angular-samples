@@ -101,7 +101,7 @@
         content: '\e7de';
     }
 
-    #rteDialog.e-dialog .e-dlg-content {
+    #customTbarDialog.e-dialog .e-dlg-content {
         padding: 0px 0px 5px 16px;
     }
     #custom_tbar .e-tbar-btn-text {
@@ -111,7 +111,7 @@
         font-size: 18px;
     }
     @media (min-width: 320px) and (max-width: 480px) {
-        .fabric.e-bigger #rteDialog {
+        .fabric.e-bigger #customTbarDialog {
             min-width: 281px;
         }
 		
@@ -119,25 +119,25 @@
         padding: 15px 0 15px 10px;
 		}
 		
-        .fabric #rteDialog {
+        .fabric #customTbarDialog {
             min-width: 241px;
         }
 
-        .bootstrap.e-bigger #rteDialog,
-        .bootstrap #rteDialog {
+        .bootstrap.e-bigger #customTbarDialog,
+        .bootstrap #customTbarDialog {
             min-width: 223px;
         }
 
-        .highcontrast.e-bigger #rteDialog {
+        .highcontrast.e-bigger #customTbarDialog {
             min-width: 283px;
         }
-        .highcontrast #rteDialog {
+        .highcontrast #customTbarDialog {
             min-width: 243px;
         }
-        .material #rteDialog {
+        .material #customTbarDialog {
             min-width: 224px;
         }
-        .material.e-bigger #rteDialog {
+        .material.e-bigger #customTbarDialog {
             min-width: 236px;
         }
     }

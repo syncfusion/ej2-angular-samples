@@ -13,6 +13,13 @@
         Value filtering can be applied either through code-behind or UI. To achieve this in code-behind, use the
         <code>filterSettings</code> object in the pivot table along with the following properties.
     </p>
+    <p>
+        When the <b>Top</b> or <b>Bottom</b> condition is selected, the <b>Mode</b> dropdown list is displayed. Choose
+        <b>Items</b> to show the top or bottom N members, or <b>Percentage</b> to show the members that fall within the
+        top or bottom N percent (an integer from 1 to 100) of the grand totals, or <b>Sum</b> to show the members whose
+        cumulative grand total reaches the specified value. For example, select "Top", choose
+        "Percentage" and enter "10" to view the top 10 percent of the members.
+    </p>
     <table>
         <tr>
             <td style="vertical-align: top;padding: 10px 0;width:100px">
@@ -52,6 +59,13 @@
             <td>For conditions like "between" and "not between", this option will be enabled. Enter both start and end
                 value to view the filter result. For example, enter "9590" and "17500" to filter the grand totals
                 within this range.</td>
+        </tr>
+        <tr>
+            <td style="vertical-align: top;padding: 4px 0;">
+                <code>mode :</code>
+            </td>
+            <td>Applicable for "Top" and "Bottom" conditions. Set "Items" (default) to treat value1 as a member count,
+                "Percent" to treat value1 as a percentage between 1 and 100, or "Sum" to treat value1 as a cumulative total.</td>
         </tr>
     </table>
     <br />
@@ -109,6 +123,17 @@
                             <td style="padding-bottom: 16px">
                                 <div class="conditionscls">
                                     <ejs-dropdownlist id='conditions' #operatorddl [dataSource]='operators' value='DoesNotEquals' (change)='changeOperatorddl($event)'></ejs-dropdownlist>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="modecls" style="height: 50px; display: none">
+                            <td>
+                                <div style="padding-bottom: 13px">Mode:
+                                </div>
+                            </td>
+                            <td style="padding-bottom: 16px">
+                                <div>
+                                    <ejs-dropdownlist id='mode' #modeddl [dataSource]='modes' [fields]='fieldsMeasuresddl' value='Items' (change)='changeModeddl($event)'></ejs-dropdownlist>
                                 </div>
                             </td>
                         </tr>

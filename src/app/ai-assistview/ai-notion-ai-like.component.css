@@ -76,14 +76,6 @@
       font-size: 35px;
   }
 
-  .notion-aiassistview .banner-content {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      height: 120px;
-      text-align: left;
-  }
-
   .ai-assist-banner {
       display: flex;
       flex-direction: column;

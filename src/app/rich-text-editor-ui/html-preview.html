@@ -14,8 +14,7 @@
                     [toolbarSettings]='toolbarSettings'
                     [saveInterval]='1'
                     (created)='onEditorCreated()'
-                    (actionComplete)='onActionComplete()'
-                    (change)='onChange()'>
+                    (commandExecuted)='onChange()' (change)='onChange()' [extensions]='extensions'>
                 </ejs-richtexteditor-ui>
             </div>
             <div class="html-preview-header">
@@ -40,7 +39,7 @@
 <div id="description">
     <p>The Rich Text Editor UI is combined with a Splitter and CodeMirror to provide a bi-directional HTML editing experience:</p>
     <ul>
-        <li><code>Rich Text Editor UI</code> &mdash; Provides a WYSIWYG editing surface with formatting tools. The <code>change</code> and <code>actionComplete</code> events push the current HTML into CodeMirror.</li>
+        <li><code>Rich Text Editor UI</code> &mdash; Provides a WYSIWYG editing surface with formatting tools. The <code>commandExecuted</code> and <code>change</code> events push the current HTML into CodeMirror.</li>
         <li><code>Splitter</code> &mdash; Splits the view into two resizable panes so the editor and the code view can be displayed side by side. On small devices the orientation is automatically switched to <code>Vertical</code>.</li>
         <li><code>CodeMirror</code> &mdash; Renders the live HTML source. Editing the source updates the Rich Text Editor through its <code>value</code> property and <code>dataBind</code>.</li>
         <li><code>Copy</code> &mdash; Copies the current HTML source (from CodeMirror if available, otherwise directly from the editor) to the clipboard and shows a Toast notification.</li>

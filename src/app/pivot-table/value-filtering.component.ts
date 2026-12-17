@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewEncapsulation, ViewChild } from '@angular/core';
-import { IDataOptions, PivotView, Operators, IDataSet, PivotViewModule } from '@syncfusion/ej2-angular-pivotview';
+import { IDataOptions, PivotView, Operators, IDataSet, PivotViewModule, TopBottomMode } from '@syncfusion/ej2-angular-pivotview';
 import { ChangeEventArgs } from '@syncfusion/ej2-angular-dropdowns';
 import { ChangeEventArgs as NumericEventArgs, NumericTextBoxComponent, NumericTextBoxModule } from '@syncfusion/ej2-angular-inputs';
 import { FilterModel } from '@syncfusion/ej2-pivotview/src/model/datasourcesettings-model';
@@ -46,6 +46,10 @@ export class ValueFilterComponent implements OnInit {
     public measuresddl: DropDownListComponent;
     @ViewChild('operatorddl')
     public operatorddl: DropDownListComponent;
+    @ViewChild('modeddl')
+    public modeddl: DropDownListComponent;
+    public modes: { [key: string]: Object }[] = [
+        { value: 'Items', text: 'Items' }, { value: 'Percent', text: 'Percentage' }, { value: 'Sum', text: 'Sum' }];
     @ViewChild('value1')
     public valueInput1: NumericTextBoxComponent;
     @ViewChild('value2')
@@ -55,15 +59,24 @@ export class ValueFilterComponent implements OnInit {
     @ViewChild('clear')
     public clearBtn: ButtonComponent;
 
-    setFilters(fieldName: string, measureName: string, condition: Operators, operand1: string, operand2: string): void {
+    setFilters(fieldName: string, measureName: string, condition: Operators, operand1: string, operand2: string, mode?: string): void {
         this.fieldCollections[fieldName] = {
             name: fieldName,
             measure: measureName,
             type: 'Value',
             condition: condition,
             value1: operand1,
-            value2: operand2
+            value2: operand2,
+            mode: this.isTopBottom(condition) ? (mode || 'Items') as TopBottomMode : undefined
         };
+    }
+
+    isTopBottom(condition: string): boolean {
+        return condition === 'Top' || condition === 'Bottom';
+    }
+
+    toggleMode(condition: string): void {
+        (document.querySelector('.modecls') as HTMLElement).style.display = this.isTopBottom(condition) ? '' : 'none';
     }
 
     ondataBound(): void {
@@ -77,8 +90,9 @@ export class ValueFilterComponent implements OnInit {
         if (this.fieldCollections[args.value as string]) {
             this.measuresddl.value = this.fieldCollections[args.value as string].measure;
             this.operatorddl.value = this.fieldCollections[args.value as string].condition;
+            this.modeddl.value = this.fieldCollections[args.value as string].mode || 'Items';
         } else {
-            this.setFilters(args.value as string, 'In_Stock', 'DoesNotEquals', '', '');
+            this.setFilters(args.value as string, 'In_Stock', 'DoesNotEquals', '', '', 'Items');
             this.operatorddl.value = 'DoesNotEquals';
             this.measuresddl.value = 'In_Stock';
         }
@@ -86,7 +100,7 @@ export class ValueFilterComponent implements OnInit {
 
     changeMeasuresddl (args: ChangeEventArgs) {
         this.setFilters(this.fieldsddl.value as string,
-            args.value as string, this.operatorddl.value as Operators, this?.valueInput1?.value?.toString(), this?.valueInput2?.value?.toString());
+            args.value as string, this.operatorddl.value as Operators, this?.valueInput1?.value?.toString(), this?.valueInput2?.value?.toString(), this?.modeddl?.value as string);
     }
 
     changeOperatorddl (args: ChangeEventArgs) {
@@ -95,18 +109,25 @@ export class ValueFilterComponent implements OnInit {
         } else {
             (document.querySelector('.input2cls') as HTMLElement).style.display = 'none';
         }
+        this.toggleMode(args.value as string);
         this.setFilters(this.fieldsddl.value as string,
-            this.measuresddl.value as string, args.value as Operators, this?.valueInput1?.value?.toString(), this?.valueInput2?.value?.toString());
+            this.measuresddl.value as string, args.value as Operators, this?.valueInput1?.value?.toString(), this?.valueInput2?.value?.toString(), this?.modeddl?.value as string);
+    }
+
+    changeModeddl (args: ChangeEventArgs) {
+        this.valueInput1.placeholder = args.value === 'Percent' ? 'Example: 10 (1 to 100)' : args.value === 'Sum' ? 'Example: 20000' : 'Example: 5';
+        this.setFilters(this.fieldsddl.value as string, this.measuresddl.value as string,
+            this.operatorddl.value as Operators, this?.valueInput1?.value?.toString(), this?.valueInput2?.value?.toString(), args.value as string);
     }
 
     changeValue1 (e: NumericEventArgs) {
         this.setFilters(this.fieldsddl.value as string,
-            this.measuresddl.value as string, this.operatorddl.value as Operators, e?.value?.toString(), this?.valueInput2?.value?.toString());
+            this.measuresddl.value as string, this.operatorddl.value as Operators, e?.value?.toString(), this?.valueInput2?.value?.toString(), this?.modeddl?.value as string);
     }
 
     changeValue2 (e: NumericEventArgs) {
         this.setFilters(this.fieldsddl.value as string,
-            this.measuresddl.value as string, this.operatorddl.value as Operators, this?.valueInput1?.value?.toString(), e?.value?.toString());
+            this.measuresddl.value as string, this.operatorddl.value as Operators, this?.valueInput1?.value?.toString(), e?.value?.toString(), this?.modeddl?.value as string);
     }
 
     ngOnInit(): void {
@@ -134,7 +155,8 @@ export class ValueFilterComponent implements OnInit {
                 measure: this.measuresddl.value as string,
                 condition: this.operatorddl.value as Operators,
                 value1: this.valueInput1.value === null ? '1' : this.valueInput1?.value?.toString(),
-                value2: this.valueInput2.value === null ? '1' : this.valueInput2?.value?.toString()
+                value2: this.valueInput2.value === null ? '1' : this.valueInput2?.value?.toString(),
+                mode: this.isTopBottom(this.operatorddl.value as string) ? this.modeddl.value as TopBottomMode : undefined
             }];
             this.pivotObj.dataSourceSettings.filterSettings = filterOptions;
         };

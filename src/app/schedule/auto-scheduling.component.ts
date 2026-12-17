@@ -235,6 +235,17 @@ export class AutoSchedulingComponent implements OnInit, AfterViewInit {
 
     rowDrop(args: RowDropEventArgs): void {
         const scheduleObj = this.scheduleObj;
+        const cellData =
+            scheduleObj &&
+                this.gridObj &&
+                scheduleObj.element.contains(args.target as Node)
+                ? scheduleObj.getCellDetails(args.target as any)
+                : null;
+
+        if (!cellData || typeof cellData.groupIndex !== 'number') {
+            return;
+        }
+
         if (scheduleObj && this.gridObj) {
             const cellData = scheduleObj.getCellDetails(args.target as any);
             if (typeof cellData.groupIndex === 'number') {
@@ -359,6 +370,17 @@ export class AutoSchedulingComponent implements OnInit, AfterViewInit {
         return 'General';
     }
 
+    public getWorkload(resourceId: number): number {
+        if (!this.scheduleObj) {
+            return 0;
+        }
+
+        return this.getResourceWorkloadForDate(
+            resourceId,
+            this.scheduleObj.selectedDate
+        );
+    }
+
     getResourceWorkloadForDate(resourceId: number, date: Date, excludeEventId?: number | string): number {
         if (!this.scheduleObj) return 0;
 
@@ -413,7 +435,7 @@ export class AutoSchedulingComponent implements OnInit, AfterViewInit {
         workingStart.setHours(9, 0, 0, 0);
 
         const workingEnd = new Date(dayStart);
-        workingEnd.setHours(17, 0, 0, 0);
+        workingEnd.setHours(23, 0, 0, 0);
 
         const allEvents = scheduleObj.getEvents(dayStart, dayEnd) || [];
         let resourceEvents = allEvents

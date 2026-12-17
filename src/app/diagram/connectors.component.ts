@@ -93,8 +93,15 @@ export class ConnectorDiagramComponent {
         obj.constraints = ConnectorConstraints.Default | ConnectorConstraints.DragSegmentThumb 
     };
 
+    private diagramCreated: boolean = false;
     public created(): void {
+        this.diagramCreated = true;
         this.diagram.fitToPage();
+    }
+    public load(): void {
+        if (this.diagramCreated) {
+            this.diagram.fitToPage();
+        }
     }
 
     //Customize the content of the node

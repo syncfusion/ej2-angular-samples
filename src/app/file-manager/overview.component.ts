@@ -27,9 +27,10 @@ export class OverViewController {
             uploadUrl: this.hostUrl + 'api/FileManager/Upload',
             downloadUrl: this.hostUrl + 'api/FileManager/Download'
         };
-        this.toolbarSettings = { items: ['NewFolder', 'SortBy', 'Cut', 'Copy', 'Paste', 'Delete', 'Refresh', 'Download', 'Rename', 'Selection', 'View', 'Details',] };
+        this.toolbarSettings = { items: ['NewFolder', 'SortBy', 'Cut', 'Copy', 'Paste', 'Move', 'Delete', 'Refresh', 'Download', 'Rename', 'Selection', 'View', 'Details',] };
         this.contextMenuSettings = {
-            file: [ 'Cut', 'Copy', '|', 'Delete', 'Download', 'Rename', '|', 'Details'],
+            file: [ 'Cut', 'Copy', 'Move', '|', 'Delete', 'Download', 'Rename', '|', 'Details'],
+            folder: [ 'Cut', 'Copy', 'Paste', 'Move', '|', 'Delete', 'Download', 'Rename', '|', 'Details'],
             layout: ['SortBy', 'View', 'Refresh', '|', 'Paste', '|', 'NewFolder', '|', 'Details', '|', 'SelectAll'],
             visible: true
         }

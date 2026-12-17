@@ -2,7 +2,6 @@ import { Component, ViewChild, ViewEncapsulation, Inject, AfterViewInit } from '
 import {
   AIAssistViewModule,
   AIAssistViewComponent,
-  PromptRequestEventArgs,
   ToolbarItemClickedEventArgs,
   ToolbarSettingsModel
 } from '@syncfusion/ej2-angular-interactive-chat';
@@ -10,8 +9,7 @@ import { CommonModule } from '@angular/common';
 import { ChartAllModule } from '@syncfusion/ej2-angular-charts';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { Browser } from '@syncfusion/ej2-base';
-import { generativeSuggestions, promptsData, toolSystemPrompt } from './promptResponseData';
-import { getAIResponse } from '../common/ai-service';
+import { generativeSuggestions, promptsData } from './promptResponseData';
 
 /**
  * Generative UI Component
@@ -45,9 +43,8 @@ export class AIAssistGenerativeUIComponent implements AfterViewInit {
   // Configuration Properties
   public currentChartConfig: any = {};
   public currentGridConfig: any = {};
-  public promptSuggestionsHeader: string = 'Suggested Prompts';
-  public enableStreaming: boolean = true;
-  public showClearButton: boolean = true;
+  // public promptSuggestionsHeader: string = 'Suggested Prompts';
+  // public showClearButton: boolean = true;
   public promptSuggestions: string[] = generativeSuggestions;
   public prompts: any = [];
 
@@ -195,21 +192,5 @@ export class AIAssistGenerativeUIComponent implements AfterViewInit {
     });
   }
 
-  public onPromptRequest = async (args: PromptRequestEventArgs) => {
-    try {
-      const aiArgs = {
-        prompt: args.prompt,
-        systemPrompt: toolSystemPrompt
-      };
-      const reply = await getAIResponse(aiArgs);
-      const jsonText = reply.response || '{}';
-      const aiData = JSON.parse(jsonText);
-
-      this.generativeAIAssistView.addPromptResponse({ 
-        blocks: aiData.blocks || [{ blockType: 'text', content: "We could not reach the AI service; please try again later." }] 
-      });
-    } catch (error) {
-      this.generativeAIAssistView.addPromptResponse("We could not reach the AI service; please try again later.");
-    }
-  };
 }
+

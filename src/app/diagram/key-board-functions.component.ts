@@ -33,6 +33,16 @@ let shape: BasicShapeModel = { type: 'Basic', shape: 'Ellipse', cornerRadius: 10
 export class KeyBoardDiagramComponent {
     @ViewChild('diagram')
     public diagram: DiagramComponent;
+    private diagramCreated: boolean = false;
+    public created(): void {
+        this.diagramCreated = true;
+        this.diagram.fitToPage();
+    }
+    public load(): void {
+        if (this.diagramCreated) {
+            this.diagram.fitToPage();
+        }
+    }
     // Sets the default properties for nodes
     public nodeDefaults(node: NodeModel): NodeModel {
         if (!node.children) {

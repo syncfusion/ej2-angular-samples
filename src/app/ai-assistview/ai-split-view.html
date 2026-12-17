@@ -1,0 +1,25 @@
+<div class="control-section">
+    <div class="split-view-aiassistview">
+        <ejs-aiassistview #splitViewAIAssistView id="aiAssistView"
+            [bannerTemplate]="bannerTemplate"
+            [promptSuggestions]="promptSuggestions"
+            [conversationStorage]="conversationStorage"
+            (promptRequest)="onPromptRequest($event)"
+            (stopRespondingClick)="stopRespondingClick()" [showConversationHistory]="true">
+            <ng-template #bannerTemplate>
+                <div class="banner-content">
+                    <div class="e-icons e-split-vertical"></div>
+                    <h3>Split View</h3>
+                    <p>Open up to 6 conversations at once, arranged in 3 rows and 3 columns.</p>
+                </div>
+            </ng-template>
+        </ejs-aiassistview>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates split view in the AI AssistView control. You can open up to 6 conversations at once, arranged in 3 rows and 3 columns.</p>
+</div>
+<div id="description">
+    <p>In this example, split view supports a maximum of 6 panes in a 3 by 3 grid. You can drag and drop chats from the conversation history to open them side by side.</p>
+</div>

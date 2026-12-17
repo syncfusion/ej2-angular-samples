@@ -8,10 +8,8 @@
             [enableAttachments]="true"
             [bannerTemplate]="bannerTemplate"
             [attachmentSettings]="attachmentSettings"
-            [footerToolbarSettings]="footerToolbarSettings"
             (promptRequest)="promptRequest($event)"
-            (created)="onCreate()"
-            [enableStreaming]="true">
+            (created)="onCreate()" [showConversationHistory]="true">
             <ng-template #bannerTemplate>
                 <div class="banner-content">
                     <div class="claude-header">
@@ -45,7 +43,6 @@
         <li>Custom banner template displaying branded assistant visuals and contextual messaging.</li>
         <li>Simulated AI response handling using the <code>promptRequest</code> callback.</li>
         <li>File attachment support with configurable save and remove endpoints.</li>
-        <li>Footer toolbar customization with attachment actions and a model selector.</li>
         <li>Dropdown-based AI model switching (Opus, Sonnet, Haiku, Extended thinking).</li>
     </ul>
     <p>

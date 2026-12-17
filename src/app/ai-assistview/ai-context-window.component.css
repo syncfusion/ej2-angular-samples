@@ -1,0 +1,15 @@
+.context-window-aiassistview {
+    height: 620px;
+    width: 70vw;
+    margin: 0 auto;
+}
+
+.context-window-aiassistview .banner-content .e-display:before {
+    font-size: 35px;
+}
+
+@media only screen and (max-width: 750px) {
+    .context-window-aiassistview {
+        width: 100%;
+    }
+}

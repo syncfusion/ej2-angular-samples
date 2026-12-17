@@ -69,6 +69,14 @@ import { GanttRenderOptimizationComponent } from './render-optimization.componen
 import { GanttTaskCalendarComponent } from './task-calendar.component';
 import { GanttSerialNumberComponent } from './serial-number-column.component';
 import { GanttCheckboxSelectionComponent } from './checkbox-selection.component';
+import { GanttStackedHeaderComponent } from './stacked-header.component';
+import { GanttInactiveTaskComponent } from './inactive-task.component';
+import { GanttProgressLineComponent } from './progress-line.component';
+import { GanttSCurveComponent } from './scurve.component';
+import { GanttMultipleBaselineComponent } from './multiple-baseline.component';
+import { GanttAggregateColumnComponent } from './aggregate-column.component';
+import { GanttCustomAggregateColumnComponent } from './custom-aggregate-column.component';
+import { GanttRollupTaskComponent } from './rollup-task.component';
 export const GanttAppRoutes: Object[] = [
     {
         path: ':theme/gantt/overview', component: GanttOverviewComponent,
@@ -133,7 +141,12 @@ export const GanttAppRoutes: Object[] = [
     {
         path: ':theme/gantt/serial-number-column', component: GanttSerialNumberComponent,
         description: 'This example demonstrates how to enable and automatically update the Serial Number column based on the current visible row order.',
-        name: 'Serial Number Column', order: '03', category: 'Columns', type: 'new'
+        name: 'Serial Number Column', order: '03', category: 'Columns'
+    },
+    {
+        path: ':theme/gantt/stacked-header', component: GanttStackedHeaderComponent,
+        description: 'This sample demonstrates how to configure stacked headers in the Gantt Chart.',
+        name: 'Stacked Header', order: '03', category: 'Columns', type: 'new'
     },
     {
         path: ':theme/gantt/timeline', component: GanttTimelineComponent,
@@ -168,7 +181,7 @@ export const GanttAppRoutes: Object[] = [
     {
         path: ':theme/gantt/default-editing', component: GanttEditingComponent,
         description: 'This example demonstrates the cell editing, dialog editing, taskbar editing and dependency editing support in Gantt',
-        name: 'Default Editing', order: '07', category: 'Editing', type: 'update'
+        name: 'Default Editing', order: '07', category: 'Editing'
     },
     {
         path: ':theme/gantt/dialog-editing', component: GanttDialogComponent,
@@ -177,7 +190,7 @@ export const GanttAppRoutes: Object[] = [
     },
     {
         path: ':theme/gantt/context-menu', component: GanttContextMenuComponent,
-        description: 'This demo explains the usage of context menu and the default context menu items in Syncfusion<sup>®</sup> Gantt component.',
+        description: 'This demo explains the usage of context menu and task copy/paste in Syncfusion<sup>®</sup> Gantt component.',
         name: 'Context Menu', order: '07', category: 'Editing', type: 'update'
     },
     {
@@ -223,7 +236,7 @@ export const GanttAppRoutes: Object[] = [
     {
         path: ':theme/gantt/task-calendar', component: GanttTaskCalendarComponent,
         description: 'THis example demonstrates the project and task-level calendar settings including working time intervals, holidays, and exceptions. Includes Hours-per-day to affect duration calculations.',
-        name: 'Task Calendar', order: '08', category: 'Project Calendar', type: 'new'
+        name: 'Task Calendar', order: '08', category: 'Project Calendar'
     },
     {
         path: ':theme/gantt/taskMode', component: GanttTaskModeComponent,
@@ -233,7 +246,7 @@ export const GanttAppRoutes: Object[] = [
     {
         path: ':theme/gantt/split-tasks', component: GanttSplitTasksComponent,
         description: 'This demo explains how to interrupt the already scheduled tasks using the Syncfusion<sup>®</sup> TypeScript Gantt control.',
-        name: 'Split Tasks', order: '09', category: 'Scheduling'
+        name: 'Split Tasks', order: '09', category: 'Scheduling', type: 'update'
     },
     {
         path: ':theme/gantt/constraints', component: GanttConstraintComponent,
@@ -246,9 +259,24 @@ export const GanttAppRoutes: Object[] = [
         name: 'Unscheduled Tasks', order: '09', category: 'Scheduling'
     },
     {
+        path: ':theme/gantt/inactive-task', component: GanttInactiveTaskComponent,
+        description: 'This sample demonstrates how inactive tasks remain visible in the project hierarchy without participating in scheduling operations.',
+        name: 'Inactive Task', order: '09', category: 'Scheduling', type: 'new'
+    },
+    {
+        path: ':theme/gantt/progress-line', component: GanttProgressLineComponent,
+        description: 'This sample demonstrates the progress line at a configured status date across scheduled, completed, and delayed activities.',
+        name: 'Progress Line', order: '09', category: 'Scheduling', type: 'new'
+    },
+    {
+        path: ':theme/gantt/scurve', component: GanttSCurveComponent,
+        description: 'This sample demonstrates duration-based and progress-based cumulative S-curves for a hierarchical office fit-out project.',
+        name: 'S-Curve', order: '09', category: 'Scheduling', type: 'new'
+    },
+    {
         path: ':theme/gantt/dependency-types', component: GanttDependencyTypesComponent,
         description: 'This example demonstrates how dependency relationship types can be controlled and restricted when editing task links in Gantt.',
-        name: 'Dependency Types', order: '10', category: 'Dependency', type: 'new'
+        name: 'Dependency Types', order: '10', category: 'Dependency'
     },
     {
         path: ':theme/gantt/dependency-offset', component: GanttDependencyOffsetComponent,
@@ -279,6 +307,11 @@ export const GanttAppRoutes: Object[] = [
         path: ':theme/gantt/baseline', component: GanttBaselineComponent,
         description: 'Baselines are enabled to view the deviation between the planned dates of tasks and actual progress of task dates',
         name: 'Baseline', order: '12', category: 'Project Tracking',
+    },
+    {
+        path: ':theme/gantt/multiple-baseline', component: GanttMultipleBaselineComponent,
+        description: 'Compare three planned schedules using individual visibility checkboxes and a baseline rendering switch',
+        name: 'Multiple Baseline', order: '12', category: 'Project Tracking', type: 'new'
     },
     {
         path: ':theme/gantt/taskbar-template', component: GanttTaskbarTemplateComponent,
@@ -342,8 +375,8 @@ export const GanttAppRoutes: Object[] = [
     },
     {
         path: ':theme/gantt/exporting', component: GanttExportingComponent,
-        description: 'This demo explains how to export Gantt content to Excel and CSV documents using the Syncfusion<sup>®</sup> Gantt component.',
-        name: 'Default Exporting', order: '15', category: 'Exporting'
+        description: 'This demo explains how to export Gantt content to Excel, CSV, PDF, and ICS documents using the Syncfusion<sup>®</sup> Gantt component.',
+        name: 'Default Exporting', order: '15', category: 'Exporting', type: 'update'
     },
     {
         path: ':theme/gantt/advanced-exporting', component: GanttAdvancedExportingComponent,
@@ -351,29 +384,44 @@ export const GanttAppRoutes: Object[] = [
         name: 'Advanced Exporting', order: '15', category: 'Exporting'
     },
     {
+        path: ':theme/gantt/aggregate-column', component: GanttAggregateColumnComponent,
+        description: 'This example demonstrates the default aggregate functionality in Syncfusion<sup>®</sup> Essential JS2 Gantt',
+        name: 'Default Aggregate', order: '16', category: 'Aggregates', type: 'new'
+    },
+    {
+        path: ':theme/gantt/custom-aggregate-column', component: GanttCustomAggregateColumnComponent,
+        description: 'This example demonstrates the custom aggregate functionality in Syncfusion<sup>®</sup> Essential JS2 Gantt',
+        name: 'Custom Aggregate', order: '16', category: 'Aggregates', type: 'new'
+    },
+    {
         path: ':theme/gantt/selection', component: GanttSelectionComponent,
         description: 'This example demonstrates the various selection support of row and cell with different type in Syncfusion<sup>®</sup> Essential JS2 Gantt',
-        name: 'Default Selection', order: '16', category: 'Selection'
+        name: 'Default Selection', order: '17', category: 'Selection'
     },
     {
         path: ':theme/gantt/checkbox-selection', component: GanttCheckboxSelectionComponent,
         description: 'This example demonstrates the hierarchy checkbox selection support in Gantt',
-        name: 'Checkbox Selection', order: '16', category: 'Selection', type: 'new'
+        name: 'Checkbox Selection', order: '17', category: 'Selection'
     },
     {
         path: ':theme/gantt/grid-lines', component: GanttGridLinesComponent,
         description: 'This demo explains how to customize the grid lines in Gantt by selecting values from dropdown using Syncfusion<sup>®</sup> Essential JS2 Gantt.',
-        name: 'Gridlines', order: '17', category: 'Miscellaneous'
+        name: 'Gridlines', order: '18', category: 'Miscellaneous'
     },
     {
         path: ':theme/gantt/events', component: GanttEventsComponent,
         description: 'This demo demonstrates the basic functionalities of the events that are available in the Syncfusion<sup>®</sup> Essential JS2 Gantt.',
-        name: 'Events', order: '17', category: 'Miscellaneous'
+        name: 'Events', order: '18', category: 'Miscellaneous'
     },
     {
         path: ':theme/gantt/keyboard-interactions', component: GanttKeyboardInteractionsComponent,
         description: 'This demo demonstrates the key combinations used to perform corresponding Gantt actions in Syncfusion<sup>®</sup> Essential JS2 Gantt.',
-        name: 'Keyboard Navigation', order: '17', category: 'Miscellaneous', hideOnDevice: true
+        name: 'Keyboard Navigation', order: '18', category: 'Miscellaneous', hideOnDevice: true
+    },
+    {
+        path: ':theme/gantt/rollup-task', component: GanttRollupTaskComponent,
+        description: 'This sample demonstrates rollup taskbars and milestones displayed on their parent summary tasks.',
+        name: 'Rollup Tasks', order: '18', category: 'Miscellaneous', type: 'new'
     },
 ];
 

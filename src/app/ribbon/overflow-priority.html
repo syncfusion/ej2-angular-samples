@@ -1,0 +1,60 @@
+<div class="col-lg-12 control-section overflow-priority-ribbon-section">
+  <div id="overflowPriority-ribbonContainer">
+    <header class="title-bar" aria-label="Document header">
+      <div class="title-left">
+        <span class="app-badge" aria-label="Word">W</span>
+        <div class="document-meta">
+          <span class="doc-name">Document</span>
+          <span class="save-status"><span class="save-dot"></span>Saved</span>
+        </div>
+      </div>
+      <div class="title-actions">
+        <button class="header-icon-button" type="button" aria-label="Comments" title="Comments" (click)="updateContent('Comments')">
+          <span class="action-icon comments-icon" aria-hidden="true"></span>
+        </button>
+        <button class="share-button" type="button" (click)="updateContent('Share')">Share</button>
+        <button class="profile-button" type="button" aria-label="Account" title="Account" (click)="updateContent('Account')">
+          <span class="profile-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+    <div class="resize-title">
+      <div class="resize-control">
+        <span class="resize-label">Resize Ribbon</span>
+        <div id="overflowPriority-ribbonSlider">
+          <ejs-slider id="overflowPriority-slider" #slider min="350" (change)="onChange($event)" (created)="onCreated()"></ejs-slider>
+        </div>
+      </div>
+    </div>
+    <ejs-ribbon id="overflowPriority-ribbon" #ribbon (created)="onRibbonCreated()" [tabs]="tabs" activeLayout="Simplified" [fileMenu]="fileSettings"
+      cssClass="ribbon-overflow-priority">
+    </ejs-ribbon>
+    <div id="overflowPriority-ribbonPlaceHolder">
+      <div class="content1"></div>
+      <div class="content2"></div>
+      <div class="content3"></div>
+      <div class="content4"></div>
+      <ejs-toast id="toast" #toast height="25" timeOut="2000" width="auto" target="#overflowPriority-ribbonPlaceHolder"
+        cssClass="e-toast-info" [newestOnTop]="true" [position]="position" [animation]="animation" [showCloseButton]="true">
+      </ejs-toast>
+    </div>
+    <ejs-listview id="overflowPriority-pictureList" [dataSource]="pictureList" [showHeader]="true"
+      headerTitle="Insert Picture From" (select)="listItem($event)">
+    </ejs-listview>
+  </div>
+</div>
+<div id="action-description">
+  <p>This sample demonstrates the <code>overflowPriority</code> property of Ribbon items in Simplified layout, which determines the order in which items move to the overflow popup as the Ribbon becomes narrower.</p>
+</div>
+<div id="description">
+  <p>The Ribbon supports two layouts: <code>Classic</code> and <code>Simplified</code>. In the Simplified layout, when a tab contains at least one group with <code>enableGroupOverflow</code> enabled, items can be assigned an <code>overflowPriority</code> value of type <code>RibbonOverflowPriority</code>. Items with higher priority move to the overflow popup first, while items with a <code>Critical</code> priority remain visible until only critical items are left.</p>
+  <p>The available priority values are:</p>
+  <ul>
+    <li><b>Critical</b> - Remains visible until all other items have moved to the overflow popup.</li>
+    <li><b>High</b> - Moves to the overflow popup after all <b>Medium</b> priority items.</li>
+    <li><b>Medium</b> - Moves to the overflow popup after all <b>Low</b> priority items.</li>
+    <li><b>Low</b> - Moves to the overflow popup after all <b>OverflowFirst</b> priority items.</li>
+    <li><b>OverflowFirst</b> - Moves to the overflow popup first. This is the default value.</li>
+  </ul>
+  <p>Use the slider above to resize the Ribbon and observe how items move to the overflow popup based on their assigned priority.</p>
+</div>

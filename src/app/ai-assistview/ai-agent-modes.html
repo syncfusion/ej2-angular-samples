@@ -1,0 +1,27 @@
+<div class="col-lg-12 control-section">
+    <div class="agent-modes-aiassistview">
+        <ejs-aiassistview #agentModesAIAssistView id="aiAssistView"
+            [bannerTemplate]="bannerTemplate"
+            [promptSuggestions]="promptSuggestions"
+            [agentModeSettings]="agentMode"
+            [conversationStorage]="conversationStorage"
+            (promptRequest)="onPromptRequest($event)"
+            (stopRespondingClick)="stopRespondingClick()" [showConversationHistory]="true">
+            <ng-template #bannerTemplate>
+                <div class="banner-content">
+                    <div class="e-icons e-agent"></div>
+                    <h3>Agent Modes</h3>
+                    <p>Choose Ask, Plan, Agent, Researcher, or Writer, then send a prompt in that mode.</p>
+                </div>
+            </ng-template>
+        </ejs-aiassistview>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates the agent modes of the AI AssistView control. Choose Ask, Plan, Agent, or a custom agent from the prompt input; that mode answers the next prompt.</p>
+</div>
+<div id="description">
+    <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#agentmodesettings">agentModeSettings</a> property shows the mode button and fills its menu. <code>enable</code> turns the button on, <code>selectedMode</code> sets the mode in use (<code>Ask</code>, <code>Plan</code>, <code>Agent</code>, or a custom agent name), and <code>customAgents</code> adds agents with an <code>id</code>, <code>name</code>, <code>description</code>, <code>iconCss</code> and <code>instructions</code>.</p>
+    <p>The <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptrequest">promptRequest</a> event sends the prompt to the AI service and adds the answer with <code>addPromptResponse</code>. <code>stopRespondingClick</code> aborts the request. <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers suggested prompts, and <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner. <code>conversationStorage</code> set to <code>Memory</code> keeps the conversation for the session.</p>
+</div>

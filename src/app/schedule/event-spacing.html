@@ -1,0 +1,92 @@
+<div class="control-section">
+  <div class="col-lg-9 content-wrapper">
+    <ejs-schedule #scheduleObj width="100%" height="650px" [selectedDate]="selectedDate"
+      [currentView]="currentView" [rowAutoHeight]="true" [group]="group"
+      [eventSettings]="eventSettings" [eventSpacing]="eventSpacing">
+      <e-views>
+        <e-view option="Day"></e-view>
+        <e-view option="TimelineDay"></e-view>
+        <e-view option="TimelineWeek"></e-view>
+      </e-views>
+      <e-resources>
+        <e-resource field="AttendeeId" title="Attendee" name="Attendees"
+          [dataSource]="resourceDataSource" textField="Text" idField="Id" colorField="Color">
+        </e-resource>
+      </e-resources>
+    </ejs-schedule>
+  </div>
+  <div class="col-lg-3 property-section event-spacing-property">
+    <div class="property-panel-section">
+      <div class="property-panel-header">Properties</div>
+      <div class="property-panel-content">
+        <table id="property" class="property-panel-table" title="Properties" style="width: 100%">
+          <tbody>
+            <tr>
+              <td>
+                <div class="property-label" id="gap-label">Event Gap</div>
+                <ejs-slider id="gap-slider" [min]="0" [max]="10" [step]="2" [value]="eventSpacing.gap"
+                  type="MinRange" [tooltip]="sliderTooltip" role="slider" aria-labelledby="gap-label"
+                  (change)="onGapChange($event)">
+                </ejs-slider>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="property-label" id="lead-label">Event Leading Space</div>
+                <ejs-slider id="lead-slider" [min]="0" [max]="10" [step]="2" [value]="eventSpacing.leadingSpace"
+                  type="MinRange" [tooltip]="sliderTooltip" role="slider" aria-labelledby="lead-label"
+                  (change)="onLeadingSpaceChange($event)">
+                </ejs-slider>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="property-label" id="trail-label">Event Trailing Space</div>
+                <ejs-slider id="trail-slider" [min]="0" [max]="10" [step]="2" [value]="eventSpacing.trailingSpace"
+                  type="MinRange" [tooltip]="sliderTooltip" role="slider" aria-labelledby="trail-label"
+                  (change)="onTrailingSpaceChange($event)">
+                </ejs-slider>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="action-description">
+  <p>
+    This demo demonstrates the Event Spacing feature of the Angular Scheduler, which allows you to dynamically
+    adjust the space between overlapping appointments.
+  </p>
+</div>
+
+<div id="description">
+  <p>
+    In this demo, overlapping appointments are intentionally placed across multiple resources so that the impact of
+    event spacing is clearly visible. The <code>eventSpacing</code> property controls three spacing dimensions:
+  </p>
+  <ul>
+    <li><strong>Gap</strong> &mdash; The space in pixels between two adjacent events on the stacking axis.</li>
+    <li><strong>Leading Space</strong> &mdash; The space reserved before the first column or level of a track.</li>
+    <li><strong>Trailing Space</strong> &mdash; The space reserved after the last column or level of a track.</li>
+  </ul>
+  <p>
+    Key features demonstrated:
+  </p>
+  <ul>
+    <li>TimelineWeek view is the default, with overlapping appointments across multiple resources.</li>
+    <li>Day and TimelineDay views &mdash; all with resource grouping.</li>
+    <li>Six resources: Nancy, Steven, Janet, Andrew, Michael, and Robert.</li>
+    <li><code>rowAutoHeight</code> enabled for clear visibility of spacing changes.</li>
+    <li>Slider controls (0 to 10, step 2) for real-time spacing adjustments.</li>
+    <li>Spacing settings persist across view switches.</li>
+  </ul>
+  <p>
+    Looking for the full Angular Scheduler component overview, features, pricing, and documentation? Visit our
+    <a href="https://www.syncfusion.com/scheduler-sdk/angular-scheduler" target="_blank" rel="noopener noreferrer">
+      Angular Scheduler
+    </a> page.
+  </p>
+</div>

@@ -214,7 +214,7 @@ export const diagramAppRoutes: Object[] = [
         name: 'Scrolling',
         category: 'Interactive Features', order: '02',
         description: 'This example illustrates how to scroll a diagram using vertical and horizontal scrollbars. The scroll limit property helps limit the scrolling area.',
-
+        type: 'update',
     },
     {
         path: ':theme/diagram/drawing-tool', component: DrawingToolDiagramComponent,
@@ -342,7 +342,8 @@ export const diagramAppRoutes: Object[] = [
     {
         path: ':theme/diagram/bpmn-editor', component: BPMNShapesDiagramComponent,
         name: 'BPMN Editor', category: 'Use Case Diagram', order: '09',
-        description: 'This sample visualizes the hotel booking reservation system and its built with readymade BPMN shapes.'
+        description: 'This sample opens a BPMN 2.0 file from another modeler, lets you edit it with BPMN shapes, and saves it back as BPMN with import and export notes.',
+        type: 'update'
     },
     {
         path: ':theme/diagram/logic-circuit', component: LogicCircuitComponent,
@@ -425,7 +426,7 @@ export const diagramAppRoutes: Object[] = [
     },
     {
         path: ':theme/diagram/purchase-approval-workflow', component: PurchaseApprovalWorkflowDiagramComponent,
-        name: 'Purchase Approval Workflow', category: 'Real-time Diagrams', order: '10', type: 'new',
+        name: 'Purchase Approval Workflow', category: 'Real-time Diagrams', order: '10',
         description: 'This sample demonstrates an interactive purchase approval workflow created using the Syncfusion® Angular Diagram, validating budget, manager approval, and order processing stages.'
     },
     {

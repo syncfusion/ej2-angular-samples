@@ -1,0 +1,17 @@
+<div class="col-lg-12 control-section">
+    <ejs-workflowdesigner #workflow id="workflow"
+        style="border: 1px solid #e5e7eb;"
+        height="600px"
+        [canvasSettings]="canvasSettings"
+        (notificationRequested)="onNotifyRequested($event)"
+        (created)="onCreated()">
+    </ejs-workflowdesigner>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates the read-only mode of the Angular Workflow Designer. A leave-request approval is shared in a locked view that people can inspect and run but not change.</p>
+</div>
+
+<div id="description">
+    <p>When <code>canvasSettings.readOnly</code> is set to <code>true</code>, steps, connections, and sticky notes cannot be added, moved, or removed. Changes made to step properties are also not applied. You can still export and run the workflow. Use read-only mode to publish approved workflows or share workflows for review. Select <strong>Lock</strong> from the toolbar or press <strong>Ctrl + L</strong> to switch between editable and read-only modes.</p>
+</div>

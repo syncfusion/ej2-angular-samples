@@ -1,0 +1,82 @@
+<div class="control-section">
+    <div class="chat-ui-reactions-section">
+        <ejs-chatui id="chat-ui-reactions" #chatUI
+            [user]="currentUser"
+            [messages]="messages"
+            headerText="Design Community"
+            [showTimeStamp]="true"
+            [messageToolbarSettings]="messageToolbarSettings">
+            <ng-template #messageTemplate let-data>
+                <div class="chat-message-layout" [class.is-own]="isOwn(data.message)">
+                    <div *ngIf="!isOwn(data.message)" class="chat-avatar-wrapper">
+                        <img class="chat-message-avatar" [src]="data.message.author.avatarUrl || ''" [alt]="data.message.author.user">
+                        <span class="chat-avatar-status"
+                            [class.online]="data.message.author.id === michale.id"
+                            [class.busy]="data.message.author.id !== michale.id"></span>
+                    </div>
+                    <div class="chat-message-main">
+                        <div class="chat-message-meta">
+                            <span *ngIf="!isOwn(data.message)" class="chat-message-author">{{ data.message.author.user }}</span>
+                            <span class="chat-message-time">{{ formatTime(data.message.timeStamp) }}</span>
+                        </div>
+                        <div class="chat-message-bubble">
+                            <div class="chat-message-text">{{ data.message.text || '' }}</div>
+                            <div class="chat-reaction-bar" [attr.data-message-id]="data.message.id">
+                                <button *ngFor="let reaction of reactionsFor(data.message.id); trackBy: trackByEmoji" type="button"
+                                    class="chat-reaction-chip" [class.e-pressed]="reaction.mine"
+                                    [attr.data-emoji]="reaction.emoji" [attr.aria-pressed]="reaction.mine"
+                                    [attr.aria-label]="reactionLabel(reaction)"
+                                    (click)="toggleReaction(data.message.id, reaction)">
+                                    <span class="chat-reaction-emoji">{{ reaction.emoji }}</span>
+                                    <span class="chat-reaction-count">{{ reaction.count }}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </ng-template>
+            <ng-template #footerTemplate>
+                <div class="chat-custom-footer">
+                    <ejs-emojipicker id="chat-composer-emoji" #composerPicker
+                        class="chat-composer-emoji e-btn"
+                        [enablePersistence]="true"
+                        (created)="composerPicker.element.setAttribute('aria-label', 'Insert emoji')"
+                        (select)="onComposerSelect($event)"
+                        (close)="focusComposer()">
+                    </ejs-emojipicker>
+                    <textarea id="chat-composer-input" #composerInput
+                        class="chat-composer-input e-input" rows="1"
+                        placeholder="Type a message" aria-label="Type a message"
+                        (click)="saveSelection()"
+                        (keyup)="saveSelection()"
+                        (select)="saveSelection()"
+                        (input)="saveSelection()"
+                        (blur)="saveSelection()"
+                        (keydown)="onComposerKeydown($event)">
+                    </textarea>
+                    <button id="chat-composer-send" class="e-btn e-primary chat-composer-send" type="button"
+                        aria-label="Send message" (click)="sendMessage()">
+                        <span class="e-icons e-send"></span>
+                    </button>
+                </div>
+            </ng-template>
+        </ejs-chatui>
+    </div>
+    <!-- Single shared reaction picker, positioned next to the toolbar button that opened it -->
+    <div class="chat-reaction-picker-anchor" #reactionAnchor>
+        <ejs-emojipicker #reactionPicker
+            [showButton]="false"
+            [enableSearch]="false"
+            [showRecent]="false"
+            [popupWidth]="260"
+            [popupHeight]="250"
+            (select)="onReactionSelect($event)">
+        </ejs-emojipicker>
+    </div>
+</div>
+<div id="action-description">
+    <p>This sample demonstrates integrating the Syncfusion Emoji Picker with Chat UI. Users can insert emojis into messages and add reactions through the message toolbar.</p>
+</div>
+<div id="description">
+    <p>The Emoji Picker is integrated into the Chat UI message composer, allowing users to insert emojis at the input caret. The message toolbar includes an emoji action that opens the default Emoji Picker. Selecting an emoji adds a reaction to the corresponding message, while clicking an existing reaction toggles the current user's reaction.</p>
+</div>

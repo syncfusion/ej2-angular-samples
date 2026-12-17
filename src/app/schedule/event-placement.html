@@ -1,0 +1,70 @@
+<div class="control-section">
+  <div class="col-lg-9 content-wrapper">
+    <div class="content-wrapper">
+      <ejs-schedule #scheduleObj cssClass="event-placement" width="100%" height="650px"
+        [selectedDate]="selectedDate" [currentView]="currentView" [group]="group" [eventSettings]="eventSettings">
+        <e-views>
+          <e-view option="TimelineMonth"></e-view>
+          <e-view option="Month"></e-view>
+        </e-views>
+        <e-resources>
+          <e-resource field="OwnerId" title="Owner" name="Owners" [allowMultiple]="allowMultiple"
+            [dataSource]="resourceDataSource" textField="text" idField="id" colorField="color">
+          </e-resource>
+        </e-resources>
+        <ng-template #resourceHeaderTemplate let-data>
+          <div class="template-wrap">
+            <div class="employee-category">
+              <img src="./assets/schedule/images/{{getEmployeeImageName(data)}}.png"
+                alt="{{getEmployeeImageName(data)}}" class="employee-image" />
+              <div class="employee-name">{{getEmployeeName(data)}}</div>
+              <div class="employee-designation">{{getEmployeeDesignation(data)}}</div>
+            </div>
+          </div>
+        </ng-template>
+      </ejs-schedule>
+    </div>
+  </div>
+  <div class="col-lg-3 property-section">
+    <div class="property-panel-section">
+      <div class="property-panel-header">Properties</div>
+      <div class="property-panel-content">
+        <div class="property-panel-table" title="Properties">
+          <table style="width: 100%">
+            <tbody>
+              <tr style="height: 50px">
+                <td style="width: 100%">
+                  <ejs-checkbox label="Exact Placement" [checked]="true"
+                    (change)="onPlacementChange($event)"></ejs-checkbox>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="action-description">
+  <p>
+    This sample demonstrates on how the events are rendered at exact time placement in day based slot views. With
+    Exact placement, each appointment is drawn from its actual start time to its end time within the day cell. With
+    Slot placement, each appointment fills the whole day cell. Use the <b>Exact Placement</b> check
+    box in the property panel to switch between the two placements.
+  </p>
+</div>
+
+<div id="description">
+  <p>
+    The placement is set with the <code>placement</code> option of <code>eventSettings</code>, which accepts
+    <code>Exact</code> or <code>Slot</code>. When the check box is selected, its <code>change</code> event
+    sets <code>eventSettings.placement</code> to <code>Exact</code>, and when it is cleared, to <code>Slot</code>.
+    It then calls <code>dataBind</code> to apply the change.
+  </p>
+  <p>
+    Looking for a complete overview of the Angular Scheduler component, including its features, documentation, demos,
+    and pricing? Visit the
+    <a target="_blank" href="https://www.syncfusion.com/scheduler-sdk/angular-scheduler">Angular Scheduler</a> page.
+  </p>
+</div>

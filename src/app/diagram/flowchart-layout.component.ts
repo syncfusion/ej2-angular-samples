@@ -110,6 +110,9 @@ export class FlowchartLayoutDiagramComponent {
         let value: string = args.value as string;
         let yesValue: BranchDirection = value === 'Same as flow' ? 'SameAsFlow' : value === 'Right in flow' ? 'RightInFlow' : 'LeftInFlow';
         this.diagram.layout.flowchartLayoutSettings.yesBranchDirection = yesValue;
+        // Limitation: Yes and No branches cannot flow in the same 'In Flow' direction.
+        // So, flip the No branch to the opposite direction when they clash.
+        // Note: 'Same as flow' on both branches (or mixed) is a valid configuration, so it is left untouched.
         if (yesValue !== 'SameAsFlow' && this.diagram.layout.flowchartLayoutSettings.noBranchDirection === yesValue) {
             let flippedValue: BranchDirection = yesValue === 'LeftInFlow' ? 'RightInFlow' : 'LeftInFlow';
             this.diagram.layout.flowchartLayoutSettings.noBranchDirection = flippedValue;
@@ -128,6 +131,7 @@ export class FlowchartLayoutDiagramComponent {
         if (noValue !== 'SameAsFlow' && this.diagram.layout.flowchartLayoutSettings.yesBranchDirection === noValue) {
             let flippedValue: BranchDirection = noValue === 'LeftInFlow' ? 'RightInFlow' : 'LeftInFlow';
             this.diagram.layout.flowchartLayoutSettings.yesBranchDirection = flippedValue;
+            //Sync the Yes branch dropdown with the flipped value
             if (this.yesBranchDropDown) {
                 this.yesBranchDropDown.index = flippedValue === 'LeftInFlow' ? 0 : 1;
             }

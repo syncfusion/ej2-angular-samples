@@ -1,0 +1,4424 @@
+﻿/* ==========================================================================
+ * Component-owned styles for @syncfusion/ej2-workflow-designer
+ *
+ * T007 â€” Phase 1 scaffolding placeholder. Real theme-integrated styles are
+ * layered in during Phases 5-10 once the component renders and interacts.
+ *
+ * PROVISIONAL â€” [OWNER REVIEW] (Constitution Principle I):
+ * The exact Syncfusion theme token names (CSS variables / SCSS vars used by
+ * the approved EJ2 theme system â€” Material, Fabric, Bootstrap, Bootstrap 4,
+ * Bootstrap 5, Tailwind, Fluent, High Contrast) are not available in this
+ * greenfield repository. This file is a minimal, runnable SCSS stub. It MUST
+ * be reconciled with the approved EJ2 theme token conventions before the
+ * foundation ships. Do not invent private theme tokens and claim they are
+ * Syncfusion conventions.
+ * ========================================================================== */
+
+/* Root container for the Workflow Designer canvas.
+ * Real theme tokens (background, border, typography) are layered in after
+ * [OWNER REVIEW] confirms the approved EJ2 theme token names. */
+.e-workflow-designer {
+    box-sizing: border-box;
+    display: block;
+    position: relative;
+    outline: none;
+    font-family: var(--wf-font-family);
+    color: var(--wf-color-text);
+}
+
+/* Foundation canvas toolbar (native HTML elements per FR-037, R-1a).
+ * No @syncfusion/ej2-toolbar / ej2-buttons dependency is used. */
+.e-workflow-designer .e-wf-canvas-toolbar {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    display: inline-flex;
+    gap: 2px;
+    align-items: center;
+    padding: 4px 6px;
+    border: 1px solid var(--wf-color-border-soft);
+    border-radius: 6px;
+    background: var(--wf-color-surface);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.e-workflow-designer .e-wf-canvas-toolbar-separator {
+    width: 1px;
+    height: 22px;
+    margin: 0 4px;
+    background: var(--wf-color-border-soft);
+    border-radius: 1px;
+    align-self: center;
+    flex: 0 0 auto;
+}
+
+.e-workflow-designer .e-wf-canvas-host {
+    width: 100%;
+    height: 100%;
+}
+
+/* Keep Diagram labels from being browser-selected while dragging items. */
+.e-wf-step-label {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    font: var(--wf-font-weight-medium) var(--wf-font-size-step)/1.2 var(--wf-font-family);
+    color: var(--wf-color-text);
+    letter-spacing: 0;
+}
+
+/* HTML step template geometry follows the resolved Diagram node size. */
+.e-wf-step-card {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--wf-node-stroke-width, 2px) solid var(--wf-connector-stroke-color, #64748b);
+    border-radius: 14px;
+    background: var(--wf-color-surface, #ffffff);
+    overflow: visible;
+}
+
+.e-wf-step-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    transform: translate(-50%, -50%);
+    color: #1565c0;
+    font-size: 30px;
+    line-height: 1;
+}
+
+.e-wf-step-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.e-wf-step-caption {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 100px;
+    max-width: 100px;
+    padding-top: 8px;
+    overflow: visible;
+    font: var(--wf-font-weight-medium) var(--wf-font-size-step)/1.2 var(--wf-font-family);
+    text-align: center;
+    transform: translateX(-50%);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.e-wf-port-labels {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 60px;
+    height: 100%;
+    pointer-events: none;
+}
+
+.e-wf-port-label {
+    position: absolute;
+    left: 10px;
+    display: block;
+    transform: translateY(-50%);
+    color: var(--wf-color-text, #5f6368);
+    font: var(--wf-font-weight-medium) var(--wf-font-size-step)/1.2 var(--wf-font-family);
+    white-space: nowrap;
+}
+
+.e-wf-canvas-host.e-control.e-diagram {
+    background: #f7f5f5 !important;
+}
+
+.e-wf-canvas-host.e-control.e-diagram > :first-child {
+    overflow: hidden !important;
+}
+
+/* Workspace shell regions (R3 / T108 / FR-046).
+ * The shell owns layout only; functional toolbar/palette/panel/log behavior
+ * lands in later batches. Opening/closing/resizing regions must not mutate
+ * workflow positions or Diagram bounds (contracts/workspace-layout.md). */
+.e-workflow-designer .e-wf-workspace {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+.e-workflow-designer .e-wf-top-toolbar {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    min-height: 40px;
+    border-bottom: 1px solid #e0e0e0;
+    background: #ffffff;
+}
+
+/* Trigger selection is intentionally a native select so it remains keyboard
+ * accessible and does not add another EJ2 control dependency to the toolbar. */
+.e-workflow-designer .e-wf-toolbar-trigger-selector {
+    min-width: 150px;
+    min-height: 30px;
+    margin: 0 4px;
+    padding: 0 8px;
+    border: 1px solid #c7c7c7;
+    border-radius: 4px;
+    background: #ffffff;
+    color: inherit;
+    font: inherit;
+}
+
+/* Top toolbar (R4 / T109, FR-075). Built from native HTML <button> elements;
+ * no EJ2 Toolbar/Button/Tooltip dependency. Icon-based controls only.
+ * Left: editable project-name tile; right: command actions. */
+.e-workflow-designer .e-wf-toolbar {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    min-height: 40px;
+    padding: 0 8px;
+    box-sizing: border-box;
+}
+
+.e-workflow-designer .e-wf-project-name {
+    position: relative;
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    min-width: 0;
+    max-width: min(420px, 55%);
+}
+
+.e-workflow-designer .e-wf-project-name-tile {
+    cursor: text;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 30px;
+    margin: 0;
+    padding: 4px 12px;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #212121;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.e-workflow-designer .e-wf-project-name-tile:hover:not(:disabled) {
+    background: #f0f0f0;
+}
+
+.e-workflow-designer .e-wf-project-name-tile:focus {
+    outline: 2px solid #1565c0;
+    outline-offset: -2px;
+}
+
+.e-workflow-designer .e-wf-project-name-tile:disabled {
+    cursor: default;
+    color: #9e9e9e;
+    background: transparent;
+}
+
+/* Keep tile in flow for sizing while editing; input paints over it. */
+.e-workflow-designer .e-wf-project-name.e-wf-project-name-editing .e-wf-project-name-tile {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.e-workflow-designer .e-wf-project-name-input {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    box-sizing: border-box;
+    display: none;
+    width: 100%;
+    min-width: 160px;
+    height: 100%;
+    margin: 0;
+    padding: 4px 12px;
+    border: 1px solid #1565c0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #212121;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    outline: none;
+}
+
+.e-workflow-designer .e-wf-project-name.e-wf-project-name-editing .e-wf-project-name-input {
+    display: block;
+}
+
+.e-workflow-designer .e-wf-toolbar-actions {
+    display: inline-flex;
+    flex: 0 0 auto;
+    gap: 2px;
+    align-items: center;
+    margin-left: auto;
+}
+
+.e-workflow-designer .e-wf-toolbar-button {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: #424242;
+    transition: all 0.2s ease-in-out;
+}
+
+.e-workflow-designer .e-wf-toolbar-button:hover:not(:disabled) {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.e-workflow-designer .e-wf-toolbar-button:focus {
+    outline: 2px solid #1565c0;
+    outline-offset: -2px;
+}
+
+.e-workflow-designer .e-wf-toolbar-button:disabled {
+    cursor: default;
+    color: #bdbdbd;
+    background: transparent;
+}
+
+.e-workflow-designer .e-wf-canvas-toolbar-button:disabled,
+.e-workflow-designer .e-wf-property-section-expand:disabled {
+    cursor: default;
+    color: #bdbdbd;
+    background: transparent;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+/* Syncfusion e-icons glyph sizing inside toolbar buttons (FR-075). */
+.e-workflow-designer .e-wf-toolbar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    font-size: 16px;
+    line-height: 1;
+    speak: none;
+}
+
+/* Execute/Play button styling and animations (R12 / FR-075). */
+.e-workflow-designer .e-wf-toolbar-execute {
+    transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+
+    &:not(:disabled):hover {
+        background: #e3f2fd;
+        color: #1565c0;
+    }
+
+    /* Unified button in stop state: different hover styling and click handler */
+    &.e-wf-toolbar-in-stop-state {
+        &:not(:disabled):hover {
+            background: #ffebee;
+            color: #c62828;
+        }
+    }
+}
+
+/* Spinner for Execute button during simulation.
+ * Fixed position to avoid layout jerk when appearing/disappearing. */
+.e-workflow-designer .e-wf-toolbar-spinner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    margin-right: 11px;
+    position: relative;
+    opacity: 0;
+    pointer-events: none;
+
+    svg {
+        width: 100%;
+        height: 100%;
+        animation: rotateSpinner 1.2s linear infinite;
+
+        circle:nth-child(2) {
+            animation: dashSpinner 1.5s ease-in-out infinite;
+            stroke: #1565c0;
+        }
+    }
+}
+
+/* Spinner visibility animations */
+.e-workflow-designer .e-wf-toolbar-spinner-fade-in {
+    animation: fadeInSpinner 0.3s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+.e-workflow-designer .e-wf-toolbar-spinner-fade-out {
+    animation: fadeOutSpinner 0.2s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes fadeInSpinner {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOutSpinner {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes rotateSpinner {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes dashSpinner {
+    0% {
+        stroke-dashoffset: 0;
+    }
+    50% {
+        stroke-dashoffset: 31.4;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Icon transition animations for play/stop button morphing */
+.e-workflow-designer .e-wf-toolbar-icon-fade-out {
+    animation: fadeOutIcon 0.15s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.e-workflow-designer .e-wf-toolbar-icon-fade-in {
+    animation: fadeInIcon 0.2s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+@keyframes fadeOutIcon {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes fadeInIcon {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.e-workflow-designer .e-wf-toolbar-execute-running {
+    background: #e3f2fd;
+}
+
+/* Theme-aware styling for play/stop buttons. */
+.e-workflow-designer.e-dark {
+    .e-wf-toolbar-execute:not(:disabled):hover {
+        background: #1a237e;
+        color: #64b5f6;
+    }
+
+    /* Unified button in stop state uses red hover colors in dark theme */
+    .e-wf-toolbar-execute.e-wf-toolbar-in-stop-state:not(:disabled):hover {
+        background: #4d0000;
+        color: #ef5350;
+    }
+
+    .e-wf-toolbar-button {
+        color: #bdbdbd;
+    }
+}
+
+/* Panel chrome icon buttons (close / expand / log toggle). */
+.e-workflow-designer .e-wf-node-collection-cancel,
+.e-workflow-designer .e-wf-property-section-expand,
+.e-workflow-designer .e-wf-simulation-log-toggle,
+.e-workflow-designer .e-wf-simulation-log-clear {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: #424242;
+}
+
+.e-workflow-designer .e-wf-node-collection-cancel:hover,
+.e-workflow-designer .e-wf-property-section-expand:hover,
+.e-workflow-designer .e-wf-simulation-log-toggle:hover,
+.e-workflow-designer .e-wf-simulation-log-clear:hover {
+    background: #f0f0f0;
+}
+
+.e-workflow-designer .e-wf-node-collection-cancel .e-icons,
+.e-workflow-designer .e-wf-property-section-expand .e-icons,
+.e-workflow-designer .e-wf-simulation-log-toggle .e-icons,
+.e-workflow-designer .e-wf-simulation-log-clear .e-icons {
+    font-size: 14px;
+    line-height: 1;
+}
+
+.e-workflow-designer .e-wf-property-section-expand .e-icons{
+    font-size: 18px;
+    margin-right: 2px;
+    margin-top: 1px;
+}
+
+.e-workflow-designer .e-wf-workspace-body {
+    flex: 1 1 auto;
+    display: flex;
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.e-workflow-designer .e-wf-canvas-region {
+    position: relative;
+    flex: 1 1 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden
+}
+
+.e-workflow-designer .e-wf-property-panel {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    bottom: 48px;
+    z-index: 4;
+    width: 0;
+    overflow: visible;
+    background: transparent;
+    border-left: 0;
+}
+
+.e-workflow-designer
+.e-wf-node-collection:not(.e-wf-node-collection-open) {
+    visibility: hidden;
+}
+
+.e-workflow-designer
+.e-wf-node-collection.e-wf-node-collection-open {
+    visibility: visible;
+}
+
+.e-workflow-designer .e-wf-property-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    width: 0;
+    overflow: visible;
+    background: transparent;
+    border-left: 0;
+}
+
+.e-workflow-designer .e-wf-property-panel-open {
+    width: 25%;
+    min-width: 240px;
+}
+
+.e-workflow-designer .e-wf-property-section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 240px;
+    height: 100%;
+    overflow: auto;
+    background: var(--wf-color-surface);
+    border-left: 1px solid var(--wf-color-border-soft);
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.06);
+    font-family: var(--wf-font-family);
+    font-size: var(--wf-font-size-base);
+    color: var(--wf-color-text);
+}
+
+.e-workflow-designer .e-wf-property-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    font-weight: var(--wf-font-weight-medium);
+    color: var(--wf-color-text);
+    background: var(--wf-color-surface);
+    border-bottom: 1px solid var(--wf-color-border-soft);
+}
+
+.e-workflow-designer .e-wf-property-section-header {
+    padding-right: 52px;
+}
+
+.e-workflow-designer .e-wf-property-section-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--wf-font-size-step);
+    font-weight: var(--wf-font-weight-medium);
+    letter-spacing: 0.01em;
+}
+
+.e-workflow-designer .e-wf-property-section-expand {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #5f6368;
+    font-size: 14px;
+}
+
+.e-workflow-designer .e-wf-property-section-expand:hover {
+    background: #f1f3f4;
+    color: #202124;
+}
+
+.e-workflow-designer .e-wf-property-section-expand:disabled:hover {
+    background: transparent;
+    color: #bdbdbd;
+}
+
+.e-workflow-designer .e-wf-property-section-expand:focus {
+    outline: 2px solid #1565c0;
+    outline-offset: -2px;
+}
+
+.e-workflow-designer .e-wf-property-section-expand {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    z-index: 6;
+    box-sizing: border-box;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #5f6368;
+    box-shadow: 0 2px 8px rgba(32, 33, 36, 0.16);
+}
+
+.e-workflow-designer
+.e-wf-property-panel-open
+.e-wf-property-section-expand {
+    right: 8px;
+}
+
+.e-workflow-designer .e-wf-property-section-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 0 16px;
+    overflow: auto;
+}
+
+.e-workflow-designer .e-wf-property-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 8px;
+    border-radius: 9px;
+    background: #e3f2fd;
+    color: #1565c0;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.e-workflow-designer .e-wf-property-pill[hidden] {
+    display: none !important;
+}
+
+.e-workflow-designer .e-wf-simulation-log {
+    position: relative;
+    z-index: 3;
+    flex: 0 0 auto;
+    height: auto;
+    overflow: visible;
+    min-height: 0;
+}
+
+.e-workflow-designer .e-wf-simulation-log-open {
+    height: 260px;
+}
+
+.e-workflow-designer .e-wf-simulation-log-panel {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-top: 1px solid #e0e0e0;
+    min-height: 0;
+}
+
+.e-workflow-designer .e-wf-simulation-log-panel.e-wf-simulation-log-collapsed .e-wf-simulation-log-body {
+    display: none;
+}
+
+.e-workflow-designer .e-wf-simulation-log-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex: 0 0 auto;
+}
+
+.e-workflow-designer .e-wf-simulation-summary {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #202124;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.e-workflow-designer .e-wf-simulation-log-body {
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.e-workflow-designer .e-wf-simulation-log-list-pane {
+    flex: 1 1 58%;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #e4e7eb;
+}
+
+.e-workflow-designer .e-wf-simulation-log-list {
+    flex: 1 1 auto;
+    overflow: auto;
+    font-size: 12px;
+    min-height: 0;
+}
+
+.e-workflow-designer .e-wf-simulation-entry {
+    display: block;
+    padding: 0;
+    border-bottom: 1px solid #f0f2f5;
+    cursor: pointer;
+    color: #3c4043;
+    line-height: 1.35;
+}
+
+.e-workflow-designer .e-wf-simulation-entry-main {
+
+    display: grid;
+
+    grid-template-columns: 28px 96px minmax(96px, 1.2fr) 84px minmax(120px, 1.6fr);
+
+    gap: 8px;
+
+    align-items: center;
+
+    padding: 6px 12px;
+
+}
+ 
+.e-workflow-designer .e-wf-simulation-entry-main-expandable {
+
+    grid-template-columns: 28px 96px minmax(96px, 1.2fr) 84px 22px minmax(100px, 1.6fr);
+
+}
+ 
+
+.e-workflow-designer .e-wf-simulation-entry:hover {
+    background: #f8f9fa;
+}
+
+.e-workflow-designer .e-wf-simulation-entry-selected {
+    background: #e8f0fe;
+}
+
+.e-workflow-designer .e-wf-simulation-entry-selected:hover {
+    background: #e8f0fe;
+}
+
+.e-workflow-designer .e-wf-simulation-entry-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.e-workflow-designer .e-wf-simulation-entry-status-icon {
+    font-size: 14px;
+    line-height: 1;
+}
+
+.e-workflow-designer .e-wf-simulation-entry-completed .e-wf-simulation-entry-status-icon,
+.e-workflow-designer .e-wf-simulation-entry-final .e-wf-simulation-entry-status-icon {
+    color: #188038;
+}
+
+.e-workflow-designer .e-wf-simulation-entry-error .e-wf-simulation-entry-status-icon,
+.e-workflow-designer .e-wf-simulation-entry-validation .e-wf-simulation-entry-status-icon,
+.e-workflow-designer .e-wf-simulation-entry-final-failed .e-wf-simulation-entry-status-icon {
+    color: #d93025;
+}
+
+.e-workflow-designer .e-wf-simulation-entry-started .e-wf-simulation-entry-status-icon,
+.e-workflow-designer .e-wf-simulation-entry-retry .e-wf-simulation-entry-status-icon {
+    color: #1967d2;
+}
+
+.e-workflow-designer .e-wf-simulation-entry-stopped .e-wf-simulation-entry-status-icon,
+.e-workflow-designer .e-wf-simulation-entry-skipped .e-wf-simulation-entry-status-icon {
+    color: #5f6368;
+}
+
+.e-workflow-designer .e-wf-simulation-entry-time {
+    font-variant-numeric: tabular-nums;
+    color: #5f6368;
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+.e-workflow-designer .e-wf-simulation-entry-name {
+    font-weight: 600;
+    color: #202124;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.e-workflow-designer .e-wf-simulation-entry-result {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.e-workflow-designer .e-wf-simulation-entry-completed .e-wf-simulation-entry-result,
+.e-workflow-designer .e-wf-simulation-entry-final .e-wf-simulation-entry-result {
+    color: #188038;
+}
+
+.e-workflow-designer .e-wf-simulation-entry-error .e-wf-simulation-entry-result,
+.e-workflow-designer .e-wf-simulation-entry-validation .e-wf-simulation-entry-result,
+.e-workflow-designer .e-wf-simulation-entry-final-failed .e-wf-simulation-entry-status-icon {
+    color: #d93025;
+}
+
+.e-workflow-designer .e-wf-simulation-entry-message {
+    color: #5f6368;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.e-workflow-designer .e-wf-simulation-log-details-pane {
+    flex: 1 1 42%;
+    min-width: 220px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: #fafbfc;
+}
+
+.e-workflow-designer .e-wf-execution-details {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+.e-workflow-designer .e-wf-execution-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px 4px;
+}
+
+.e-workflow-designer .e-wf-execution-details-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #202124;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.e-workflow-designer .e-wf-execution-details-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 0 12px 8px;
+    border-bottom: 1px solid #e4e7eb;
+}
+
+.e-workflow-designer .e-wf-execution-details-tab {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: #5f6368;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 4px 4px 0 0;
+}
+
+.e-workflow-designer .e-wf-execution-details-tab:hover {
+    background: #f1f3f4;
+    color: #202124;
+}
+
+.e-workflow-designer .e-wf-execution-details-tab-active {
+    color: #1967d2;
+    box-shadow: inset 0 -2px 0 #1967d2;
+}
+
+.e-workflow-designer .e-wf-execution-details-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 8px 12px 12px;
+}
+
+.e-workflow-designer .e-wf-execution-details-content {
+    margin: 0;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #202124;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.e-workflow-designer .e-wf-handles {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 5;
+    display: flex;
+    gap: 4px;
+}
+
+/* ==========================================================================
+ * Component design tokens (FR-style)
+ *
+ * Scoped to `.e-workflow-designer` so the component never mutates host
+ * `:root` / `<html>` / `<body>` rules. All component-owned color, surface,
+ * border and typography choices read from these custom properties. Hosting
+ * pages can rebind the palette by overriding any of these tokens at any
+ * ancestor element of the designer root; the original Syncfusion DIAGRAM
+ * `--accent-color` / `--user-handle-*` variables are preserved for backward
+ * compatibility (referenced by canvas-renderer.ts and variable-picker-popup).
+ *
+ * Token naming: --wf-color-* (palette) / --wf-surface-* (fills) /
+ * --wf-border-* (outlines) / --wf-state-* (semantic/runtime) /
+ * --wf-handle-* (Diagram user handles) / --wf-font-* (typography).
+ * ========================================================================== */
+.e-workflow-designer {
+    /* Neutral canvas palette: quiet enough for the canvas, clear enough for
+     * ports, connectors, labels, and interaction handles. */
+    --wf-color-canvas-neutral: #64748b;
+    --wf-color-canvas-neutral-hover: #475569;
+    --wf-color-canvas-neutral-icon: #f8fafc;
+
+    /* Backward-compatible aliases consumed by canvas-renderer / variable-picker. */
+    --accent-color: var(--wf-color-canvas-neutral);
+    --user-handle-hover-bg: var(--wf-color-canvas-neutral-hover);
+    --user-handle-hover-icon: var(--wf-color-canvas-neutral-icon);
+
+    /* Brand */
+    --wf-color-brand: #1565c0;
+    --wf-color-brand-hover-bg: #e3f2fd;
+    --wf-color-brand-text: #1565c0;
+
+    /* Text */
+    --wf-color-text: #202124;
+    --wf-color-text-muted: #5f6368;
+    --wf-color-text-subtle: #424242;
+    --wf-color-text-on-brand: #ffffff;
+
+    /* Surfaces (cards, panels, popups) */
+    --wf-color-surface: #ffffff;
+    --wf-color-surface-alt: #fafafa;
+    --wf-color-surface-muted: #f8f9fa;
+    --wf-color-surface-canvas: #f7f5f5;
+
+    /* Borders / dividers */
+    --wf-color-border: #9193a2;
+    --wf-color-border-soft: #e4e7eb;
+    --wf-color-border-input: #dadce0;
+
+    /* User-handle chip palette (matches node border) */
+    --wf-handle-fill: var(--wf-color-canvas-neutral);
+    --wf-handle-icon: var(--wf-color-canvas-neutral-icon);
+    --wf-handle-hover-bg: var(--wf-color-canvas-neutral-hover);
+}
+
+/* Help popup palette — used by property-section `?`/`i` triggers and
+   the hover-only help flyout (cron, approval, set variables, etc.).
+   Declared on `:root` (not `.e-workflow-designer`) so that body-mounted
+   popups — which are appended to `document.body` to escape the panel's
+   `overflow: auto` clipping — can still resolve every token. CSS
+   custom properties only cascade downward through descendants, so a
+   token declared on `.e-workflow-designer` is invisible to anything
+   rendered on `body` outside that subtree. */
+:root {
+    --wf-color-help-border: #1565c0;
+    --wf-color-help-bg: #ffffff;
+    --wf-color-help-bg-top: #f4f9ff;
+    --wf-color-help-bg-bottom: #ffffff;
+    --wf-color-help-title: #174ea6;
+    --wf-color-help-code-bg: #eef3ff;
+    --wf-color-help-code-border: #d2e3fc;
+    --wf-color-help-code-text: #174ea6;
+    --wf-color-help-body: #3c4043;
+    --wf-color-help-strong: #202124;
+    --wf-shadow-help-popup: 0 12px 32px rgba(21, 101, 192, 0.32), 0 2px 8px rgba(32, 33, 36, 0.12);
+}
+
+.e-workflow-designer {
+    /* Runtime semantic states */
+    --wf-color-state-running: #1565c0;
+    --wf-color-state-running-bg: #e3f2fd;
+    --wf-color-state-completed: #2e7d32;
+    --wf-color-state-completed-bg: #e8f5e9;
+    --wf-color-state-failed: #d32f2f;
+    --wf-color-state-failed-bg: #ffebee;
+    --wf-color-state-failed-border: #ef9a9a;
+    --wf-color-selection-fill: rgba(14, 165, 233, 0.17);
+    --wf-color-selection-stroke: rgba(2, 132, 199, 0.88);
+    --wf-color-selection-glow: rgba(56, 189, 248, 0.62);
+    --wf-color-selection-running-fill: rgba(14, 165, 233, 0.19);
+    --wf-color-selection-running-stroke: rgba(2, 132, 199, 0.92);
+    --wf-color-selection-running-glow: rgba(56, 189, 248, 0.68);
+    --wf-color-selection-completed-fill: rgba(34, 197, 94, 0.18);
+    --wf-color-selection-completed-stroke: rgba(22, 163, 74, 0.88);
+    --wf-color-selection-completed-glow: rgba(74, 222, 128, 0.66);
+    --wf-color-selection-failed-fill: rgba(248, 113, 113, 0.17);
+    --wf-color-selection-failed-stroke: rgba(239, 68, 68, 0.88);
+    --wf-color-selection-failed-glow: rgba(251, 113, 133, 0.62);
+
+    /* Typography */
+    --wf-font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Roboto", "Helvetica Neue", Arial, sans-serif;
+    --wf-font-mono: Consolas, "Courier New", monospace;
+    --wf-font-size-base: 13px;
+    --wf-font-size-step: 14px;
+    --wf-font-weight-regular: 500;
+    --wf-font-weight-medium: 600;
+    --wf-font-weight-strong: 700;
+
+    /* Node card geometry (FR-072 / T164)
+ *
+ * The Diagram node **bounds** are exactly `--wf-node-card-size` × the same
+ * (80×80) — width and height are identical for single-output, multi-output
+ * and Switch nodes. Caption + port labels render as overflowed HTML
+ * siblings positioned outside the bounds via `top: 100%` / `left: 100%`.
+ *
+ * Layout/connector routing treats the node as a strict 80×80 square so
+ * nothing in the workflow positioning is affected by how long a node name
+ * is or which output ports are present.
+ */
+    --wf-node-card-size: 80px;
+    --wf-node-width: 80px;
+    --wf-node-height: 80px;
+    --wf-node-stroke-width: 2.5px;
+    --wf-node-border-radius: 10px;
+    --wf-node-caption-height: 30px;
+    --wf-node-padding-x: 14px;
+    --wf-node-padding-y: 10px;
+    --wf-node-icon-size: 32px;
+    --wf-node-icon-font-size: 22px;
+
+    /* Connector geometry */
+    --wf-connector-stroke-width: 2px;
+    --wf-connector-stroke-color: var(--wf-color-canvas-neutral);
+}
+
+.e-workflow-designer .e-wf-canvas-host .e-wf-user-handle {
+    cursor: pointer;
+    outline: none;
+}
+
+.e-workflow-designer .e-wf-canvas-host .e-wf-user-handle:focus .bg,
+.e-workflow-designer .e-wf-canvas-host .e-wf-user-handle:focus-visible .bg {
+    stroke: var(--wf-handle-hover-bg);
+    stroke-width: 1.5;
+}
+
+/* Node / connector user handles (FR-048 / FR-065 / FR-068). */
+.e-workflow-designer .e-wf-node-handle,
+.e-workflow-designer .e-wf-connector-handle {
+    cursor: pointer;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #424242;
+    font-size: 14px;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+.e-workflow-designer .e-wf-node-handle:hover,
+.e-workflow-designer .e-wf-connector-handle:hover {
+    border-color: #90caf9;
+    background: #f5f9ff;
+}
+
+.e-workflow-designer .e-wf-node-handle:focus,
+.e-workflow-designer .e-wf-connector-handle:focus {
+    outline: 2px solid #1565c0;
+    outline-offset: -2px;
+}
+
+.e-workflow-designer .e-wf-node-handle-delete,
+.e-workflow-designer .e-wf-connector-handle-delete {
+    color: #d32f2f;
+}
+
+.e-workflow-designer .e-wf-node-handle-delete:hover,
+.e-workflow-designer .e-wf-connector-handle-delete:hover {
+    border-color: #ef9a9a;
+    background: #ffebee;
+}
+
+.e-workflow-designer .e-wf-node-handle-execute {
+    color: #2e7d32;
+}
+
+.e-workflow-designer .e-wf-node-handle-execute:hover {
+    border-color: #a5d6a7;
+    background: #e8f5e9;
+}
+
+.e-workflow-designer .e-wf-node-handle-add,
+.e-workflow-designer .e-wf-connector-handle-add {
+    color: #1565c0;
+}
+
+.e-workflow-designer .e-wf-node-handle-add:hover,
+.e-workflow-designer .e-wf-connector-handle-add:hover {
+    border-color: #90caf9;
+    background: #e3f2fd;
+}
+
+.e-workflow-designer .e-wf-property-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #f1f3f4;
+}
+
+.e-workflow-designer .e-wf-property-field:last-child {
+    border-bottom: 0;
+}
+
+.e-workflow-designer .e-wf-property-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--wf-color-text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.e-workflow-designer .e-wf-property-readonly {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #f1f3f4;
+    color: #202124;
+    font-size: 12px;
+}
+
+.e-workflow-designer .e-wf-property-input-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+}
+
+.e-workflow-designer .e-wf-property-input-row .e-wf-property-input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.e-workflow-designer .e-wf-property-input-row-area .e-wf-property-input {
+    min-height: 72px;
+    resize: vertical;
+}
+
+.e-workflow-designer .e-wf-runtime-context-trigger,
+.e-workflow-designer .e-wf-property-help-trigger {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #5f6368;
+    cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.e-workflow-designer .e-wf-runtime-context-trigger:hover,
+.e-workflow-designer .e-wf-property-help-trigger:hover {
+    border-color: #1565c0;
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.e-workflow-designer .e-wf-runtime-context-trigger:focus,
+.e-workflow-designer .e-wf-property-help-trigger:focus {
+    outline: none;
+    border-color: #1565c0;
+    box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.12);
+}
+
+.e-workflow-designer .e-wf-property-help-trigger .e-icons {
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Compact bare-icon trigger used next to section/field labels (the cron
+   `?`, the help glyph beside "Request details" headings, …). Unlike the
+   `.e-wf-property-help-trigger` chrome used inline next to input rows,
+   this element has no border / background by default and only paints a
+   subtle rounded fill on hover/focus. */
+.e-workflow-designer .e-wf-property-help-trigger-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--wf-color-text-muted);
+    vertical-align: middle;
+    flex: 0 0 auto;
+    cursor: pointer;
+    transition: color 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.e-workflow-designer .e-wf-property-help-trigger-icon:hover {
+    border-color: transparent;
+    background-color: var(--wf-color-brand-hover-bg);
+    color: var(--wf-color-brand-text);
+}
+
+.e-workflow-designer .e-wf-property-help-trigger-icon:focus {
+    border-color: var(--wf-color-brand);
+    background-color: var(--wf-color-brand-hover-bg);
+    color: var(--wf-color-brand-text);
+    box-shadow: none;
+    outline: none;
+}
+
+.e-workflow-designer .e-wf-property-help-trigger-icon .e-icons {
+    font-size: 13px;
+    line-height: 1;
+}
+
+/* Header row used by list editors that prefer a labelled `?` trigger
+   over an inline note paragraph (approval, set variables). */
+.e-workflow-designer .e-wf-list-editor-title-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 2px 6px 2px;
+    font: inherit;
+}
+
+.e-workflow-designer .e-wf-list-editor-title-text {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--wf-color-text-muted);
+}
+
+.e-workflow-designer .e-wf-property-input,
+.e-workflow-designer .e-wf-dialog-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 1px solid var(--wf-color-border-input);
+    border-radius: 6px;
+    background: var(--wf-color-surface);
+    color: var(--wf-color-text);
+    font: inherit;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.4;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.e-workflow-designer .e-wf-property-input::placeholder,
+.e-workflow-designer .e-wf-dialog-input::placeholder {
+    font-weight: 400;
+    opacity: 1;
+}
+
+.e-workflow-designer .e-wf-property-input:hover,
+.e-workflow-designer .e-wf-dialog-input:hover {
+    border-color: #b5bcc4;
+}
+
+.e-workflow-designer .e-wf-property-input:focus,
+.e-workflow-designer .e-wf-dialog-input:focus {
+    outline: none;
+    border-color: #1565c0;
+    box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.12);
+}
+
+.e-workflow-designer .e-wf-property-input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    align-self: flex-start;
+}
+
+.e-workflow-designer .e-wf-property-empty {
+    padding: 32px 16px;
+    color: #5f6368;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Runtime context popup (mounted on body near the property field). */
+.e-wf-runtime-context-popup {
+    position: fixed;
+    z-index: 10050;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: min(360px, calc(100vh - 24px));
+    padding: 12px;
+    border: 1px solid #dadce0;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 8px 28px rgba(32, 33, 36, 0.18);
+    box-sizing: border-box;
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Roboto", "Helvetica Neue", Arial, sans-serif;
+    color: #202124;
+}
+
+/* Field help popup (e.g. cron expression guidance). */
+.e-wf-property-help-popup {
+    position: fixed;
+    z-index: 10050;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: min(300px, calc(100vw - 24px));
+    max-width: 300px;
+    padding: 10px 12px;
+    border: 1px solid var(--wf-color-help-border);
+    border-radius: 8px;
+    /* Tinted top-to-white gradient — fully bounded from 0% to 100% so
+       the background never collapses into an implicit transparent
+       tail. Tokens resolve from `:root` so body-mounted popups work. */
+    background-color: var(--wf-color-help-bg-bottom);
+    background-image: linear-gradient(
+        180deg,
+        var(--wf-color-help-bg-top) 0%,
+        var(--wf-color-help-bg-bottom) 100%
+    );
+    box-shadow: var(--wf-shadow-help-popup);
+    box-sizing: border-box;
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Roboto", "Helvetica Neue", Arial, sans-serif;
+    color: var(--wf-color-text);
+    pointer-events: auto;
+    opacity: 1;
+}
+
+.e-wf-property-help-popup .e-wf-property-help-title {
+    margin: 0;
+    color: var(--wf-color-help-title);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.e-wf-property-help-popup .e-wf-property-help-body {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+    color: var(--wf-color-help-body);
+    font-size: 12px;
+    line-height: 1.45;
+    overflow: visible;
+    min-height: 0;
+}
+
+.e-wf-property-help-popup .e-wf-property-help-line {
+    margin: 0;
+}
+
+.e-wf-property-help-popup .e-wf-property-help-line strong {
+    color: var(--wf-color-help-strong);
+    font-weight: 700;
+}
+
+.e-wf-property-help-popup .e-wf-property-help-code {
+    display: inline-block;
+    margin: 0 1px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--wf-color-help-code-bg);
+    border: 1px solid var(--wf-color-help-code-border);
+    color: var(--wf-color-help-code-text);
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11px;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+.e-wf-runtime-context-popup .e-wf-runtime-context-picker-title {
+    color: #5f6368;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.e-wf-runtime-context-popup .e-wf-runtime-context-search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #202124;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.e-wf-runtime-context-popup .e-wf-runtime-context-search:focus {
+    outline: none;
+    border-color: #1565c0;
+    box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.12);
+}
+
+.e-wf-runtime-context-popup .e-wf-runtime-context-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: auto;
+    min-height: 0;
+    max-height: 260px;
+    padding-right: 2px;
+}
+
+.e-wf-runtime-context-popup .e-wf-runtime-context-group {
+    color: #5f6368;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    padding: 4px 2px 0;
+}
+
+.e-wf-runtime-context-popup .e-wf-runtime-context-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.e-wf-runtime-context-popup .e-wf-runtime-context-item {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 4px 10px;
+    border: 1px solid #dadce0;
+    border-radius: 999px;
+    background: #f8f9fa;
+    color: #202124;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.e-wf-runtime-context-popup .e-wf-runtime-context-item:hover {
+    border-color: #1565c0;
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.e-wf-runtime-context-popup .e-wf-runtime-context-item:focus {
+    outline: none;
+    border-color: #1565c0;
+    box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.12);
+}
+
+.e-wf-runtime-context-popup .e-wf-runtime-context-empty {
+    padding: 12px 4px;
+    color: #5f6368;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+/* Node Collection palette list / category / item cards (FR-047, FR-076). */
+/* Node Collection overlay and content layout. */
+.e-workflow-designer .e-wf-node-collection {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+
+    box-sizing: border-box;
+    width: 20%;
+    max-width: calc(100% - 48px);
+    min-width: 240px;
+
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.e-workflow-designer
+.e-wf-node-collection.e-wf-node-collection-open {
+    visibility: visible;
+}
+
+.e-workflow-designer .e-wf-node-collection-panel {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+    background: #fafafa;
+    border-right: 1px solid #e0e0e0;
+    box-shadow: 4px 0 16px rgba(32, 33, 36, 0.16);
+    pointer-events: auto;
+}
+
+.e-workflow-designer .e-wf-node-collection-header {
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 56px;
+    padding: 12px 16px;
+
+    color: #202124;
+    background: #ffffff;
+    border-bottom: 1px solid #e4e7eb;
+}
+
+.e-workflow-designer .e-wf-node-collection-title {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+
+    overflow: hidden;
+    color: #202124;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.e-workflow-designer .e-wf-node-collection-cancel {
+    cursor: pointer;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: 0 0 32px;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #5f6368;
+}
+
+.e-workflow-designer .e-wf-node-collection-cancel:hover {
+    border-color: #dadce0;
+    background: #f1f3f4;
+}
+
+.e-workflow-designer .e-wf-node-collection-cancel:focus {
+    outline: 2px solid #1565c0;
+    outline-offset: -2px;
+}
+
+.e-workflow-designer
+.e-wf-node-collection-cancel
+.e-icons {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.e-workflow-designer .e-wf-node-collection-search {
+    box-sizing: border-box;
+    display: block;
+    flex: 0 0 auto;
+
+    width: calc(100% - 32px);
+    min-width: 0;
+    height: 40px;
+    margin: 12px 16px;
+    padding: 8px 12px;
+
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #202124;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.e-workflow-designer
+.e-wf-node-collection-search:hover {
+    border-color: #9aa0a6;
+}
+
+.e-workflow-designer
+.e-wf-node-collection-search:focus {
+    outline: none;
+    border-color: #1565c0;
+    box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.12);
+}
+
+.e-workflow-designer .e-wf-node-collection-list {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0 16px 16px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+}
+
+.e-workflow-designer
+.e-wf-node-collection-category {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.e-workflow-designer
+.e-wf-node-collection-category-header {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 4px 2px;
+
+    overflow: hidden;
+    color: #5f6368;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.e-workflow-designer .e-wf-node-collection-item {
+    cursor: pointer;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 10px 12px;
+
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #202124;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.e-workflow-designer
+.e-wf-node-collection-item:hover {
+    border-color: #90caf9;
+    background: #f5f9ff;
+}
+
+.e-workflow-designer
+.e-wf-node-collection-item:focus {
+    outline: 2px solid #1565c0;
+    outline-offset: -2px;
+}
+
+.e-workflow-designer
+.e-wf-node-collection-item-icon {
+    display: inline-flex;
+    flex: 0 0 28px;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    border-radius: 6px;
+    background: #e3f2fd;
+    color: #1565c0;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.e-workflow-designer
+.e-wf-node-collection-item-label {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.e-workflow-designer
+.e-wf-node-collection-empty {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 16px 4px;
+
+    color: #757575;
+    font-size: 13px;
+    text-align: center;
+}
+
+.e-workflow-designer .e-wf-node-collection-item-icon {
+    display: inline-flex;
+    flex: 0 0 28px;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: #e3f2fd;
+    color: #1565c0;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.e-workflow-designer .e-wf-node-collection-empty {
+    padding: 16px 4px;
+    color: #757575;
+    font-size: 13px;
+    text-align: center;
+}
+
+.e-workflow-designer .e-wf-dialog {
+    position: absolute;
+    inset: 20% 30%;
+    z-index: 8;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #bdbdbd;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+/* Centered form / prompt dialog shell */
+.e-workflow-designer .e-wf-dialog-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(32, 33, 36, 0.45);
+    box-sizing: border-box;
+}
+
+.e-workflow-designer .e-wf-dialog-backdrop .e-wf-dialog,
+.e-workflow-designer .e-wf-form-input-dialog {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(440px, 100%);
+    max-height: min(80vh, 640px);
+    padding: 18px 20px;
+    overflow: hidden;
+    border: 1px solid #dadce0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 16px 40px rgba(32, 33, 36, 0.28);
+}
+
+.e-workflow-designer .e-wf-dialog-title {
+    color: #202124;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.e-workflow-designer .e-wf-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+
+.e-workflow-designer .e-wf-dialog-actions button {
+    min-width: 84px;
+    padding: 8px 14px;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #202124;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.e-workflow-designer .e-wf-dialog-actions button:hover {
+    background: #f8f9fa;
+}
+
+.e-workflow-designer .e-wf-dialog-actions .e-wf-dialog-primary {
+    border-color: #1565c0;
+    background: #1565c0;
+    color: #ffffff;
+}
+
+.e-workflow-designer .e-wf-dialog-actions .e-wf-dialog-primary:hover {
+    border-color: #0d47a1;
+    background: #0d47a1;
+}
+
+.e-workflow-designer .e-wf-form-input-dialog-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    overflow: auto;
+    padding-right: 2px;
+}
+
+/* Approval dialog — header, reviewers, request details.
+ * The dialog itself owns scrolling (rather than a fixed-height inner
+ * body). At <max-height scope, header + reviewers + request details +
+ * actions stack vertically inside the dialog; once the dialog exceeds
+ * the cap, the whole content scrolls as one block. */
+.e-workflow-designer .e-wf-approval-dialog.e-wf-dialog {
+    width: 560px;
+    max-height: min(300px, 80vh);
+    /* Override the shared `.e-wf-dialog-backdrop .e-wf-dialog` rule's
+     * `overflow: hidden` so the dialog can scroll vertically when the
+     * contents overflow the cap. */
+    overflow: auto;
+    padding: 18px 20px;
+}
+
+.e-workflow-designer .e-wf-approval-dialog-header {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+.e-workflow-designer .e-wf-approval-dialog-title {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+.e-workflow-designer .e-wf-approval-dialog-sub {
+    color: #5f6368;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* Body is now a normal flex column with no scrolling of its own —
+ * the dialog chrome owns the scrollbar so reviewers + detail rows
+ * scroll together as a single content block (rather than having one
+ * scrolling body and the action row pinned). */
+.e-workflow-designer .e-wf-approval-dialog-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Slim, unobtrusive scrollbar on the dialog scroller for Windows /
+ * WebKit. Default OS scrollbars eat noticeable vertical space on a
+ * 540px-tall dialog, so we narrow them. */
+.e-workflow-designer .e-wf-approval-dialog.e-wf-dialog::-webkit-scrollbar {
+    width: 8px;
+}
+
+.e-workflow-designer .e-wf-approval-dialog.e-wf-dialog::-webkit-scrollbar-thumb {
+    background: #c5c9d0;
+    border-radius: 4px;
+}
+
+.e-workflow-designer .e-wf-approval-dialog.e-wf-dialog::-webkit-scrollbar-thumb:hover {
+    background: #9aa0a6;
+}
+
+.e-workflow-designer .e-wf-approval-dialog.e-wf-dialog {
+    scrollbar-width: thin;
+    scrollbar-color: #c5c9d0 transparent;
+}
+
+.e-workflow-designer .e-wf-approval-section-label {
+    color: #5f6368;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.e-workflow-designer .e-wf-approval-reviewers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 2px;
+}
+
+.e-workflow-designer .e-wf-approval-reviewer-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #e0e3e7;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.e-workflow-designer .e-wf-approval-reviewer-name {
+    overflow: hidden;
+    color: #202124;
+    font-size: 13px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.e-workflow-designer .e-wf-approval-reviewer-chip {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+}
+
+/* Per-type chip tints — restrained, all-blue family except Email which
+ * pulls in a faint cyan to keep the four kinds quickly distinguishable
+ * at a glance. Backgrounds are pale fills with a stronger text color. */
+.e-workflow-designer .e-wf-approval-reviewer-chip--user {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.e-workflow-designer .e-wf-approval-reviewer-chip--role {
+    background: #ede7f6;
+    color: #5e35b1;
+}
+
+.e-workflow-designer .e-wf-approval-reviewer-chip--group {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.e-workflow-designer .e-wf-approval-reviewer-chip--email {
+    background: #e0f7fa;
+    color: #00695c;
+}
+
+.e-workflow-designer .e-wf-approval-grid {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e0e3e7;
+    border-radius: 8px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.e-workflow-designer .e-wf-approval-row {
+    display: grid;
+    /* Two-column grid (label | value) with a flexible value column so long
+     * content can wrap or clip rather than shoving the label. The reference
+     * image uses a roughly 110px label gutter. */
+    grid-template-columns: minmax(110px, 28%) 1fr;
+    gap: 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #f1f3f4;
+}
+
+.e-workflow-designer .e-wf-approval-row:last-child {
+    border-bottom: none;
+}
+
+.e-workflow-designer .e-wf-approval-label {
+    color: #202124;
+    font-size: 13px;
+}
+
+.e-workflow-designer .e-wf-approval-value {
+    overflow: hidden;
+    color: #202124;
+    font-size: 13px;
+    line-height: 1.4;
+    /* Allow wrapped values to break across multiple lines but never bleed
+     * outside the cell — keeps long workflow values readable without
+     * horizontally blowing out the dialog. */
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.e-workflow-designer .e-wf-approval-empty {
+    padding: 12px 14px;
+    border: 1px dashed #dadce0;
+    border-radius: 8px;
+    background: #fafafa;
+    color: #5f6368;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+/* Reject-reason block — collapsed by default, revealed when the reviewer
+ * clicks Reject. The inline error message rendered by the dialog appears
+ * directly under the textarea. */
+.e-workflow-designer .e-wf-approval-comment-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.e-workflow-designer .e-wf-approval-comment-wrap[hidden] {
+    display: none;
+}
+
+.e-workflow-designer .e-wf-approval-comment-label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #3c4043;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.e-workflow-designer .e-wf-approval-comment {
+    min-height: 64px;
+}
+
+.e-workflow-designer .e-wf-approval-comment-error {
+    color: #c62828;
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.e-workflow-designer .e-wf-approval-comment-error[hidden] {
+    display: none;
+}
+
+.e-workflow-designer .e-wf-form-input-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.e-workflow-designer .e-wf-form-input-field-label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #3c4043;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.e-workflow-designer .e-wf-form-input-field-error {
+    color: #c62828;
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+
+.e-workflow-designer .e-wf-form-input-empty {
+    padding: 16px 14px;
+    border: 1px dashed #dadce0;
+    border-radius: 8px;
+    background: #fafafa;
+    color: #5f6368;
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.e-workflow-designer .e-wf-form-input-control.e-wf-form-input-invalid,
+.e-workflow-designer .e-wf-form-input-invalid {
+    border-color: #c62828 !important;
+    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.12);
+}
+
+.e-workflow-designer .e-wf-form-input-control[type='date'] {
+    min-height: 36px;
+    color-scheme: light;
+}
+
+.e-workflow-designer .e-wf-dialog-actions button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.e-workflow-designer .e-wf-dialog-actions .e-wf-dialog-primary:disabled {
+    border-color: #90caf9;
+    background: #90caf9;
+    color: #ffffff;
+}
+
+.e-workflow-designer .e-wf-form-field-row-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.e-workflow-designer .e-wf-form-input-choice-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.e-workflow-designer .e-wf-form-input-choice-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #202124;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.e-workflow-designer .e-wf-property-list-host {
+    display: block;
+    width: 100%;
+}
+
+.e-workflow-designer .e-wf-query-parameters-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.e-workflow-designer .e-wf-query-parameter-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 28px;
+    gap: 6px;
+    align-items: center;
+    width: 100%;
+}
+
+.e-workflow-designer .e-wf-query-parameter-input {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+}
+
+.e-workflow-designer .e-wf-query-parameter-row > .e-wf-property-input-row {
+    min-width: 0;
+    width: 100%;
+}
+
+.e-workflow-designer .e-wf-query-parameter-row > .e-wf-property-expr-preview {
+    display: none !important;
+}
+
+.e-workflow-designer .e-wf-property-list-add,
+.e-workflow-designer .e-wf-property-list-remove {
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1565c0;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.e-workflow-designer .e-wf-property-list-add {
+    margin-top: 8px;
+    padding: 6px 10px;
+    font-weight: 600;
+}
+
+.e-workflow-designer .e-wf-property-list-remove {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    color: #5f6368;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.e-workflow-designer .e-wf-property-list-add:hover,
+.e-workflow-designer .e-wf-property-list-remove:hover {
+    background: #f5f9ff;
+    border-color: #90caf9;
+}
+
+/* Structured list builders (form fields, conditions, switch branches) */
+.e-workflow-designer .e-wf-list-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.e-workflow-designer .e-wf-list-editor-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.e-workflow-designer .e-wf-list-editor-empty {
+    padding: 12px 10px;
+    border: 1px dashed #dadce0;
+    border-radius: 8px;
+    background: #fafafa;
+    color: #5f6368;
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.e-workflow-designer .e-wf-list-editor-help {
+    padding: 8px 10px;
+    border: 1px solid #e8f0fe;
+    border-radius: 8px;
+    background: #f8fbff;
+    color: #5f6368;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.e-workflow-designer .e-wf-list-editor-toolbar {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.e-workflow-designer .e-wf-list-editor-add,
+.e-workflow-designer .e-wf-list-editor-remove,
+.e-workflow-designer .e-wf-list-editor-option-add {
+    padding: 6px 10px;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1565c0;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.e-workflow-designer .e-wf-list-editor-add:hover,
+.e-workflow-designer .e-wf-list-editor-option-add:hover {
+    background: #f5f9ff;
+    border-color: #90caf9;
+}
+
+.e-workflow-designer .e-wf-list-editor-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-color: transparent;
+    color: var(--wf-color-text-muted);
+    font-size: 16px;
+    line-height: 1;
+}
+
+.e-workflow-designer .e-wf-list-editor-remove:hover {
+    background: var(--wf-color-state-failed-bg);
+    border-color: var(--wf-color-state-failed-border);
+    color: var(--wf-color-state-failed);
+}
+
+.e-workflow-designer .e-wf-list-editor-remove .e-icons {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.e-workflow-designer .e-wf-list-editor-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px;
+    border: 1px solid var(--wf-color-border-soft);
+    border-radius: 8px;
+    background: #f6f8fb;
+}
+
+.e-workflow-designer .e-wf-list-editor-row-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.e-workflow-designer .e-wf-list-editor-row-title {
+    color: var(--wf-color-text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.e-workflow-designer .e-wf-list-editor-row-body,
+.e-workflow-designer .e-wf-condition-rule-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.e-workflow-designer .e-wf-list-editor-subfield {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--wf-color-text);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.e-workflow-designer .e-wf-list-editor-sublabel {
+    color: var(--wf-color-text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.e-workflow-designer .e-wf-list-editor-subfield-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    align-items: start;
+    margin: 8px 0;
+}
+
+.e-workflow-designer .e-wf-list-editor-subfield-row .e-wf-list-editor-subfield {
+    min-width: 0;
+}
+
+.e-workflow-designer .e-wf-list-editor-options,
+.e-workflow-designer .e-wf-form-field-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    border: 1px solid var(--wf-color-border-soft);
+    border-radius: 6px;
+    background: var(--wf-color-surface);
+}
+
+.e-workflow-designer .e-wf-list-editor-option-row,
+.e-workflow-designer .e-wf-form-field-option-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 6px;
+    align-items: center;
+}
+
+.e-workflow-designer .e-wf-list-editor-checkbox {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+.e-workflow-designer .e-wf-list-editor-add-compact,
+.e-workflow-designer .e-wf-list-editor-remove-compact {
+    padding: 4px 8px;
+    min-width: 0;
+}
+
+.e-workflow-designer .e-wf-switch-branch-row .e-wf-condition-rule-block {
+    margin-top: 2px;
+}
+
+.e-workflow-designer .e-wf-empty-canvas-add {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    padding: 0;
+    border: 1px solid var(--wf-color-border-soft);
+    border-radius: 50%;
+    background: var(--wf-color-surface);
+    color: var(--wf-color-brand);
+    font-family: 'ej2-icons';
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.e-workflow-designer .e-wf-empty-canvas-add .e-icons {
+    font-size: 26px;
+}
+.e-workflow-designer .e-wf-empty-canvas-add:hover {
+    border-color: var(--wf-color-brand-hover-bg);
+    background: var(--wf-color-brand-hover-bg);
+}
+
+.e-workflow-designer .e-wf-empty-canvas-add:disabled {
+    cursor: default;
+    border-color: var(--wf-color-border-soft);
+    background: var(--wf-color-surface);
+    color: var(--wf-color-text-muted);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.e-workflow-designer .e-wf-empty-canvas-add:focus {
+    outline: 2px solid var(--wf-color-brand);
+    outline-offset: -2px;
+}
+
+/* Step card (canvas-rendered workflow step nodes)
+ *
+ * The Diagram node bounds are exactly 80×80. The `.e-wf-step-card` is the
+ * single positioned root — caption + port-labels are CHILDREN of this
+ * 80×80 anchor so their absolute positioning has a stable ancestor and
+ * `overflow: visible` lets them spill outside the bounds without clipping.
+ *
+ * Layout inside the card root:
+ *   • icon — centered in the 80×80 card
+ *   • caption — `top: 100%; left: -40px; right: -40px; margin-top: 6px`
+ *     overflow-renders directly below the card's bottom edge so the
+ *     Diagram bounds remain a strict 80×80 square
+ *   • port labels container (multi-output only) — `position: absolute;
+ *     left: 100%; top: 0; bottom: 0` overflow-renders to the right; each
+ *     label's `top:` matches its port's fractional Y so the label visually
+ *     anchors to the port circle
+ */
+.e-workflow-designer .e-wf-step-card {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--wf-node-card-size);
+    height: var(--wf-node-card-size);
+    padding: 0;
+    overflow: visible;
+    border: var(--wf-node-stroke-width) solid var(--wf-connector-stroke-color);
+    border-radius: var(--wf-node-border-radius);
+    background: var(--wf-color-surface);
+    color: var(--wf-color-text);
+    font: var(--wf-font-weight-medium) var(--wf-font-size-step)/1.2 var(--wf-font-family);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.e-workflow-designer .e-wf-step-icon {
+    display: inline-flex;
+    flex: 0 0 var(--wf-node-icon-size);
+    align-items: center;
+    justify-content: center;
+    color: var(--wf-color-brand);
+    font-size: var(--wf-node-icon-font-size);
+    line-height: 1;
+}
+
+.e-workflow-designer .e-wf-step-icon-html.e-icons {
+    display: inline-flex;
+    flex: 0 0 var(--wf-node-icon-size);
+    align-items: center;
+    justify-content: center;
+    width: var(--wf-node-icon-size);
+    height: var(--wf-node-icon-size);
+    color: var(--wf-color-brand);
+    font-size: var(--wf-node-icon-size);
+    line-height: 1;
+}
+
+.e-workflow-designer .e-wf-step-icon svg {
+    width: var(--wf-node-icon-size);
+    height: var(--wf-node-icon-size);
+    -webkit-user-drag: none;
+}
+
+/* Node-name caption — ALWAYS rendered as a child of the card, regardless of
+ * how many output ports the step exposes. Positioned with `top: 100%` so
+ * it overflows directly below the 80×80 card without consuming bounds.
+ * The caption color is set inline by the renderer (mirrors the card stroke).
+ * No `pointer-events: none` — captions still get selected text on
+ * click/drag-over so the EJ2 selection chrome matches. */
+.e-workflow-designer .e-wf-step-caption {
+    box-sizing: border-box;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 100px;
+    max-width: 100px;
+    right: auto;
+    margin-top: 6px;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    transform: translateX(-50%);
+    font-size: var(--wf-font-size-base);
+    font-weight: var(--wf-font-weight-medium);
+    line-height: 1.25;
+    color: var(--wf-connector-stroke-color);
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* Port labels container — child of the card only when the step exposes
+ * multiple output ports (Condition, Switch, Loop, Approve). Anchored to
+ * the right edge of the 80×80 card via `left: 100%` and spanning the
+ * full card height so each label's `top:` percentage resolves against
+ * the card's actual 80px height. */
+.e-workflow-designer .e-wf-port-labels {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    bottom: 0;
+    width: 60px;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+.e-diagram-endpoint-handle {
+    display: none;
+}
+.e-workflow-designer .e-wf-port-label {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 4px;
+    background: var(--wf-color-surface);
+    transform: translate(0px, -50%);
+    font-size: 10px;
+    font-weight: var(--wf-font-weight-medium);
+    line-height: 1.2;
+    color: var(--wf-color-brand);
+    white-space: nowrap;
+    text-transform: lowercase;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* Syncfusion Diagram HTML-shape wrapper override — required so the
+ * absolutely-positioned caption and port labels that overflow the
+ * 80×80 card are *not* clipped by the Diagram's internal wrapper.
+ *
+ * The Diagram renders each HTML node inside one or more intermediate
+ * wrappers (`.e-html-layer`, `.e-html-node`, foreignObject hosts)
+ * and applies `overflow: hidden` so the HTML content is correctly
+ * clipped to its bounds. We need the bounding wrapper(s) to render
+ * with `overflow: visible` so the caption + port labels positioned
+ * outside the 80×80 card remain visible.
+ *
+ * Without this rule, captions + port labels disappear behind the
+ * wrapper clip rectangle despite being correctly painted in DOM.
+ *
+ * The override is scoped to descendants of `.e-wf-canvas-host` to
+ * keep the rest of the page untouched. */
+.e-workflow-designer .e-wf-canvas-host .e-html-layer,
+.e-workflow-designer .e-wf-canvas-host .e-html-node,
+.e-workflow-designer .e-wf-canvas-host .e-html-node-content,
+.e-workflow-designer .e-wf-canvas-host foreignObject {
+    overflow: visible !important;
+}
+
+/* Runtime visual states for workflow-step HTML nodes (FR-072, T164).
+ * Applied as component-owned CSS classes by WorkflowStepRenderer.
+ *
+ * Heavier borders + soft tinted backgrounds match the node card's resting
+ * design (--wf-node-stroke-width), and runtime borders read from semantic
+ * state tokens so palette changes cascade uniformly. */
+.e-workflow-designer .e-wf-step-card.e-wf-state-selected {
+    outline: var(--wf-node-stroke-width) solid var(--wf-color-state-running);
+    outline-offset: calc(var(--wf-node-stroke-width) * -1);
+}
+
+.e-workflow-designer .e-wf-step-card.e-wf-state-running .e-wf-execution-path {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: calc(100% + 8px);
+    height: calc(100% + 8px);
+    overflow: visible;
+    content: '';
+    pointer-events: none;
+}
+
+.e-workflow-designer .e-wf-step-card.e-wf-state-running .e-wf-execution-path rect {
+    fill: none;
+    stroke: var(--wf-execution-stroke, var(--wf-color-state-running));
+    stroke-width: 4;
+    stroke-dasharray: 12 8;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    animation: wf-running-stroke-dash 1.2s linear infinite;
+}
+
+@keyframes wf-running-stroke-dash {
+    from {
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dashoffset: -40;
+    }
+}
+
+.e-workflow-designer .e-wf-step-card.e-wf-state-running {
+    background: var(--wf-color-state-running-bg);
+    border-color: var(--wf-color-state-running);
+}
+
+.e-workflow-designer .e-wf-step-card.e-wf-state-completed {
+    background: var(--wf-color-state-completed-bg);
+    border-color: var(--wf-color-state-completed);
+}
+
+.e-workflow-designer .e-wf-step-card.e-wf-state-failed {
+    background: var(--wf-color-state-failed-bg);
+    border-color: var(--wf-color-state-failed);
+}
+
+/* Formatter runtime output card (POC Output node, e-wf-* project classes). */
+.e-workflow-designer .e-wf-formatter-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px;
+    overflow: hidden;
+}
+
+.e-workflow-designer .e-wf-formatter-head {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.e-workflow-designer .e-wf-formatter-head .e-wf-step-label {
+    max-width: 235px;
+}
+
+.e-workflow-designer .e-wf-formatter-body {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    margin: 0;
+    padding: 8px;
+    min-height: 0;
+    max-height: 118px;
+    overflow: auto;
+    border: 1px solid #dce7f2;
+    border-radius: 10px;
+    background: #f8fbff;
+    color: #1f2937;
+    font-family: Consolas, monospace;
+    font-size: 10.5px;
+    font-weight: 400;
+    line-height: 1.35;
+    white-space: pre-wrap;
+    text-align: left;
+    pointer-events: auto;
+}
+
+.e-workflow-designer .e-wf-formatter-rendered {
+    font-family: Arial, sans-serif !important;
+    font-size: 11px;
+    line-height: 1.45;
+    white-space: normal !important;
+    word-break: break-word;
+}
+
+.e-workflow-designer .e-wf-formatter-rendered p {
+    margin: 0 0 6px;
+}
+
+.e-workflow-designer .e-wf-formatter-rendered h2,
+.e-workflow-designer .e-wf-formatter-rendered h3,
+.e-workflow-designer .e-wf-formatter-rendered h4 {
+    margin: 0 0 6px;
+    color: #163e63;
+}
+
+.e-workflow-designer .e-wf-formatter-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Consolas, monospace;
+    font-size: 10px;
+    color: #1f2937;
+}
+
+.e-workflow-designer .e-wf-formatter-table th,
+.e-workflow-designer .e-wf-formatter-table td {
+    border: 1px solid #dce7f2;
+    padding: 5px 6px;
+    text-align: left;
+    vertical-align: top;
+    background: #fff;
+}
+
+.e-workflow-designer .e-wf-formatter-table th {
+    background: #eef6ff;
+    color: #1f4e79;
+    font-weight: 800;
+    position: sticky;
+    top: 0;
+}
+
+.e-workflow-designer .e-wf-formatter-md-list,
+.e-workflow-designer .e-wf-formatter-html-list {
+    margin: 0;
+    padding-left: 16px;
+}
+
+.e-workflow-designer .e-wf-formatter-md-list li,
+.e-workflow-designer .e-wf-formatter-html-list li {
+    margin: 0 0 5px;
+}
+
+.e-workflow-designer .e-wf-formatter-md-list pre {
+    margin: 3px 0;
+    white-space: pre-wrap;
+    font-size: 10px;
+}
+
+.e-workflow-designer .e-wf-formatter-html-card {
+    display: grid;
+    gap: 5px;
+}
+
+.e-workflow-designer .e-wf-formatter-html-row {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 6px;
+    align-items: start;
+}
+
+.e-workflow-designer .e-wf-formatter-html-row span {
+    color: #1f4e79;
+    font-weight: 800;
+}
+
+.e-workflow-designer .e-wf-formatter-html-row b {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.e-workflow-designer .e-wf-sticky-note-content {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+}
+
+.e-workflow-designer .e-wf-sticky-note-preview,
+.e-workflow-designer .e-wf-sticky-note-editor {
+    box-sizing: border-box;
+    position: absolute;
+    inset: 8px;
+    margin: 0;
+    font: inherit;
+    line-height: 1.35;
+    border-radius: 10px;
+}
+
+.e-workflow-designer .e-wf-sticky-note-preview {
+    padding: 4px 8px;
+    overflow: auto;
+    white-space: pre-wrap;
+    background: transparent;
+    border: 0;
+    user-select: none;
+}
+
+.e-workflow-designer .e-wf-sticky-note-editor {
+    user-select: all;
+}
+
+.e-workflow-designer .e-wf-sticky-note-preview h1,
+.e-workflow-designer .e-wf-sticky-note-preview h2,
+.e-workflow-designer .e-wf-sticky-note-preview h3 {
+    margin: 0 0 6px;
+    line-height: 1.15;
+}
+
+.e-workflow-designer .e-wf-sticky-note-preview ul {
+    margin: 4px 0;
+    padding-left: 20px;
+}
+
+.e-workflow-designer .e-wf-sticky-note-preview code {
+    padding: 1px 3px;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.08);
+    font-family: Consolas, 'Courier New', monospace;
+}
+
+.e-workflow-designer .e-wf-sticky-note-editor {
+    resize: none;
+    padding: 8px;
+    border: 1px transparent;
+    background: rgba(255, 255, 255, 0.86);
+    color: #202124;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.e-workflow-designer .e-wf-sticky-color-input {
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+    background: #ffffff;
+    padding: 0;
+    cursor: pointer;
+}
+
+.e-workflow-designer.e-control-highcontrast .e-wf-sticky-note-editor,
+.e-workflow-designer.e-highcontrast .e-wf-sticky-note-editor {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+/* aria-live selection-announcement region (FR-036). */
+.e-workflow-designer .e-wf-aria-live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.e-workflow-designer .e-wf-command-palette {
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    z-index: 9;
+    width: 420px;
+    transform: translateX(-50%);
+    padding: 8px;
+    background: #ffffff;
+    border: 1px solid #bdbdbd;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.e-workflow-designer .e-wf-command-palette-input,
+.e-workflow-designer .e-wf-command-palette-item {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.e-workflow-designer .e-wf-property-panel-left,
+.e-workflow-designer .e-wf-property-section-left {
+    left: 0;
+    right: auto;
+    border-left: 0;
+    border-right: 1px solid #e0e0e0;
+}
+.e-workflow-designer
+.e-wf-property-panel-left
+.e-wf-property-section-expand {
+    left: 8px;
+    right: auto;
+}
+/* Diagram selection chrome (corner-stripe removed, rounded rectangle selector). */
+.e-workflow-designer .e-diagram-selector {
+    stroke-dasharray: none !important;
+    stroke: none !important;
+    fill: var(--wf-color-selection-fill) !important;
+    filter: drop-shadow(0 0 3px var(--wf-color-selection-glow));
+    rx: 8px !important;
+    ry: 8px !important;
+}
+
+.e-workflow-designer.e-wf-selection-state-running .e-diagram-selector {
+    fill: var(--wf-color-selection-running-fill) !important;
+    stroke: none !important;
+    filter: drop-shadow(0 0 5px var(--wf-color-selection-running-glow));
+    rx: 8px !important;
+    ry: 8px !important;
+}
+
+.e-workflow-designer.e-wf-selection-state-sticky-note .e-diagram-selector {
+    fill: transparent !important;
+}
+
+.e-workflow-designer.e-wf-selection-state-completed .e-diagram-selector {
+    fill: var(--wf-color-selection-completed-fill) !important;
+    stroke: none !important;
+    filter: drop-shadow(0 0 5px var(--wf-color-selection-completed-glow));
+    rx: 8px !important;
+    ry: 8px !important;
+}
+
+.e-workflow-designer.e-wf-selection-state-failed .e-diagram-selector {
+    fill: var(--wf-color-selection-failed-fill) !important;
+    stroke: none !important;
+    filter: drop-shadow(0 0 5px var(--wf-color-selection-failed-glow));
+    rx: 8px !important;
+    ry: 8px !important;
+}
+.e-workflow-designer .e-wf-simulation-log-search-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+    padding: 0 8px 0 6px;
+    margin-right: 2px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    background: #fafafa;
+    color: #5f6368;
+}
+
+.e-workflow-designer .e-wf-simulation-log-search-wrap:focus-within {
+    border-color: #1565c0;
+    background: #ffffff;
+}
+
+.e-workflow-designer .e-wf-simulation-log-search-icon {
+    font-size: 12px;
+    line-height: 1;
+    flex: 0 0 auto;
+}
+
+.e-workflow-designer .e-wf-simulation-log-search {
+    width: 120px;
+    min-width: 72px;
+    max-width: 180px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #202124;
+    font-size: 12px;
+    line-height: 24px;
+}
+
+.e-workflow-designer .e-wf-simulation-log-search::-webkit-search-cancel-button {
+    cursor: pointer;
+}
+
+.e-workflow-designer .e-wf-simulation-log-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    /* Compact execution header (Issue 5 / imageb). */
+    padding: 6px 12px;
+    min-height: 36px;
+    font-weight: 600;
+    color: #202124;
+    background: #ffffff;
+    border-bottom: 1px solid #e4e7eb;
+}
+
+.e-workflow-designer .e-wf-simulation-summary-status {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+ 
+.e-workflow-designer .e-wf-simulation-summary-status-completed {
+    color: #2e7d32;
+}
+ 
+.e-workflow-designer .e-wf-simulation-summary-status-failed {
+    color: #c62828;
+}
+ 
+.e-workflow-designer .e-wf-simulation-summary-status-stopped {
+    color: #616161;
+}
+ 
+.e-workflow-designer .e-wf-simulation-summary-status-running {
+    color: #1565c0;
+}
+ 
+.e-workflow-designer .e-wf-simulation-summary-sep {
+    color: #9e9e9e;
+    font-weight: 500;
+}
+ 
+.e-workflow-designer .e-wf-simulation-summary-meta {
+    color: #5f6368;
+    font-size: 12px;
+    font-weight: 500;
+}
+ 
+.e-workflow-designer .e-wf-simulation-summary-steps {
+    color: #424242;
+    font-weight: 600;
+}
+ 
+.e-workflow-designer .e-wf-simulation-summary-duration {
+    color: #757575;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Global Workflow Designer scrollbar theme
+   Applies to every scrollable element inside the sample.
+   ========================================================================== */
+
+.e-workflow-designer,
+.e-workflow-designer * {
+    scrollbar-width: thin;
+    scrollbar-color: #c5c9ce transparent;
+}
+
+/* Chromium, Edge and Safari */
+.e-workflow-designer::-webkit-scrollbar,
+.e-workflow-designer *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.e-workflow-designer::-webkit-scrollbar-track,
+.e-workflow-designer *::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.e-workflow-designer::-webkit-scrollbar-thumb,
+.e-workflow-designer *::-webkit-scrollbar-thumb {
+    min-width: 32px;
+    min-height: 32px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background-color: #c5c9ce;
+    background-clip: padding-box;
+}
+
+.e-workflow-designer::-webkit-scrollbar-thumb:hover,
+.e-workflow-designer *::-webkit-scrollbar-thumb:hover {
+    background-color: #aeb4ba;
+}
+
+.e-workflow-designer::-webkit-scrollbar-thumb:active,
+.e-workflow-designer *::-webkit-scrollbar-thumb:active {
+    background-color: #8f969d;
+}
+
+.e-workflow-designer::-webkit-scrollbar-corner,
+.e-workflow-designer *::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+.e-workflow-designer .e-wf-simulation-entry-expand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: #5f6368;
+    cursor: pointer;
+}
+ 
+.e-workflow-designer .e-wf-simulation-entry-expand:hover {
+    background: #e8eaed;
+    color: #202124;
+}
+ 
+.e-workflow-designer .e-wf-simulation-entry-expand-icon {
+    font-size: 12px;
+    line-height: 1;
+}
+ 
+.e-workflow-designer .e-wf-simulation-entry-children {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 12px 8px 136px;
+    background: #fff8f7;
+    border-top: 1px solid #fce8e6;
+}
+ 
+.e-workflow-designer .e-wf-simulation-entry-expanded > .e-wf-simulation-entry-children {
+    display: flex;
+}
+ 
+.e-workflow-designer .e-wf-simulation-entry-child {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #5f6368;
+    font-size: 12px;
+    line-height: 1.4;
+}
+ 
+.e-workflow-designer .e-wf-simulation-entry-child-bullet {
+    flex: 0 0 auto;
+    color: #d93025;
+    font-weight: 700;
+}
+ 
+.e-workflow-designer .e-wf-simulation-entry-child-message {
+    min-width: 0;
+    white-space: normal;
+    word-break: break-word;
+}
+ 
+.e-workflow-designer .e-wf-simulation-entry-expandable.e-wf-simulation-entry-expanded {
+    background: #fff8f7;
+}
+ 
+.e-workflow-designer .e-wf-simulation-entry-expandable.e-wf-simulation-entry-expanded.e-wf-simulation-entry-selected {
+    background: #fce8e6;
+}
+/* ==========================================================================
+ * Variable Picker popup (revamped)
+ *
+ * Self-contained popup rendered when the user clicks the {{...}} button next
+ * to a property field. One card per upstream source; each card holds an
+ * expandable JSON tree with click-to-insert key buttons and type badges.
+ * ========================================================================== */
+
+.e-workflow-designer .e-wf-varpicker {
+    box-sizing: border-box;
+}
+
+.e-workflow-designer .e-wf-varpicker *,
+.e-workflow-designer .e-wf-varpicker *::before,
+.e-workflow-designer .e-wf-varpicker *::after {
+    box-sizing: border-box;
+}
+
+.e-workflow-designer .e-wf-varpicker-header {
+    user-select: none;
+}
+
+.e-workflow-designer .e-wf-varpicker-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: #1f2937;
+}
+
+.e-workflow-designer .e-wf-varpicker-close {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1;
+    padding: 4px 6px;
+    border-radius: 4px;
+    transition: background-color 0.12s ease;
+}
+
+.e-workflow-designer .e-wf-varpicker-close:hover {
+    background: #f3f4f6;
+}
+
+.e-workflow-designer .e-wf-varpicker-body {
+    /* Each card is rendered as a e-wf-varpicker-group flex item; vertical
+     * scroll kicks in when the total height exceeds max-height. */
+    scrollbar-width: thin;
+}
+
+/* The picker is body-mounted to avoid designer overflow clipping. Scope
+ * these rules to the picker itself so the host page remains unaffected. */
+.e-wf-varpicker,
+.e-wf-varpicker * {
+    scrollbar-width: thin;
+    scrollbar-color: #c5c9ce transparent;
+}
+
+.e-wf-varpicker::-webkit-scrollbar,
+.e-wf-varpicker *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.e-wf-varpicker::-webkit-scrollbar-track,
+.e-wf-varpicker *::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.e-wf-varpicker::-webkit-scrollbar-thumb,
+.e-wf-varpicker *::-webkit-scrollbar-thumb {
+    min-width: 32px;
+    min-height: 32px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background-color: #c5c9ce;
+    background-clip: padding-box;
+}
+
+.e-wf-varpicker::-webkit-scrollbar-thumb:hover,
+.e-wf-varpicker *::-webkit-scrollbar-thumb:hover {
+    background-color: #aeb4ba;
+}
+
+.e-wf-varpicker::-webkit-scrollbar-thumb:active,
+.e-wf-varpicker *::-webkit-scrollbar-thumb:active {
+    background-color: #8f969d;
+}
+
+.e-wf-varpicker::-webkit-scrollbar-corner,
+.e-wf-varpicker *::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+.e-workflow-designer .e-wf-varpicker-group-header {
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.e-workflow-designer .e-wf-varpicker-group-header:hover {
+    background: #e5e7eb !important;
+}
+
+.e-workflow-designer .e-wf-varpicker-group-title {
+    font-weight: 600;
+    font-size: 12px;
+    color: #1f2937;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.e-workflow-designer .e-wf-varpicker-group-subtitle {
+    margin-left: 6px;
+    font-size: 11px;
+    color: #6b7280;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+}
+
+.e-workflow-designer .e-wf-varpicker-group-count {
+    font-size: 11px;
+    color: #6b7280;
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: 999px;
+    padding: 1px 8px;
+}
+
+.e-workflow-designer .e-wf-varpicker-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    background: transparent;
+    color: #2563eb;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    cursor: pointer;
+    font: 600 12px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    flex: 0 0 auto;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.e-workflow-designer .e-wf-varpicker-key:hover {
+    background: #dbeafe;
+    border-color: #e5e7eb;
+}
+
+.e-workflow-designer .e-wf-varpicker-key:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+}
+
+.e-workflow-designer .e-wf-varpicker-key:active {
+    background: #f3f4f6;
+}
+
+.e-workflow-designer .e-wf-varpicker-row {
+    transition: background-color 0.12s ease;
+}
+
+.e-workflow-designer .e-wf-varpicker-row:hover {
+    background: #f9fafb;
+}
+
+.e-workflow-designer .e-wf-varpicker-tree-toggle {
+    cursor: pointer;
+    color: #6b7280;
+    font-size: 10px;
+    line-height: 1;
+    user-select: none;
+    transition: color 0.12s ease;
+}
+
+.e-workflow-designer .e-wf-varpicker-tree-toggle:hover {
+    color: #1f2937;
+}
+
+.e-workflow-designer .e-wf-varpicker-preview {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.e-workflow-designer .e-wf-varpicker-type {
+    font-size: 10px;
+    color: #6b7280;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 1px 6px;
+    flex: 0 0 auto;
+    background: #ffffff;
+}
+
+.e-workflow-designer .e-wf-varpicker-empty {
+    padding: 12px;
+    color: #6b7280;
+    font-size: 12px;
+    text-align: center;
+}
+
+.e-workflow-designer .e-wf-varpicker-flatlist {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* High-contrast theme override: ensure chips and rows remain legible. */
+.e-workflow-designer.e-control-highcontrast .e-wf-varpicker,
+.e-workflow-designer.e-highcontrast .e-wf-varpicker {
+    background: #000000;
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+.e-workflow-designer.e-control-highcontrast .e-wf-varpicker-group-header,
+.e-workflow-designer.e-highcontrast .e-wf-varpicker-group-header {
+    background: #1a1a1a;
+    border-color: #ffffff;
+}
+
+.e-workflow-designer.e-control-highcontrast .e-wf-varpicker-key,
+.e-workflow-designer.e-highcontrast .e-wf-varpicker-key {
+    color: #ffd939;
+    border-color: #ffd939;
+}
+
+.e-workflow-designer.e-control-highcontrast .e-wf-varpicker-type,
+.e-workflow-designer.e-highcontrast .e-wf-varpicker-type {
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+/* Revamped variable picker: root marker (the $ badge) and toggle visibility. */
+.e-workflow-designer .e-wf-varpicker-root-marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 11px;
+    flex: 0 0 22px;
+    line-height: 1;
+}
+
+.e-workflow-designer .e-wf-varpicker-collapsed {
+    display: none !important;
+}
+
+/* High-contrast theme override for the root marker. */
+.e-workflow-designer.e-control-highcontrast .e-wf-varpicker-root-marker,
+.e-workflow-designer.e-highcontrast .e-wf-varpicker-root-marker {
+    background: #1a1a1a;
+    color: #ffd939;
+}
+
+/* ==========================================================================
+ * AI Assist clarification-question card
+ *
+ * Mounted inside `.e-content` (Syncfusion AIAssistView messages area) so the
+ * header, footer, scroll behavior and response bubbles keep their default
+ * skin. The card itself uses minimal, component-owned styles only for its
+ * internal layout; no outer container, button, footer or chip styles are
+ * overridden.
+ * ========================================================================== */
+
+.e-workflow-ai-assist-host,
+.e-workflow-designer .e-workflow-ai-assist-host {
+    /* Issue 5 follow-up: apply a horizontal gutter to the AI Assist host
+     * itself so every Syncfusion chat element (status, prompt bubble,
+     * response bubble, suggestions, our question card) lines up with
+     * the same edge margin — no more chat content touching the outer
+     * panel border. Vertical is unaffected. */
+    padding: 0 8px;
+    box-sizing: border-box;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-conversation-questions,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-conversation-questions {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    /* Issue 5 follow-up: tightened vertical padding so the question card
+     * sits flush under the previous assistant status without leaving a
+     * tall empty band between them. Horizontal gutter still keeps the
+     * card from touching the AI Assist panel edges. */
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-question,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-question {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    /* Issue 5: render the question card as an inner "assistant bubble"
+     * so it visually matches the chat design language instead of
+     * touching the container edges. Background, border, and rounding
+     * follow the same surface tokens used by `.e-wf-ai-manual-answer`
+     * and `.e-wf-ai-question-select`. No hardcoded colors that would
+     * conflict with themes. */
+    padding: 10px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    background: #f8f9fa;
+    box-sizing: border-box;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-question-label,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-question-label {
+    margin: 0;
+    color: #202124;
+    font: 600 13px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-question-select,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-question-select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #202124;
+    font: 400 13px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-question-option,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-question-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 400 13px/1.4 "Segoe UI", system-ui, sans-serif;
+    color: #202124;
+}
+
+.e-workflow-designer .e-output-container {
+    min-height: auto !important;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-question-text-hint,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-question-text-hint {
+    padding: 8px 10px;
+    border: 1px dashed #dadce0;
+    border-radius: 6px;
+    background: #fafafa;
+    color: #5f6368;
+    font: 400 12px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-question-text-input,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-question-text-input {
+    width: 100%;
+    min-height: 72px;
+    padding: 8px 10px;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #202124;
+    font: 400 13px/1.4 "Segoe UI", system-ui, sans-serif;
+    box-sizing: border-box;
+    resize: vertical;
+    outline: none;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-question-text-input:focus,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-question-text-input:focus {
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-manual-answer,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-manual-answer {
+    padding: 8px 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background: #f8fbff;
+    color: #202124;
+    font: 400 12px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-question-navigation,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-question-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-question-nav,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-question-nav {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #5f6368;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-question-nav .e-icons,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-question-nav .e-icons {
+    font-size: 14px;
+    line-height: 1;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-question-nav[disabled],
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-question-nav[disabled] {
+    color: #bdbdbd;
+    cursor: default;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-question-progress,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-question-progress {
+    font: 400 12px/1 "Segoe UI", system-ui, sans-serif;
+    color: #5f6368;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-question-actions,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-question-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-question-submit,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-question-submit {
+    padding: 8px 14px;
+    border: 1px solid #1565c0;
+    border-radius: 6px;
+    background: #1565c0;
+    color: #ffffff;
+    font: 600 12px/1 "Segoe UI", system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-start-over,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-start-over {
+    padding: 8px 14px;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #5f6368;
+    font: 600 12px/1 "Segoe UI", system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-error,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-error {
+    padding: 8px 10px;
+    border: 1px solid #ef9a9a;
+    border-radius: 6px;
+    background: #ffebee;
+    color: #c62828;
+    font: 400 12px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+/* ==========================================================================
+ * AI Assist thinking indicator (analyzing / generating status)
+ *
+ * Renders three pulsing dots beside the label so the user can see the AI is
+ * working. Applied as a plain inline span inside the bot-response bubble so
+ * Syncfusion's default skin keeps applying.
+ * ========================================================================== */
+
+.e-workflow-ai-assist-host .e-wf-ai-thinking,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-thinking {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-thinking-dots,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-thinking-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-thinking-dots i,
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-thinking-dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.25;
+    animation: e-wf-ai-thinking 1.1s ease-in-out infinite;
+    display: inline-block;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-thinking-dots i:nth-child(2),
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-thinking-dots i:nth-child(2) {
+    animation-delay: 0.18s;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-thinking-dots i:nth-child(3),
+.e-workflow-designer .e-workflow-ai-assist-host .e-wf-ai-thinking-dots i:nth-child(3) {
+    animation-delay: 0.36s;
+}
+
+@keyframes e-wf-ai-thinking {
+    0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-3px); }
+}
+/* ==========================================================================
+ * AI assist box polish
+ *
+ * Rounded corners for the AI assist floating container so it visually matches
+ * other panels in the workflow designer, and flex-wrapped prompt-suggestion
+ * chips so long labels never overflow / clip horizontally.
+ * ========================================================================== */
+
+.e-workflow-ai-assist-host,
+.e-workflow-designer .e-workflow-ai-assist-host {
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.e-workflow-ai-assist-host .e-suggestion-list,
+.e-workflow-ai-assist-host .e-prompt-suggestions,
+.e-workflow-designer .e-workflow-ai-assist-host .e-suggestion-list,
+.e-workflow-designer .e-workflow-ai-assist-host .e-prompt-suggestions {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: stretch;
+    gap: 8px 10px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: visible;
+}
+
+.e-workflow-ai-assist-host .e-suggestion-list-item,
+.e-workflow-ai-assist-host .e-prompt-suggestion-item,
+.e-workflow-designer .e-workflow-ai-assist-host .e-suggestion-list-item,
+.e-workflow-designer .e-workflow-ai-assist-host .e-prompt-suggestion-item {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: normal;
+    word-break: break-word;
+}
+
+/* ============================================================
+ * Credential link (property-panel inline row, AI step)
+ * ============================================================ */
+.e-workflow-designer .e-wf-credential-link {
+    /* Inline pill that opens the credential dialog when clicked. */
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 6px 10px;
+    border: 1px solid #dadce0;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1565c0;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.e-workflow-designer .e-wf-credential-link::before {
+    content: '\1F512';
+    font-size: 12px;
+    line-height: 1;
+}
+
+.e-workflow-designer .e-wf-credential-link:hover {
+    background: #f5f9ff;
+    border-color: #90caf9;
+    color: #0d47a1;
+}
+
+.e-workflow-designer .e-wf-credential-link:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(21, 101, 192, 0.25);
+}
+
+.e-workflow-designer .e-wf-credential-link.e-wf-credential-link--empty {
+    border-style: dashed;
+    color: #5f6368;
+}
+
+.e-workflow-designer .e-wf-credential-link.e-wf-credential-link--empty:hover {
+    color: #1565c0;
+}
+
+/* Clear (delete) button next to the credential link. Inherits the
+ * `.e-wf-property-help-trigger` chrome (border, hover, focus ring) so
+ * the row reads consistently with the other property-panel actions,
+ * but is sized to match the credential link's intrinsic height — the
+ * link is `inline-flex` with `padding: 6px 10px` and a 12px font, so it
+ * paints at ~32px tall while the help trigger's default 34px box would
+ * make the clear button stick out by a couple of pixels. */
+.e-workflow-designer .e-wf-property-input-row .e-wf-credential-link-clear.e-wf-property-help-trigger {
+    width: 34px;
+    /* Match the credential link's content box: 12px font + 1.2 line-height
+     * (≈ 14.4px) plus the 6px top/bottom padding plus the 1px border on
+     * each side = 32.8px. Round to a stable integer so the two controls
+     * land on the same baseline. */
+    height: 27px;
+}
+
+/* ============================================================
+ * Credential dialog (modal for entering/replacing API key)
+ * Mounted at document.body so the rules below are unscoped on
+ * purpose; a tighter .e-workflow-designer scope loses the panel
+ * styling because the modal lives outside the host.
+ * Reuses .e-wf-form-input-dialog + .e-wf-dialog-actions select
+ * ors where possible, plus a matching backdrop.
+ * ============================================================ */
+.e-wf-credential-dialog-backdrop {
+    /* Match the workflow designer's font stack so the dialog looks
+     * identical to other dialogs even though it sits inside <body>
+     * and cannot resolve the scoped --wf-font-family custom property. */
+    font-family: "Segoe UI", system-ui, -apple-system,
+        BlinkMacSystemFont, "Roboto", "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    color: #202124;
+}
+
+.e-wf-credential-dialog-backdrop.e-wf-credential-dialog {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(32, 33, 36, 0.45);
+    box-sizing: border-box;
+}
+
+/* Panel — pulls in the same visual language as .e-wf-form-input-dialog
+ * without scope, since this dialog lives outside .e-workflow-designer. */
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog,
+.e-wf-credential-dialog-backdrop > .e-wf-credential-dialog-panel {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(440px, 100%);
+    max-height: min(80vh, 640px);
+    padding: 18px 20px;
+    border: 1px solid #dadce0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 16px 40px rgba(32, 33, 36, 0.28);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Inputs / labels / buttons inside the credential dialog (unscoped). */
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog .e-wf-dialog-title,
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog h3 {
+    margin: 0;
+    color: #202124;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog .e-wf-form-input-field-label,
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog p,
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog span {
+    font-family: inherit;
+    color: #3c4043;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog .e-wf-form-input-field-label {
+    font-weight: 600;
+}
+
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog .e-wf-dialog-input {
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #202124;
+    font-family: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog .e-wf-dialog-input::placeholder {
+    color: #9aa0a6;
+}
+
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog .e-wf-dialog-input:hover {
+    border-color: #b0bec5;
+}
+
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog .e-wf-dialog-input:focus {
+    border-color: #1565c0;
+    box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.18);
+}
+
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog .e-wf-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog .e-wf-dialog-actions button {
+    min-width: 84px;
+    padding: 8px 14px;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #202124;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog .e-wf-dialog-actions button:hover {
+    background: #f8f9fa;
+}
+
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog .e-wf-dialog-actions .e-wf-dialog-primary {
+    border-color: #1565c0;
+    background: #1565c0;
+    color: #ffffff;
+}
+
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog .e-wf-dialog-actions .e-wf-dialog-primary:hover {
+    border-color: #0d47a1;
+    background: #0d47a1;
+}
+
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog .e-wf-dialog-actions button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.e-wf-credential-dialog-backdrop > .e-wf-form-input-dialog .e-wf-dialog-actions .e-wf-dialog-primary:disabled {
+    border-color: #90caf9;
+    background: #90caf9;
+    color: #ffffff;
+}
+
+/* Row showing the currently-stored credential as masked dots. */
+.e-wf-credential-dialog-current {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 8px 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background: #f8f9fa;
+}
+
+.e-wf-credential-dialog-current-label {
+    color: #5f6368;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.e-wf-credential-dialog-current-value {
+    color: #202124;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: Consolas, 'Courier New', monospace;
+    letter-spacing: 0.08em;
+}
+
+/* Inline error message inside the credential dialog. */
+.e-wf-credential-dialog-error {
+    color: #c62828 !important;
+}
+
+
+/* ============================================================
+ * AI Assist settings gear + dialog
+ * Mounted under the Syncfusion AIAssistView root and at dialog
+ * overlay (document.body or whatever container the AIAssistView
+ * uses). The overlay is unscoped on purpose so it can stretch
+ * the same way the property-panel credential dialog does.
+ * ============================================================ */
+.e-workflow-ai-assist-host {
+    font-family: inherit;
+}
+
+/* Keep the Syncfusion AIAssistView shell constrained to the host width so
+ * the built-in footer prompt does not overflow the compact floating panel.
+ * The stock component applies a 425px minimum width to the view/footer, which
+ * is wider than this designer panel, so we normalize those internals here. */
+.e-workflow-ai-assist-host .e-footer.e-footer-focus-wave-effect.e-toolbar-inline{
+    width: calc(100% - 10px) !important;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-assist-settings-gear {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #5f6368;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 120ms ease, color 120ms ease;
+    right: 5px;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-assist-settings-gear:hover {
+    background: #f1f3f4;
+    color: #1565c0;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-assist-settings-gear .e-settings {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    line-height: 18px;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-assist-settings-gear:focus {
+    outline: 2px solid #1565c0;
+    outline-offset: 2px;
+}
+
+.e-workflow-ai-assist-host .e-wf-ai-assist-settings-gear--inline {
+    align-self: center;
+}
+
+.e-wf-ai-assist-settings-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.e-wf-ai-assist-settings-card {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.18);
+    width: 360px;
+    max-width: 92vw;
+    max-height: 90vh;
+    overflow: auto;
+    padding: 16px 20px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.e-wf-ai-assist-settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.e-wf-ai-assist-settings-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1f2933;
+}
+
+.e-wf-ai-assist-settings-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.e-wf-ai-assist-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.e-wf-ai-assist-field-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #455a64;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.e-wf-ai-assist-control {
+    display: flex;
+    gap: 6px;
+}
+
+.e-wf-ai-assist-control.e-wf-ai-assist-model {
+    align-items: center;
+}
+
+.e-wf-ai-assist-control select,
+.e-wf-ai-assist-control input,
+.e-wf-ai-assist-input,
+.e-wf-ai-assist-select {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #cfd8dc;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: inherit;
+    box-sizing: border-box;
+    background: #ffffff;
+    color: #1f2933;
+}
+
+.e-wf-ai-assist-control select:focus,
+.e-wf-ai-assist-control input:focus,
+.e-wf-ai-assist-input:focus,
+.e-wf-ai-assist-select:focus {
+    outline: 2px solid #1565c0;
+    outline-offset: 1px;
+}
+
+.e-wf-ai-assist-radio-row {
+    display: flex;
+    gap: 12px;
+}
+
+.e-wf-ai-assist-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    color: #1f2933;
+}
+
+.e-wf-ai-assist-credential-helper {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.e-wf-ai-assist-credential-status {
+    color: #c62828;
+    font-size: 12px;
+}
+
+.e-wf-ai-assist-credential-saved-hint {
+    font-size: 11px;
+    color: #607d8b;
+    font-family: Consolas, 'Courier New', monospace;
+    word-break: break-all;
+}
+
+.e-wf-ai-assist-settings-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.e-wf-ai-assist-settings-footer button {
+    font: inherit;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    font-size: 13px;
+}
+
+.e-wf-ai-assist-cancel {
+    border-color: #cfd8dc;
+    background: #ffffff;
+    color: #455a64;
+}
+
+.e-wf-ai-assist-cancel:hover {
+    background: #f1f3f4;
+}
+
+.e-wf-ai-assist-save {
+    border-color: #1565c0;
+    background: #1565c0;
+    color: #ffffff;
+}
+
+.e-wf-ai-assist-save:hover {
+    background: #0d47a1;
+}
+
+/* ============================================================
+ * AI Assist conversation question card
+ * Lives inside the Syncfusion AIAssistView's .e-view-container
+ * (the only stable parent — every other inner element is rebuilt
+ * by the component on addPromptResponse / dataBind).
+ * ============================================================ */
+.e-workflow-designer .e-wf-ai-conversation-questions {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    flex: 1 0 100%;
+    align-self: stretch;
+    margin: 12px 0 4px;
+    padding: 12px 14px;
+    border: 1px solid #d6dde2;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1f2933;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.45;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* Height grows to fit the inner question div — no static cap or
+     * overflow clipping. The AI Assist view's own scrollable container
+     * (`.e-content-container`) absorbs any long content. */
+    height: auto;
+    overflow: visible;
+}
+
+.e-workflow-designer .e-wf-ai-conversation-questions *,
+.e-workflow-designer .e-wf-ai-conversation-questions *::before,
+.e-workflow-designer .e-wf-ai-conversation-questions *::after {
+    box-sizing: border-box;
+}
+
+.e-workflow-designer .e-wf-ai-question {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.e-workflow-designer .e-wf-ai-question-label {
+    font-weight: 600;
+    font-size: 13px;
+    color: #1f2933;
+    word-break: break-word;
+}
+
+.e-workflow-designer .e-wf-ai-question-select,
+.e-workflow-designer .e-wf-ai-question-option {
+    width: 100%;
+    max-width: 100%;
+    font: inherit;
+    color: #1f2933;
+}
+
+.e-workflow-designer .e-wf-ai-question-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 2px 0;
+    word-break: break-word;
+}
+
+.e-workflow-designer .e-wf-ai-question-option input[type="checkbox"] {
+    flex: 0 0 auto;
+    margin-top: 3px;
+}
+
+.e-workflow-designer .e-wf-ai-question-text-hint {
+    color: #5f6368;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.e-workflow-designer .e-wf-ai-manual-answer {
+    color: #1565c0;
+    font-size: 12px;
+    background: #f5f9ff;
+    border-left: 3px solid #1565c0;
+    padding: 4px 8px;
+    border-radius: 4px;
+    word-break: break-word;
+}
+
+.e-workflow-designer .e-wf-ai-question-navigation {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.e-workflow-designer .e-wf-ai-question-nav {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #cfd8dc;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1565c0;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.e-workflow-designer .e-wf-ai-question-nav:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.e-workflow-designer .e-wf-ai-question-progress {
+    font-size: 12px;
+    color: #455a64;
+    font-weight: 600;
+}
+
+.e-workflow-designer .e-wf-ai-question-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.e-workflow-designer .e-wf-ai-question-actions button {
+    flex: 0 0 auto;
+    font: inherit;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid #cfd8dc;
+    background: #ffffff;
+    color: #1f2933;
+    font-size: 12px;
+}
+
+.e-workflow-designer .e-wf-ai-question-actions button:hover {
+    background: #f1f3f4;
+}
+
+.e-workflow-designer .e-wf-ai-question-actions .e-wf-ai-question-submit {
+    border-color: #1565c0;
+    background: #1565c0;
+    color: #ffffff;
+}
+
+.e-workflow-designer .e-wf-ai-question-actions .e-wf-ai-question-submit:hover {
+    background: #0d47a1;
+}
+
+.e-workflow-designer .e-wf-ai-question-actions .e-wf-ai-start-over {
+    border-color: #ef9a9a;
+    color: #c62828;
+}
+
+.e-workflow-designer .e-wf-ai-question-actions .e-wf-ai-start-over:hover {
+    background: #fdecea;
+    border-color: #c62828;
+}
+
+.e-workflow-designer .e-wf-ai-question-actions .e-wf-ai-open-settings {
+    border-color: #1565c0;
+    color: #1565c0;
+}
+
+.e-workflow-designer .e-wf-ai-error {
+    color: #c62828;
+    font-size: 13px;
+    word-break: break-word;
+}

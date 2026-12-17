@@ -1,0 +1,10 @@
+.vh-options {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+.vh-options label {
+    font-weight: 600;
+}

@@ -18,7 +18,7 @@ export class IBMCOSController {
     public toolbarSettings: object;
     public contextMenuSettings: object;
     public rootAliasName: string;
-    public hostUrl: string = 'https://ej2-ibm-cos-node-file-provider.azurewebsites.net/';
+    public hostUrl: string = 'https://ibm-service.syncfusion.com/';
     public ngOnInit(): void {
         this.ajaxSettings = {
             url: this.hostUrl,

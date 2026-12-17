@@ -1,0 +1,40 @@
+<div id="action-description">
+    <p>This sample demonstrates the Data Grid sidebar tool panel feature. It provides a collapsible side panel along the right edge of the Data Grid to manage columns, apply filters, edit records, and view a custom summary without leaving the view.</p>
+</div>
+<div class="control-section">
+    <ejs-grid #grid id="SidebarToolpanelGrid" [dataSource]="data" height="400" [toolbar]="toolbar" [showColumnChooser]="true" [enableToolPanel]="true" [toolPanelSettings]="toolPanelSettings" [editSettings]="editSettings" [allowSorting]="true" [allowFiltering]="true" [filterSettings]="filterSettings"
+        [allowGrouping]="true" [allowReordering]="true" [columnChooserSettings]="columnChooserSettings">
+        <e-columns>
+            <e-column field="OrderID" headerText="Order ID" width="120" textAlign="Right" isPrimaryKey="true" editType="numericedit" [validationRules]="requiredRule" [showInColumnChooser]="false"></e-column>
+            <e-column field="CustomerName" headerText="Customer" width="150" [validationRules]="requiredRule"></e-column>
+            <e-column field="Region" headerText="Region" width="150" editType="dropdownedit" [validationRules]="requiredRule"></e-column>
+            <e-column field="Category" headerText="Category" width="160" editType="dropdownedit" [validationRules]="requiredRule"></e-column>
+            <e-column field="OrderDate" headerText="Order Date" width="150" type="date" format="yMd" textAlign="Right" editType="datepickeredit"></e-column>
+            <e-column field="Quantity" headerText="Quantity" width="110" textAlign="Right" editType="numericedit" [validationRules]="{ required: true, min: 1 }"></e-column>
+            <e-column field="Amount" headerText="Amount" width="130" format="C2" textAlign="Right" editType="numericedit" [validationRules]="amountRules"></e-column>
+            <e-column field="Status" headerText="Status" width="130" editType="dropdownedit"></e-column>
+            <e-column field="PaymentMethod" headerText="Payment Method" width="150" editType="dropdownedit"></e-column>
+        </e-columns>
+    </ejs-grid>
+    <div id="description">
+        <p>
+            The Data Grid includes a built-in Sidebar Tool Panel for configuring and interacting with Data Grid records directly from a side panel. To enable it, set the
+            <code><a target="_blank" class="code" href="https://ej2.syncfusion.com/angular/documentation/api/grid/#enabletoolpanel">enableToolPanel</a></code>
+            property to <code>true</code>, and define the available panels using the
+            <code><a target="_blank" class="code" href="https://ej2.syncfusion.com/angular/documentation/api/grid/#toolpanelsettings">toolPanelSettings</a></code>
+            property.
+        </p>
+        <p>
+            This demo showcases the built-in <code>Columns</code>, <code>Filters</code>, and <code>Edit</code> panels alongside a custom <code>Summary</code> panel rendered through the <code>template</code> property.
+        </p>
+        <p style="font-weight: 500"><strong>Injecting Module:</strong></p>
+        <p>
+            Data Grid component features are segregated into individual feature-wise modules. To enable the Sidebar Tool Panel, inject the <code>SideBarService</code> into the <code>providers</code> section.
+        </p>
+        <p>
+            Looking for the full Angular Data Grid component overview, features, pricing, and documentation? Visit our
+            <a target="_blank" href="https://www.syncfusion.com/angular-components/angular-data-grid">
+                Angular Data Grid component</a> page.
+        </p>
+    </div>
+</div>

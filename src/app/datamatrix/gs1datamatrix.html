@@ -1,0 +1,218 @@
+<div id="action-description">
+    <p>
+        This sample demonstrates how to generate a GS1 DataMatrix barcode. Its compact
+        two-dimensional symbol encodes GS1 application identifiers for item identification
+        and traceability labels.
+    </p>
+</div>
+
+<div class="col-lg-8 control-section" style="width: 64%">
+    <div class="content-wrapper">
+        <div class="gs1-sample-preview">
+            <div class="gs1-sample-preview-control">
+                <ejs-datamatrixgenerator
+                    #barcode
+                    id="barcode_gs1datamatrix"
+                    style="display: block"
+                    [width]="width"
+                    [height]="height"
+                    [value]="value"
+                    [mode]="mode"
+                    [displayText]="displayText"
+                    [backgroundColor]="backgroundColor"
+                    [foreColor]="foreColor"
+                    [margin]="margin"
+                    [size]="size"
+                    [encoding]="encoding"
+                    (invalid)="invalidInput($event)">
+                </ejs-datamatrixgenerator>
+            </div>
+        </div>
+        <div [hidden]="!errorMessage" class="gs1-sample-error" role="alert">
+            {{ errorMessage }}
+        </div>
+    </div>
+</div>
+
+<div
+    class="col-lg-4 property-section gs1-sample-panel"
+    style="padding-right: 0; min-width: 36%; border-left: 1px solid #D5D5D5">
+    <div class="property-panel-header">Properties</div>
+    <div class="property-section-content">
+        <div class="row">
+            <div class="col-xs-2 top barcode-panel-left">Value</div>
+            <div class="col-xs-10 barcode-panel-left">
+                <ejs-textbox
+                    id="value_gs1datamatrix"
+                    [value]="value"
+                    (change)="valueChange($event)">
+                </ejs-textbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-2 top barcode-panel-left">Width</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="width_gs1datamatrix"
+                    [value]="300"
+                    min="120"
+                    max="900"
+                    (change)="widthChange($event)">
+                </ejs-numerictextbox>
+            </div>
+            <div class="col-xs-2 top barcode-panel-left">Height</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="height_gs1datamatrix"
+                    [value]="250"
+                    min="100"
+                    max="600"
+                    (change)="heightChange($event)">
+                </ejs-numerictextbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-3 top barcode-panel-left">Display Text</div>
+            <div class="col-xs-9 barcode-panel-left">
+                <ejs-textbox
+                    id="displayText_gs1datamatrix"
+                    [value]="displayText.text"
+                    (change)="displayTextChange($event)">
+                </ejs-textbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-6 barcode-panel-left">
+                <ejs-checkbox
+                    id="visibility_gs1datamatrix"
+                    [checked]="displayText.visibility"
+                    (change)="textVisibilityChange($event)">
+                </ejs-checkbox>
+                <span>Text Visibility</span>
+            </div>
+            <div class="col-xs-6 barcode-panel-left">
+                <ejs-checkbox
+                    id="svg_gs1datamatrix"
+                    [checked]="true"
+                    (change)="svgModeChange($event)">
+                </ejs-checkbox>
+                <span>SVG Mode</span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-3 barcode-panel-left">BG Color</div>
+            <div class="col-xs-3 barcode-panel-left">
+                <input
+                    ejs-colorpicker
+                    id="bg_gs1datamatrix"
+                    type="color"
+                    [value]="backgroundColor"
+                    (change)="bgColorChange($event)">
+            </div>
+            <div class="col-xs-3 barcode-panel-left">Fore Color</div>
+            <div class="col-xs-3 barcode-panel-left">
+                <input
+                    ejs-colorpicker
+                    id="fore_gs1datamatrix"
+                    type="color"
+                    [value]="foreColor"
+                    (change)="foreColorChange($event)">
+            </div>
+        </div>
+
+        <div class="property-panel-header">Margin</div>
+        <div class="row">
+            <div class="col-xs-2 top barcode-panel-left">Left</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="marginLeft_gs1datamatrix"
+                    [value]="margin.left"
+                    min="0"
+                    max="40"
+                    (change)="marginLeftChange($event)">
+                </ejs-numerictextbox>
+            </div>
+            <div class="col-xs-2 top barcode-panel-left">Right</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="marginRight_gs1datamatrix"
+                    [value]="margin.right"
+                    min="0"
+                    max="40"
+                    (change)="marginRightChange($event)">
+                </ejs-numerictextbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-2 top barcode-panel-left">Top</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="marginTop_gs1datamatrix"
+                    [value]="margin.top"
+                    min="0"
+                    max="40"
+                    (change)="marginTopChange($event)">
+                </ejs-numerictextbox>
+            </div>
+            <div class="col-xs-2 top barcode-panel-left">Bottom</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="marginBottom_gs1datamatrix"
+                    [value]="margin.bottom"
+                    min="0"
+                    max="40"
+                    (change)="marginBottomChange($event)">
+                </ejs-numerictextbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-3 top barcode-panel-left">Encoding</div>
+            <div class="col-xs-9 barcode-panel-left">
+                <ejs-dropdownlist
+                    id="encoding_gs1datamatrix"
+                    [dataSource]="encodingOptions"
+                    [fields]="dropDownFields"
+                    [value]="encoding"
+                    (change)="encodingChange($event)">
+                </ejs-dropdownlist>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-3 top barcode-panel-left">Size</div>
+            <div class="col-xs-9 barcode-panel-left">
+                <ejs-dropdownlist
+                    id="size_gs1datamatrix"
+                    [dataSource]="sizeOptions"
+                    [fields]="dropDownFields"
+                    [value]="size"
+                    (change)="sizeChange($event)">
+                </ejs-dropdownlist>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-6 top barcode-panel-left">
+                <button ejs-button (click)="download()">Download PNG</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="description">
+    <p>Customize the barcode with the following options:</p>
+    <ul>
+        <li>Enter GS1 data as an element string in <code>value</code>.</li>
+        <li>Adjust the symbol <code>size</code> and data <code>encoding</code>.</li>
+        <li>Set <code>width</code> and <code>height</code> to control symbol dimensions.</li>
+        <li>Customize colors and display-text visibility.</li>
+        <li>Adjust the four values in <code>margin</code>.</li>
+        <li>Download the generated DataMatrix as a PNG image.</li>
+    </ul>
+</div>

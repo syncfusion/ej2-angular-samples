@@ -1,0 +1,80 @@
+/* ---------- resource colour palette: --c = accent, --c-text = readable text on a solid fill ---------- */
+.ev-color-red    { --c: #f44336; --c-text: #fff; }
+.ev-color-blue   { --c: #2196f3; --c-text: #fff; }
+.ev-color-green  { --c: #4caf50; --c-text: #fff; }
+.ev-color-orange { --c: #ff9800; --c-text: #222; }
+.ev-color-purple { --c: #9c27b0; --c-text: #fff; }
+.ev-color-teal   { --c: #009688; --c-text: #fff; }
+
+/* ---------- shared appointment reset ---------- */
+.e-schedule.event-style .e-appointment[class*='ev-style-'] {
+    --c-dark: color-mix(in srgb, var(--c) 55%, #000);
+    --c-tint: color-mix(in srgb, var(--c) 20%, #fff);
+    border: 0;
+    box-shadow: none;
+    border-radius: 3px;
+}
+.e-schedule.event-style .e-appointment[class*='ev-style-'] .e-subject,
+.e-schedule.event-style .e-appointment[class*='ev-style-'] .e-time { color: inherit; }
+
+/* filled: solid fill */
+.e-schedule.event-style .e-appointment.ev-style-filled { background: var(--c); color: var(--c-text); }
+
+/* bordered: tint fill + thick left border */
+.e-schedule.event-style .e-appointment.ev-style-bordered {
+    background: var(--c-tint) !important; color: #222; border-left: 5px solid var(--c) !important;
+}
+
+/* traced: tint fill + thin outline */
+.e-schedule.event-style .e-appointment.ev-style-traced {
+    background: var(--c-tint) !important; color: var(--c-dark); border: 1px solid var(--c) !important;
+}
+
+/* outlined: transparent fill + 2px outline */
+.e-schedule.event-style .e-appointment.ev-style-outlined {
+    background: transparent !important; color: var(--c-dark); border: 2px solid var(--c) !important;
+}
+
+/* tonal: tint fill, no border */
+.e-schedule.event-style .e-appointment.ev-style-tonal { background: var(--c-tint) !important; color: var(--c-dark); }
+
+/* indented: tint fill pressed into the row */
+.e-schedule.event-style .e-appointment.ev-style-indented {
+    background: var(--c-tint) !important; color: var(--c-dark);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,.3), inset 4px 0 0 var(--c);
+}
+
+/* rounded: solid pill */
+.e-schedule.event-style .e-appointment.ev-style-rounded {
+    background: var(--c) !important; color: var(--c-text); border-radius: 14px;
+}
+
+/* line: no fill, thick bar along the bottom */
+.e-schedule.event-style .e-appointment.ev-style-line {
+    background: transparent !important; color: #222; border-radius: 0;
+    box-shadow: inset 0 -4px 0 var(--c);
+}
+
+/* dashed: tint fill + dashed outline */
+.e-schedule.event-style .e-appointment.ev-style-dashed {
+    background: var(--c-tint) !important; color: var(--c-dark); border: 2px dashed var(--c) !important;
+}
+
+/* keep the selection state visible */
+.e-schedule.event-style .e-appointment.e-appointment-border { outline: 2px solid #000; outline-offset: 1px; }
+
+/* While dragging/resizing, the scheduler adds an inline "border: 0px" to the clone (and its theme may reset
+   background/shadow); re-apply the selected style on the clone so the borders are maintained. */
+.e-schedule.event-style .e-appointment.e-schedule-event-clone.ev-style-bordered { border: 0 !important; border-left: 5px solid var(--c) !important; }
+.e-schedule.event-style .e-appointment.e-schedule-event-clone.ev-style-traced { border: 1px solid var(--c) !important; }
+.e-schedule.event-style .e-appointment.e-schedule-event-clone.ev-style-outlined { border: 2px solid var(--c) !important; }
+.e-schedule.event-style .e-appointment.e-schedule-event-clone.ev-style-dashed { border: 2px dashed var(--c) !important; }
+.e-schedule.event-style .e-appointment.e-schedule-event-clone.ev-style-filled { background: var(--c) !important; color: var(--c-text); }
+.e-schedule.event-style .e-appointment.e-schedule-event-clone.ev-style-indented { box-shadow: inset 0 2px 5px rgba(0,0,0,.3), inset 4px 0 0 var(--c) !important; }
+.e-schedule.event-style .e-appointment.e-schedule-event-clone.ev-style-line { box-shadow: inset 0 -4px 0 var(--c) !important; }
+
+/* line style has a transparent background, so keep the theme text color (visible in dark themes). */
+.e-schedule.event-style .e-appointment.ev-style-line,
+.e-dark-mode .e-schedule.event-style .e-appointment.ev-style-line {
+    color: inherit !important;
+}

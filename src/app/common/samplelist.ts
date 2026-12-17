@@ -11,6 +11,7 @@ import { accordionAppRoutes } from '../accordion/accordion.module';
 import { splitterAppRoutes } from '../splitter/splitter.module';
 import { numericAppRoutes } from '../numerictextbox/numerictextbox.module';
 import { diagramAppRoutes } from '../diagram/diagram.module';
+import { workflowDesignerAppRoutes } from '../workflow-designer/workflow-designer.module';
 import { datePickerAppRoutes } from '../datepicker/datepicker.module';
 import { dateTimePickerAppRoutes } from '../datetimepicker/datetimepicker.module';
 import { dateRangePickerAppRoutes } from '../daterangepicker/daterangepicker.module';
@@ -32,6 +33,10 @@ import { textareasAppRoutes } from '../textarea/textarea.module';
 import { tooltipAppRoutes } from '../tooltip/tooltip.module';
 import { sidebarAppRoutes } from '../sidebar/sidebar.module';
 import { barcodeAppRoutes } from '../barcode/barcode.module';
+import { aztecAppRoutes } from '../aztec/aztec.module';
+import { dotcodeAppRoutes } from '../dotcode/dotcode.module';
+import { datamatrixAppRoutes } from '../datamatrix/datamatrix.module';
+import { qrcodeAppRoutes } from '../qrcode/qrcode.module';
 import { maskedTextBoxAppRoutes } from '../maskedtextbox/maskedtextbox.module';
 import { timePickerAppRoutes } from '../timepicker/timepicker.module';
 import { multiselectAppRoutes } from '../multi-select/multi-select.module';
@@ -101,6 +106,7 @@ import { inlineaiassistAppRoutes } from '../inline-ai-assist/inline-ai-assist.mo
 import { formBuilderAppRoutes } from '../form-builder/form-builder.module';
 import { rteUIAppRoutes } from '../rich-text-editor-ui/rich-text-editor-ui.module';
 import { AIChartAppRoutes } from '../ai-chart/aichart.module';
+import { emojipickerAppRoutes } from '../emoji-picker/emoji-picker.module';
 
 export let samplesList: any = [
     {
@@ -110,7 +116,7 @@ export let samplesList: any = [
         'name': 'Smart TextArea', 'category': 'Smart Components', 'order': '01', 'path': 'ai-smart-textarea', 'samples': smartTextAreaAppRoutes,  'ftName': 'ai-smart-textarea'
     },
     {
-        'name': 'AI-Powered Samples', 'category': 'Smart AI Solutions', 'order': '01', 'path': 'ai-grid',
+        'name': 'AI-Powered Samples', 'type':'update', 'category': 'Smart AI Solutions', 'order': '01', 'path': 'ai-grid',
         'samples': (AIGridAppRoutes as any).concat(AIDiagramAppRoutes, AIComboBoxAppRoutes, AIGanttAppRoutes, AIImageEditorAppRoutes, AIMapsAppRoutes, AIPivotTableAppRoutes, AIQueryBuilderAppRoutes, AISchedulerAppRoutes, AIChartAppRoutes )
     },
     {
@@ -120,7 +126,7 @@ export let samplesList: any = [
         'name': 'AI AssistView', 'type':'update', 'category': 'Interactive Chat', 'order': '06', 'path': 'ai-assistview', 'samples': aiassistviewAppRoutes, 'ftName': 'ai-assistview'
     },
     {
-        'name': 'Block Editor','category': 'File Viewers & Editors','order': '06', 'path': 'block-editor', 'samples': blockEditorAppRoutes, 'ftName': 'block-editor'
+        'name': 'Block Editor','category': 'File Viewers & Editors', 'type': 'update','order': '06', 'path': 'block-editor', 'samples': blockEditorAppRoutes, 'ftName': 'block-editor'
     },
     {
         'name': 'Chat UI', 'category': 'Interactive Chat', 'order': '06', 'path': 'chat-ui', 'samples': chatUIAppRoutes, "ftName": "chat-ui"
@@ -129,10 +135,10 @@ export let samplesList: any = [
         'name': 'Inline AI Assist', 'type': 'update', 'category': 'Interactive Chat', 'order': '06', 'path': 'inline-ai-assist', 'samples': inlineaiassistAppRoutes, "ftName": "inline-ai-assist"
     },
     {
-        'name': 'Pivot Table', 'category': 'Grids', 'order': '01', 'path': 'pivot-table', 'samples': pivottableRouteConfig
+        'name': 'Pivot Table', 'type': 'update', 'category': 'Grids', 'order': '01', 'path': 'pivot-table', 'samples': pivottableRouteConfig
     },
     {
-        'name': 'Tree Grid', 'type': 'update' , 'category': 'Grids', 'order': '01', 'path': 'treegrid', 'samples': treegridRouteConfig
+        'name': 'Tree Grid', 'type':'update', 'category': 'Grids', 'order': '01', 'path': 'treegrid', 'samples': treegridRouteConfig
     },
     {
         'name': 'Chart', 'category': 'Data visualization', 'order': '02', 'path': 'chart', 'samples': chartAppRoutes, 'type':'update'
@@ -156,6 +162,9 @@ export let samplesList: any = [
         'name': 'Diagram', 'category': 'Data visualization', 'order': '02', 'path': 'diagram', 'samples': diagramAppRoutes, 'type':'update'
     },
     {
+        'name': 'Workflow Designer', 'category': 'Data visualization', 'order': '02', 'type': 'preview', 'path': 'workflow-designer', 'samples': workflowDesignerAppRoutes
+    },
+    {
         'name': 'HeatMap Chart', 'category': 'Data visualization', 'order': '02', 'path': 'heatmap-chart', 'samples': heatmapAppRoutes, 'ftName': 'heatmap'
     },
     {
@@ -171,7 +180,19 @@ export let samplesList: any = [
         'name': 'Smith Chart', 'category': 'Data visualization', 'order': '02', 'path': 'smith-chart', 'samples': smithchartAppRoutes
     },
     {
-        'name': 'Barcode', 'category': 'Data visualization', 'order': '02', 'path': 'barcode', 'samples': barcodeAppRoutes
+        'name': 'Barcode', 'category': 'Data visualization', 'order': '02', 'path': 'barcode', 'type': 'update', 'samples': barcodeAppRoutes
+    },
+    {
+        'name': 'DotCode', 'category': 'Data visualization', 'order': '02', 'path': 'dotcode', 'type': 'new', 'samples': dotcodeAppRoutes
+    },
+    {
+        'name': 'DataMatrix', 'category': 'Data visualization', 'order': '02', 'path': 'datamatrix', 'type': 'update', 'samples': datamatrixAppRoutes
+    },
+    {
+        'name': 'QR Code', 'category': 'Data visualization', 'order': '02', 'path': 'qrcode', 'type': 'update', 'samples': qrcodeAppRoutes
+    },
+    {
+        'name': 'Aztec', 'category': 'Data visualization', 'order': '02', 'path': 'aztec', 'type': 'new', 'samples': aztecAppRoutes
     },
     {
         'name': 'Sparkline Charts', 'category': 'Data visualization', 'order': '02', 'path': 'sparkline', 'samples': sparklineAppRoutes
@@ -189,10 +210,10 @@ export let samplesList: any = [
         'name': 'Form Validator', 'category': 'Forms', 'order': '03', 'path': 'form-validator', 'samples': formValidatorAppRoutes
     },
     {
-        'name': 'Form Renderer', 'category': 'Forms', 'order': '04', 'path': 'form-renderer', 'samples': formRendererAppRoutes, 'type': 'preview'
+        'name': 'Form Builder', 'category': 'Forms', 'order': '04', 'path': 'form-builder', 'samples': formBuilderAppRoutes, 'type': 'update'
     },
     {
-        'name': 'Form Builder', 'category': 'Forms', 'order': '05', 'path': 'form-builder', 'samples': formBuilderAppRoutes, 'type': 'preview'
+        'name': 'Form Renderer', 'category': 'Forms', 'order': '05', 'path': 'form-renderer', 'samples': formRendererAppRoutes, 'type': 'update'
     },
     {
         'name': "Query Builder", 'category': "Forms", 'order': '10', 'path': "query-builder", 'samples': QueryBuilderAppRoutes
@@ -201,7 +222,7 @@ export let samplesList: any = [
         'name': "Rich Text Editor", 'category': "File Viewers & Editors", 'ftName': 'wysiwyg-rich-text-editor', 'order': '03', 'path': "rich-text-editor", 'samples': rteAppRoutes
     },
     {
-        'name': "Modern Rich Text Editor", 'type': 'preview', 'category': "File Viewers & Editors", 'ftName': 'rich-text-editor-ui', 'order': '03', 'path': "rich-text-editor-ui", 'samples': rteUIAppRoutes
+        'name': "Modern Rich Text Editor", 'type': 'update', 'category': "File Viewers & Editors", 'ftName': 'rich-text-editor-ui', 'order': '03', 'path': "rich-text-editor-ui", 'samples': rteUIAppRoutes
     },
     {
         'name': "Markdown Editor",'category': "File Viewers & Editors", 'ftName': 'wysiwyg-rich-text-editor', 'order': '03', 'path': "markdown-editor", 'samples': mdeAppRoutes
@@ -219,13 +240,13 @@ export let samplesList: any = [
         'name': 'Calendar', 'category': 'Calendars', 'order': '04', 'path': 'calendar', 'samples': calendarAppRoutes
     },
     {
-        'name': 'DatePicker',  'category': 'Calendars', 'order': '04', 'path': 'datepicker', 'samples': datePickerAppRoutes
+        'name': 'DatePicker',  'category': 'Calendars', 'order': '04', 'type':'update', 'path': 'datepicker', 'samples': datePickerAppRoutes
     },
     {
         'name': 'DateRangePicker', 'category': 'Calendars', 'order': '04', 'path': 'daterangepicker', 'samples': dateRangePickerAppRoutes
     },
     {
-        'name': 'DateTimePicker', 'category': 'Calendars', 'order': '04', 'path': 'datetimepicker', 'samples': dateTimePickerAppRoutes
+        'name': 'DateTimePicker', 'category': 'Calendars', 'order': '04', 'type':'update', 'path': 'datetimepicker', 'samples': dateTimePickerAppRoutes
     },
     {
         'name': "TimePicker", 'category': 'Calendars', 'order': '04', 'path': "timepicker", 'samples': timePickerAppRoutes
@@ -258,7 +279,7 @@ export let samplesList: any = [
         'name': "MultiSelect Dropdown", 'category': "Dropdowns",  'ftName': "multiselect-dropdown", 'order': '05',  'path': "multi-select", 'samples': multiselectAppRoutes
     },
     {
-        "name": "List Box", "category": "Dropdowns", "ftName": "list-box", 'order': '03', "path": "list-box", "samples": listBoxAppRoutes
+        "name": "List Box", "category": "Dropdowns", "ftName": "list-box", 'order': '03', "path": "list-box", "samples": listBoxAppRoutes, 'type':'update'
     },
     {
         "name": "Mention",  "category": "Dropdowns", 'order': '03', "path": "mention", "samples": mentionAppRoutes
@@ -294,13 +315,13 @@ export let samplesList: any = [
         'name': 'Toolbar', 'category': 'Navigation', 'order': '06', 'path': 'toolbar', 'samples': toolbarAppRoutes, 'ftName': "toolbar"
     },
     {
-        'name': 'TreeView', 'type':'update', 'category': 'Navigation', 'order': '06', 'path': 'treeview', 'samples': treeAppRoutes, 'ftName': "treeview"
+        'name': 'TreeView', 'category': 'Navigation', 'order': '06', 'path': 'treeview', 'samples': treeAppRoutes, 'ftName': "treeview"
     },
     {
-        'name': 'File Manager', 'category': 'Navigation', 'order': '06', 'path': 'file-manager', 'samples': fileManagerAppRoutes
+        'name': 'File Manager', 'type':'update', 'category': 'Navigation', 'order': '06', 'path': 'file-manager', 'samples': fileManagerAppRoutes
     },
     {
-        'name': 'Ribbon', 'category': 'Navigation', 'order': '06', 'path': 'ribbon', 'samples': ribbonAppRoutes
+        'name': 'Ribbon', 'type':'update', 'category': 'Navigation', 'order': '06', 'path': 'ribbon', 'samples': ribbonAppRoutes
     },
     {
         'name': 'Stepper', 'category': 'Navigation', 'order': '06', 'path': 'stepper', 'samples': stepperAppRoutes, "ftName": "stepper"
@@ -355,6 +376,9 @@ export let samplesList: any = [
     },
     {
         'name': 'Speech To Text', 'category': 'Inputs', 'order': '03', 'path': 'speech-to-text', 'samples': speechToTextAppRoutes, 'ftName': 'speech-to-text'
+    },
+    {
+        'name': 'Emoji Picker', 'category': 'Inputs', 'ftName': 'emoji-picker', 'type': 'preview', 'order': '03', 'path': 'emoji-picker', 'samples': emojipickerAppRoutes
     },
     {
         'name': 'Avatar', 'category': 'Layout', 'order': '09', 'path': 'avatar', 'samples': avatarAppRoutes

@@ -1,13 +1,13 @@
 import { Component, OnInit, ViewChild} from '@angular/core';
 import { defaultEditingData, editingResources } from './data';
 import { SBDescriptionComponent } from '../common/dp.component';
-import { DayMarkersService, EditService, GanttComponent, GanttModule, SelectionService, ToolbarService } from '@syncfusion/ej2-angular-gantt';
+import { DayMarkersService, EditService, GanttComponent, GanttModule, SelectionService, ToolbarService, NotesEditorService } from '@syncfusion/ej2-angular-gantt';
 import { SBActionDescriptionComponent } from '../common/adp.component';
 @Component({
     selector: 'ej2-ganttediting',
     templateUrl: 'default-editing.html',
     standalone: true,
-    providers: [ToolbarService, EditService, DayMarkersService, SelectionService],
+    providers: [ToolbarService, EditService, DayMarkersService, SelectionService, NotesEditorService],
     imports: [SBActionDescriptionComponent, GanttModule, SBDescriptionComponent]
 })
 export class GanttEditingComponent implements OnInit {
@@ -40,6 +40,7 @@ export class GanttEditingComponent implements OnInit {
             progress: 'Progress',
             dependency: 'Predecessor',
             parentID:'ParentId',
+            notes: 'info',
             resourceInfo: 'resources'
         };
         this.resourceFields = {
@@ -81,12 +82,12 @@ export class GanttEditingComponent implements OnInit {
         };
         this.projectStartDate= new Date('03/26/2025');
         this.projectEndDate= new Date('09/10/2025');
-
+       
         this.resources = editingResources;
         this.splitterSettings = {
            columnIndex: 3
         };
-
+        
     }
     public actionBegin(args: any): void {
         if (args.columnName === "EndDate" || args.requestType === "beforeOpenAddDialog" || args.requestType === "beforeOpenEditDialog") {

@@ -1,0 +1,105 @@
+<div class="control-section e-rte-custom-tbar-section">
+    <div class="sample-container">
+        <div class="default-section" id="rteSection">
+            <ejs-richtexteditor-ui
+                #defaultRTE
+                id="defaultRTE"
+                [value]="value"
+                valueFormat="html"
+                [toolbarSettings]="toolbarSettings"
+                [extensions]="extensions">
+            </ejs-richtexteditor-ui>
+            <div id="customTbarDialog">
+                <ejs-dialog
+                    #customTbarDialog
+                    id="customTbarDialog"
+                    [header]="dialogHeader"
+                    [width]="dialogWidth"
+                    [isModal]="true"
+                    [(visible)]="dialogVisible"
+                    [showCloseIcon]="false"
+                    target="#rteSection"
+                    [buttons]="dialogButtons"
+                    (overlayClick)="onOverlayClick()">
+                    <ng-template #content>
+                        <div id="rteSpecial_char" (click)="onCharClick($event)">
+                            <div class="char_block" title="^">^</div>
+                            <div class="char_block" title="_">_</div>
+                            <div class="char_block" title="`">`</div>
+                            <div class="char_block" title="&#123;">&#123;</div>
+                            <div class="char_block" title="|">|</div>
+                            <div class="char_block" title="&#125;">&#125;</div>
+                            <div class="char_block" title="~">~</div>
+                            <div class="char_block" title="&nbsp;">&nbsp;</div>
+                            <div class="char_block" title="¡">¡</div>
+                            <div class="char_block" title="¢">¢</div>
+                            <div class="char_block" title="£">£</div>
+                            <div class="char_block" title="¤">¤</div>
+                            <div class="char_block" title="¥">¥</div>
+                            <div class="char_block" title="₹">₹</div>
+                            <div class="char_block" title="¦">¦</div>
+                            <div class="char_block" title="§">§</div>
+                            <div class="char_block" title="¨">¨</div>
+                            <div class="char_block" title="©">©</div>
+                            <div class="char_block" title="ª">ª</div>
+                            <div class="char_block" title="«">«</div>
+                            <div class="char_block" title="¬">¬</div>
+                            <div class="char_block" title="-­">-­</div>
+                            <div class="char_block" title="®">®</div>
+                            <div class="char_block" title="¯">¯</div>
+                            <div class="char_block" title="°">°</div>
+                            <div class="char_block" title="±">±</div>
+                            <div class="char_block" title="²">²</div>
+                            <div class="char_block" title="³">³</div>
+                            <div class="char_block" title="´">´</div>
+                            <div class="char_block" title="µ">µ</div>
+                            <div class="char_block" title="¶">¶</div>
+                            <div class="char_block" title="·">·</div>
+                            <div class="char_block" title="¸">¸</div>
+                            <div class="char_block" title="¹">¹</div>
+                            <div class="char_block" title="º">º</div>
+                            <div class="char_block" title="»">»</div>
+                            <div class="char_block" title="¼">¼</div>
+                            <div class="char_block" title="½">½</div>
+                            <div class="char_block" title="¾">¾</div>
+                            <div class="char_block" title="¿">¿</div>
+                            <div class="char_block" title="À">À</div>
+                            <div class="char_block" title="Á">Á</div>
+                            <div class="char_block" title="Â">Â</div>
+                            <div class="char_block" title="Ã">Ã</div>
+                        </div>
+                    </ng-template>
+                </ejs-dialog>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="action-description">
+    <p>
+        This sample shows how to add a custom <strong>Insert Special Characters</strong> command to the
+        toolbar of the Rich Text Editor UI. The <code>&#937;</code> command opens a popup that lists
+        special characters. Click a character and press <strong>Insert</strong> to insert it at the caret
+        position through the public
+        <code>commands().insertContent().content(content).apply()</code> API.
+    </p>
+</div>
+<div id="description">
+    <p>The Modern Rich Text Editor allows you to configure your own commands on its toolbar using the
+        <code>toolbarSettings</code> property. The command can be plain text, icon, or an HTML
+        template. You can also define the order and the group where the command should be included.
+        Bind the action to the command by getting its instance.</p>
+    <p>The custom <code>&#937;</code> button in this sample is wired to the public
+        <code>insertContent</code> command through the command facade. When the user clicks
+        <strong>Insert</strong> in the popup, the selected character is inserted through
+        <code>commands().insertContent().content(content).apply()</code> instead of going through the
+        editor's underlying core, so the sample demonstrates the public API end to end.</p>
+    <p>The custom command is defined in the <code>toolbarSettings.items</code> collection with an
+        <code>id</code>, a <code>tooltipText</code>, an <code>actionId</code> and an HTML
+        <code>template</code>, and its click handler is bound to the element instance that is
+        retrieved from the editor.</p>
+    <p><b>Enabling Extensions</b></p>
+    <p>The above features are provided as extensions and have to be included in your application. To use them,
+        add the required extensions to the <code>extensions</code> collection of the editor. For example, to use
+        image and link, use <code>standardExtension</code> or list the individual extensions using
+        <code>extensions: [imageExtension, linkExtension]</code>.</p>
+</div>

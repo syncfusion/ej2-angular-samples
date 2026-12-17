@@ -1,23 +1,46 @@
 <div class="control-section">
     <div class="overview-aiassistview">
-        <ejs-aiassistview #overviewAIAssistView [enableStreaming]="enableStreaming" [promptSuggestions]="suggestions" [toolbarSettings]="toolbarSettings" [footerToolbarSettings]="footerToolbarSettings" [responseToolbarSettings]="responseToolbarSettings" [enableAttachments]="enableAttachments" [attachmentSettings]="attachmentSettings" [speechToTextSettings]="speechToTextSettings" [bannerTemplate]="bannerTemplate" (promptRequest)="promptRequest($event)">
+        <ejs-aiassistview #overviewAIAssistView
+            [layout]="layout"
+            [promptSuggestions]="suggestions"
+            [agentModeSettings]="agentModeSettings"
+            [showCitations]="showCitations"
+            [showHeader]="showHeader"
+            [showPlanProgress]="showPlanProgress"
+            [showCheckpoints]="showCheckpoints"
+            [models]="models"
+            [selectedModel]="selectedModel"
+            [contextWindowSettings]="contextWindowSettings"
+            [voiceSettings]="voiceSettings"
+            [allowCustomConnectors]="allowCustomConnectors"
+            [connectors]="connectors"
+            [skills]="skills"
+            [conversationHistory]="conversationHistory"
+            [activeConversationId]="activeConversationId"
+            [responseToolbarSettings]="responseToolbarSettings"
+            [enableAttachments]="enableAttachments"
+            [attachmentSettings]="attachmentSettings"
+            [speechToTextSettings]="speechToTextSettings"
+            [bannerTemplate]="bannerTemplate"
+            [uiTemplates]="uiTemplates"
+            (promptRequest)="promptRequest($event)"
+            (stopRespondingClick)="stopRespondingClick()" [showConversationHistory]="true">
         <ng-template #bannerTemplate>
         <div class="banner-content">
             <div class="e-icons e-assistview-icon"></div>
-            <h3>Let's get started</h3>
-            <i>Ask anything. Create faster. Work smarter with AI.</i>
+            <h3>AI Assistance</h3>
+            <p>Ask anything. Create faster. Work smarter with AI.</p>
         </div>
         </ng-template>
         </ejs-aiassistview>
     </div>
-    <!-- Chart Template -->
     <ng-template #responseChartTemplate let-data>
     <div class="chart-container">
     <ejs-chart style='display:block;' [chartArea]='chartArea' [width]='width' [primaryXAxis]='primaryXAxis'
           [primaryYAxis]='primaryYAxis' [legendSettings]='legend' [title]='title' [tooltip]='tooltip' [axes]='axis'>
           <e-series-collection>
-              <e-series [dataSource]='data.columnData' type='Column' xName='x' yName='y' name='Germany' width=2 [marker]="marker1" > </e-series>
-              <e-series [dataSource]='data.splineData' type='Spline' xName='x' yName='y' name='Japan' width=2 yAxisName="yAxis" [marker]="marker2"> </e-series>
+              <e-series [dataSource]='data.data.columnData' type='Column' xName='x' yName='y' name='Germany' width=2 [marker]="marker1"> </e-series>
+              <e-series [dataSource]='data.data.splineData' type='Spline' xName='x' yName='y' name='Japan' width=2 yAxisName="yAxis" [marker]="marker2"> </e-series>
           </e-series-collection>
       </ejs-chart>
       </div>
@@ -25,17 +48,23 @@
 </div>
 
 <div id="action-description">
-    <p>This sample demonstrates an Overview UI that integrates streaming responses, generative UI responses, thinking workflow visualization, file attachments, speech-to-text input, text-to-speech playback and regenerate controls.</p>
+    <p>This sample demonstrates a combined AI AssistView that answers prompts with streaming and generative responses. Attach files, speak a prompt, switch models and agent modes, and review citations, context usage, history, plans, checkpoints, voice mode, and skills and connectors.</p>
 </div>
 <div id="description">
-    <p>The Overview sample composes multiple features from other samples into a single, reusable layout:</p>
+    <p>In this example, the overview composes several AI AssistView features in one layout:</p>
     <ul>
-        <li><code>Generative UI</code> for rendering structured AI responses including text, and tools in a conversational layout.</li>
-        <li><code>Thinking blocks</code> to visualize AI workflow stages such as searching, processing, analyzing, and summarizing in real time.</li>
-        <li><code>Streaming</code> responses rendered in real time using `addPromptResponse`.</li>
-        <li><code>File attachments</code> via the built-in attachment settings.</li>
-        <li><code>Speech-to-text</code> voice input using the browser SpeechRecognition wrapper.</li>
-        <li><code>Text-to-speech</code> playback using the audio controls and synthetic speech.</li>
-        <li><code>Regenerate</code> control to retry AI responses for a selected prompt.</li>
+        <li><code>bannerTemplate</code> shows the empty-state banner.</li>
+        <li><code>addPromptResponse</code> streams the answer. <code>stopRespondingClick</code> cancels it.</li>
+        <li>A seeded prompt uses thinking, text, and a generated interface. <code>uiTemplates</code> renders the <code>weather-chart</code> type.</li>
+        <li><code>enableAttachments</code> and <code>attachmentSettings</code> allow file upload and removal.</li>
+        <li><code>speechToTextSettings</code> enables voice input. <code>responseToolbarSettings</code> adds Copy, Like, Dislike, Read Aloud, and Regenerate.</li>
+        <li><code>models</code> and <code>selectedModel</code> choose the model for the next prompt.</li>
+        <li><code>agentModeSettings</code> switches agent mode from the prompt input.</li>
+        <li><code>showCitations</code> renders source chips from the response <code>sources</code>.</li>
+        <li><code>contextWindowSettings</code> shows how much of the model window the conversation uses.</li>
+        <li><code>conversationHistory</code> and <code>activeConversationId</code> list and open earlier chats.</li>
+        <li><code>showPlanProgress</code>, <code>updatePlan</code>, and <code>updatePlanItem</code> show step progress. <code>showCheckpoints</code> and <code>addCheckpoint</code> mark a restorable response state.</li>
+        <li><code>voiceSettings</code> enables voice-to-voice conversation.</li>
+        <li><code>skills</code>, <code>connectors</code>, and <code>allowCustomConnectors</code> support <code>/</code> skills, <code>@</code> connectors, and the Skills & connectors view.</li>
     </ul>
 </div>

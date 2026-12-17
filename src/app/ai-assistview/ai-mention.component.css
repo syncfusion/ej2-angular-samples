@@ -6,45 +6,51 @@
 .mention-aiassistview .banner-content .e-assistview-icon:before {
     font-size: 35px;
 }
-.mention-aiassistview .banner-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 330px;
-    text-align: center;
-}
 @media only screen and (max-width: 750px) {
     .mention-aiassistview {
         width: 100%;
     }
 }
-/* Weather Card Layout Customization */
-.mention-aiassistview #weather_card.e-card {
-    background-image: url('https://ej2.syncfusion.com/javascript/demos/src/card/images/weather.png');
-    width: 420px;
+.e-assist-mention .listItems {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 5px;
+    row-gap: 0;
+    align-items: center;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    line-height: 1.2;
+    min-height: 38px;
 }
-.mention-aiassistview .material3-dark .e-card .e-card-header,
-.mention-aiassistview .material-dark .e-card .e-card-header {
-    padding: 10px;
+.e-assist-mention .listItems .commandIcon {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'e-icons';
+    font-size: 14px;
+    width: 22px;
+    height: 22px;
 }
-.mention-aiassistview #weather_card.e-card .e-card-header-caption .e-card-header-title,
-.mention-aiassistview #weather_card.e-card .e-card-header-caption .e-card-sub-title {
-    color: white;
+.e-assist-mention .listItems .commandName {
+    grid-row: 1;
+    grid-column: 2;
+    font-weight: 600;
+    font-size: 13px;
+    align-self: end;
 }
-.mention-aiassistview .highcontrast #weather_card.e-card .e-card-header.weather_report .e-card-header-image {
-    border: none;
+.e-assist-mention .listItems .commandDesc {
+    grid-row: 2;
+    grid-column: 2;
+    font-size: 11px;
+    color: var(--color-sf-text-muted, #6b6b6b);
+    align-self: start;
+    margin-top: 1px;
 }
-.mention-aiassistview #weather_card.e-card .weather_report .e-card-header-caption {
-    text-align: right;
-}
-.mention-aiassistview #weather_card.e-card .e-card-header.weather_report .e-card-header-image {
-    background-image: url('https://ej2.syncfusion.com/javascript/demos/src/card/images/rainy.svg');
-}
-.mention-aiassistview .col-xs-6.col-sm-6.col-lg-6.col-md-6 {
-    width: 100%;
-    padding: 10px;
-}
-.mention-aiassistview .card-layout {
-    margin: auto;
-    max-width: 400px;
+.e-assist-mention .e-list-item .e-highlight {
+    font-weight: 700;
+    background: transparent;
+    color: inherit;
 }

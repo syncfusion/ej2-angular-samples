@@ -1,0 +1,28 @@
+<div class="col-lg-12 control-section">
+    <div class="model-picker-aiassistview">
+        <ejs-aiassistview #modelPickerAIAssistView id="aiAssistView"
+            [bannerTemplate]="bannerTemplate"
+            [promptSuggestions]="promptSuggestions"
+            [models]="models"
+            [selectedModel]="selectedModel"
+            [conversationStorage]="conversationStorage"
+            (promptRequest)="onPromptRequest($event)"
+            (stopRespondingClick)="stopRespondingClick()" [showConversationHistory]="true">
+            <ng-template #bannerTemplate>
+                <div class="banner-content">
+                    <div class="e-icons e-ai-chat"></div>
+                    <h3>Model Picker</h3>
+                    <p>Choose an AI model from the picker before sending your prompt to compare responses across models.</p>
+                </div>
+            </ng-template>
+        </ejs-aiassistview>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates the model picker of the AI AssistView control. Choose a model from the prompt input; that model answers the next prompt.</p>
+</div>
+<div id="description">
+    <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#models">models</a> property lists the models offered in the picker of the prompt input. Each entry takes an <code>id</code>, <code>name</code>, optional <code>description</code>, <code>contextWindow</code> and <code>reasoning</code> flag. A reasoning model is marked in the picker. The <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#selectedmodel">selectedModel</a> property sets the model in use and stays in sync with the picker.</p>
+    <p>The <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptrequest">promptRequest</a> event sends the prompt to the AI service and adds the answer with <code>addPromptResponse</code>. <code>stopRespondingClick</code> aborts the request. <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers suggested prompts, and <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner. <code>conversationStorage</code> set to <code>Memory</code> keeps the conversation for the session.</p>
+</div>

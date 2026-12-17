@@ -2,7 +2,7 @@
     <div class="control-wrapper">
         <div class="sample-container">
             <div class="default-section">
-                <ejs-richtexteditor-ui id='editor' #editor [placeholder]="'Type or paste content here to try the API methods...'" [toolbarSettings]='tools'></ejs-richtexteditor-ui>
+                <ejs-richtexteditor-ui id='editor' #editor [placeholder]="'Type or paste content here to try the API methods...'" [toolbarSettings]='tools' [extensions]='extensions'></ejs-richtexteditor-ui>
             </div>
         </div>
     </div>
@@ -23,6 +23,10 @@
             <div class="method-item">
                 <span class="method-name">getText</span>
                 <button ejs-button [isPrimary]='true' class="method-btn" (click)='onGetText()'>Invoke</button>
+            </div>
+            <div class="method-item">
+                <span class="method-name">getMarkdown</span>
+                <button ejs-button [isPrimary]='true' class="method-btn" (click)='onGetMarkdown()'>Invoke</button>
             </div>
             <div class="method-item">
                 <span class="method-name">getDocument</span>
@@ -52,6 +56,7 @@
     <ul>
         <li><code>getHtml()</code> &mdash; returns the editor content as an HTML string.</li>
         <li><code>getText()</code> &mdash; returns the editor content as plain text.</li>
+        <li><code>getMarkdown()</code> &mdash; returns the editor content as a Markdown string.</li>
         <li><code>getDocument()</code> &mdash; returns the document markup of the editor content area as a string.</li>
         <li><code>focusIn()</code> &mdash; focuses the editor.</li>
         <li><code>focusOut()</code> &mdash; removes focus from the editor.</li>

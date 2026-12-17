@@ -1,0 +1,26 @@
+.event-placement.e-schedule .e-timeline-month-view .e-resource-left-td {
+  width: 180px;
+}
+
+.event-placement.e-schedule .employee-image {
+  width: 40px;
+  height: 40px;
+  float: left;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.event-placement.e-schedule .employee-name {
+  font-size: 13px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-placement.e-schedule .employee-designation {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

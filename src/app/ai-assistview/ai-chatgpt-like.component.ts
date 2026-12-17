@@ -38,13 +38,6 @@ export class AIAssistChatGPTCloneComponent {
         removeUrl: 'https://services.syncfusion.com/angular/production/api/FileUploader/Remove'
     };
     public speechToTextSettings: SpeechToTextSettingsModel = { enable: true };
-    public footerToolbarSettings = {
-        toolbarPosition: 'inline',
-        items: [
-            { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left' },
-            { iconCss: 'e-icons e-assist-speech-to-text', align: 'Right' }
-        ]
-    };
     public promptRequest = async (args: PromptRequestEventArgs) => {
         if (this.isFirstPrompt) {
             this.containerClass = 'bottom-footer';

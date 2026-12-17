@@ -66,26 +66,26 @@
                                 [minlength]="data.fieldData?.minLength || data.minLength"
                                 [maxlength]="data.fieldData?.maxLength || data.maxLength"
                                 [rows]="data.fieldData?.rows || data.rows || 3"
+                                [value]="data.value || ''"
                                 (change)="onTextareaChange($event, data, formObj)"
-                                (blur)="onTextareaChange($event, data, formObj)">
-                            </textarea>
+                                (blur)="onTextareaChange($event, data, formObj)"></textarea>
                         </ng-template>
                     </e-customwidgetsetting>
 
                     <!-- Checkbox template (by type) -->
                     <e-customwidgetsetting type="checkbox">
                         <ng-template #template let-data>
-                            <label style="font-size: 14px; font-weight: 500;"
+                            <label class="custom-checkbox"
                                 [for]="'form-renderer-control-' + (data.fieldData?.id || data.id)">
                                 <input
                                     type="checkbox"
-                                    style="margin-right: 10px; height: 15px; width: 15px;"
                                     [id]="'form-renderer-control-' + (data.fieldData?.id || data.id)"
                                     [name]="data.fieldData?.name || data.name"
+                                    [attr.data-field-id]="data.fieldData?.id || data.id"
                                     [checked]="data.value || false"
                                     (change)="onCheckboxChange($event, data, formObj)"
                                 />
-                                {{ data.fieldData?.label || data.label }}
+                                <span>{{ data.fieldData?.label || data.label }}</span>
                             </label>
                         </ng-template>
                     </e-customwidgetsetting>
@@ -170,6 +170,23 @@
     .fluent2 #form-renderer-control-message,
     .fluent2-dark #form-renderer-control-message,
     .fluent2-highcontrast #form-renderer-control-message { height: auto; }
+    .fluent2 #form-renderer-control-message:focus,
+    .fluent2-dark #form-renderer-control-message:focus,
+    .fluent2-highcontrast #form-renderer-control-message:focus {
+        border-bottom-width: calc(var(--e-border) * 0.125);
+    }
+    .custom-checkbox {
+        display: inline-flex;
+        gap: 8px;
+        line-height: 1.5;
+        font-weight: normal;
+    }
+    .custom-checkbox input[type="checkbox"] {
+        flex: 0 0 16px;
+        width: 16px;
+        height: 16px;
+        margin: 0;
+    }
     #form-renderer-control .form-group { margin-bottom: 0px; }
 </style>
 <!-- custom code end -->

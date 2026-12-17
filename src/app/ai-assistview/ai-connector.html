@@ -1,0 +1,39 @@
+<div class="control-section">
+    <div class="connector-aiassistview">
+        <ejs-aiassistview #connectorAIAssistView id="aiAssistView"
+            [bannerTemplate]="bannerTemplate"
+            [promptPlaceholder]="promptPlaceholder"
+            [promptSuggestions]="promptSuggestions"
+            [allowCustomConnectors]="allowCustomConnectors"
+            [connectors]="connectors"
+            [skills]="skills"
+            [mcpServers]="mcpServers"
+            [tools]="tools"
+            [conversationStorage]="conversationStorage"
+            (promptRequest)="onPromptRequest($event)"
+            (customConnectorAdd)="onCustomConnectorAdd($event)"
+            (stopRespondingClick)="stopRespondingClick()" [showConversationHistory]="true">
+            <ng-template #bannerTemplate>
+                <div class="banner-content">
+                    <div class="e-icons e-assistview-icon"></div>
+                    <h3>AI Assistance</h3>
+                    <p>Type @ for connectors or / for skills to get started.</p>
+                </div>
+            </ng-template>
+        </ejs-aiassistview>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates Skills and MCP connectors in the AI AssistView. Type <code>@</code> to mention a connector or <code>/</code> to apply a skill, and open the Skills & connectors view to enable connectors and set tool permissions.</p>
+</div>
+<div id="description">
+    <p>In this example, connectors are tool groups the assistant can use. They appear in the <code>@</code> menu and in the Skills & connectors view. Skills are instruction sets applied with <code>/</code>.</p>
+    <ul>
+        <li><code>connectors</code> lists local tool groups. The World clock connector runs <code>get_local_time</code> in the browser.</li>
+        <li><code>skills</code> lists instruction sets such as Explain simply and Code reviewer.</li>
+        <li><code>mcpServers</code> lists remote MCP servers. DeepWiki is a public documentation server and needs no sign-in.</li>
+        <li><code>allowCustomConnectors</code> lets users add their own remote MCP server from the Skills & connectors view.</li>
+        <li><code>customConnectorAdd</code> confirms a user-added MCP server. <code>promptRequest</code> sends the prompt to the AI service with the selected skill and connector context.</li>
+    </ul>
+</div>

@@ -1,0 +1,6 @@
+.property-section { display: flex; flex-direction: column; padding: 16px 12px; }
+.property-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+.property-row { align-items: center; display: flex; gap: 12px; margin-bottom: 14px; }
+.property-row label { flex: 0 0 130px; font-size: 14px; }
+.property-row input { flex: 1; min-width: 0; }
+.property-apply { align-self: flex-start; margin-top: 8px; }

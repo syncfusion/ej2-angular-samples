@@ -1,0 +1,41 @@
+<div id="action-description">
+    <p>This sample showcases the flat layout option of the Pivot Table, which renders the relational source data as a
+        raw grid. Each row and column field is displayed as a grid column, and each source record is displayed as a
+        grid row, making it easy to browse, sort, and analyze the underlying records.
+    </p>
+</div>
+<div id="description">
+    <p>The Pivot Table's flat layout displays the fields as plain grid columns instead of aggregating values at
+        row and column intersections. All other grid capabilities, such as sorting, filtering, resizing, reordering,
+        and exporting, are available, while the Compact layout remains the default layout for the
+        Syncfusion<sup>®</sup> Pivot Table.
+    </p>
+    <p>The <b>Flat Layout</b> can be enabled by injecting the <code>FlatLayoutService</code> and setting the
+        <code>layout</code> property to <b>Flat</b> within the <code>gridSettings</code>. Using the
+        <b>Flat Layout</b> toggle switch, the pivot table layout can be dynamically switched between Compact and Flat
+        layouts at runtime. The same change can be made from the <b>Layout</b> option in the toolbar, which also
+        lists the Tabular layout.</p>
+    <p><b>Note:</b> For summarized, cross-tab analysis of the data, the default layout (i.e., compact view) is
+        recommended.
+    </p><br />
+    <p>
+        More information on the Angular Pivot Table can be found in this <a target="_blank"
+            href="https://ej2.syncfusion.com/angular/documentation/pivotview/getting-started#adding-pivot-table-component">
+            documentation section</a>.
+    </p>
+</div>
+<div class="control-section">
+    <div class="switch-container">
+        <div class="flat-layout-switch">
+            <label id="layout-label" class="pivot-switch-label" for="layout-switch">Flat Layout</label>
+            <ejs-switch #layoutSwitch id="layout-switch" [checked]="true" (change)="onChange()"
+                cssClass="pivot-layout-switch"></ejs-switch>
+        </div>
+    </div>
+    <div>
+        <ejs-pivotview #pivotview id='PivotView' [dataSourceSettings]=dataSourceSettings showFieldList='true'
+            width='100%' height='450' [gridSettings]='gridSettings' [flatSettings]='flatSettings' allowExcelExport='true' allowPdfExport='true' showToolbar='true'
+            [toolbar]='toolbarOptions' (dataBound)='onDataBound()'>
+        </ejs-pivotview>
+    </div>
+</div>

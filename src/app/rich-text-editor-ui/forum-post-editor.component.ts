@@ -1,5 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
-import { RichTextEditorUIComponent, RichTextEditorUIModule, ToolbarSettingsModel } from '@syncfusion/ej2-angular-richtexteditor-ui';
+import { RichTextEditorUIComponent, RichTextEditorUIModule, ToolbarSettingsModel, basicExtension, imageExtension, checklistExtension, tableExtension, backgroundColorExtension, fontColorExtension } from '@syncfusion/ej2-angular-richtexteditor-ui';
 import { ListViewComponent, ListViewModule } from '@syncfusion/ej2-angular-lists';
 import { ButtonModule } from '@syncfusion/ej2-angular-buttons';
 import { SBDescriptionComponent } from '../common/dp.component';
@@ -41,8 +41,9 @@ export class ForumPostEditorComponent {
     public toolbarSettings: ToolbarSettingsModel = {
         items: [
             'Bold', 'Italic', 'Underline', '|',
-            'Formats', 'BulletFormatList', 'NumberFormatList', '|',
-            'Link', 'Undo', 'Redo'
+            'Formats',
+            'FontColor', 'BackgroundColor', '|', 'BulletFormatList', 'NumberFormatList', 'Checklist', '|',
+            'Link', 'Image', 'Table', 'Undo', 'Redo'
         ]
     };
 
@@ -108,4 +109,8 @@ export class ForumPostEditorComponent {
         this.editor.value = '';
         this.editor.refresh();
     }
+    /**
+     * Extensions loaded by the Rich Text Editor UI.
+     */
+    public extensions = [basicExtension, imageExtension, checklistExtension, tableExtension, backgroundColorExtension, fontColorExtension];
 }

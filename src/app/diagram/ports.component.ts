@@ -187,9 +187,10 @@ export class PortDiagramComponent {
       }
     }
   }
-
+  private diagramCreated: boolean = false;
   // Method triggered when diagram is created
   public diagramCreate(args: Object): void {
+    this.diagramCreated = true;
     this.diagram.select([this.diagram.nodes[0]]);
     this.diagram.fitToPage();
   }
@@ -218,7 +219,7 @@ export class PortDiagramComponent {
       } else if (propertyName === 'shape') {
         port.shape = propertyValue as PortShapes;
         if(port.shape === 'Custom') {
-          port.pathData= '';
+          port.pathData = '';
           port.pathData = 'M6.805,0L13.61,10.703L0,10.703z';
         }
       }
@@ -253,6 +254,11 @@ export class PortDiagramComponent {
   public portShapeDropOnChange(args: DropDownChangeEventArgs): void {
     this.applyPortStyle('shape', args.value);
   }
+  public load(): void {
+        if (this.diagramCreated) {
+            this.diagram.fitToPage();
+        }
+    }
 }
 export interface CustomPort extends PointPortModel {
   text: string;

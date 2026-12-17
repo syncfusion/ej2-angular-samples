@@ -2,18 +2,29 @@
     <div class="control-wrapper">
         <div class="sample-container">
             <div class="default-section">
-                <ejs-richtexteditor-ui id='editor' #editor [toolbarSettings]='tools' [slashCommandSettings]='slashCommandSettings'
+                <ejs-richtexteditor-ui id='editor' #editor [toolbarSettings]='tools' [slashCommandSettings]='slashCommandSettings' [imageSettings]='imageSettings'
                     (created)='onCreated()'
                     (destroyed)='onDestroyed()'
                     (focus)='onFocused($event)'
                     (blur)='onBlurred($event)'
-                    (actionBegin)='onActionBegin($event)'
-                    (actionComplete)='onActionComplete($event)'
                     (change)='onChange($event)'
+                    (beforeCommandExecute)='onBeforeCommandExecute($event)'
+                    (commandExecuted)='onCommandExecuted($event)'
+                    (beforeKeyAction)='onBeforeKeyAction($event)'
                     (beforeDialogOpen)='onBeforeDialogOpen($event)'
                     (beforeDialogClose)='onBeforeDialogClose($event)'
                     (beforeFileUpload)='onBeforeFileUpload($event)'
-                    (beforeFileDrop)='onBeforeFileDrop($event)'>
+                    (beforeFileDrop)='onBeforeFileDrop($event)'
+                    (fileSelected)='onFileSelected($event)'
+                    (fileUploading)='onFileUploading($event)'
+                    (fileUploadSuccess)='onFileUploadSuccess($event)'
+                    (fileUploadFailed)='onFileUploadFailed($event)'
+                    (resizeStart)='onResizeStart()'
+                    (resizing)='onResizing()'
+                    (resizeStop)='onResizeStop()'
+                    (beforePasteCleanup)='onBeforePasteCleanup()'
+                    (afterPasteCleanup)='onAfterPasteCleanup()'
+                    (fileRemoving)='onFileRemoving($event)' [extensions]='extensions'>
                 </ejs-richtexteditor-ui>
             </div>
         </div>
@@ -38,45 +49,43 @@
 </div>
 
 <div id="action-description">
-    <p>This sample demonstrates the events that trigger on every action of the Rich Text Editor. The event details are showcased in the event trace panel.</p>
+    <p>This sample demonstrates the events that trigger on every action of the Rich Text Editor UI. The event details are
+        showcased in the event trace panel.</p>
 </div>
 
 <div id="description">
-    <p>The Rich Text Editor triggers the events based on its actions.
+    <p>The Modern Rich Text Editor triggers the events based on its actions.
         The events can be used as an extension point to perform custom operations.</p>
     <ul>
-        <li><code>change</code> - Triggers when the editor gets blurred and changes are made to the content.</li>
-        <li><code>focus</code> - Triggers when the editor is in focus.</li>
-        <li><code>blur</code> - Triggers when focused out of the editor.</li>
-        <li><code>actionBegin</code> - Triggers before the execution of command.</li>
-        <li><code>actionComplete</code> - Triggers after the execution of command.</li>
-        <li><code>created</code> - Triggers when the control is created.</li>
-        <li><code>beforeDialogOpen</code> – Event triggers when the dialog is being opened..</li>
-        <li><code>dialogOpen</code> – Event triggers when a dialog is opened.</li>
-        <li><code>dialogClose</code> – Event triggers after the dialog has been closed.</li>
-        <li><code>beforeQuickToolbarOpen</code> – Event triggers when the quick toolbar is being opened.</li>
-        <li><code>quickToolbarOpen</code> – Event triggers when a quick toolbar is opened.</li>
-        <li><code>quickToolbarClose</code> – Event triggers after the quick toolbar has been closed.</li>
-        <li><code>imageSelected</code> – Event triggers when the image is selected or dragged into the insert image
-            dialog</li>
-        <li><code>imageUploading</code> – Event triggers when the selected image begins to upload in the insert image
-            dialog</li>
-        <li><code>imageUploadSuccess</code> – Event triggers when the image is successfully uploaded to the server side
-        </li>
-        <li><code>imageUploadFailed</code> – Event triggers when there is an error in the image upload</li>
-        <li><code>imageRemoving</code> – Event triggers when the selected image is cleared from the insert image dialog
-        </li>
-        <li><code>destroyed</code> – Triggers when the control is destroyed.</li>
-        <li><code>beforeSanitizeHtml</code> – Event triggers before sanitize the value. It's only applicable to
-            editorMode as `HTML`</li>
-        <li><code>resizing</code> – Triggers only when resizing the image</li>
-        <li><code>resizeStart</code> –Triggers only when start resize the image</li>
-        <li><code>resizeStop</code> – Triggers only when stop resize the image</li>
-        <li><code>selectionChanged</code> – Triggers only when the selection within the editor is modified.</li>
+        <li><code>created</code> - Triggers when the control is created. The event arguments are of type <code>CreatedEventArgs</code>.</li>
+        <li><code>destroyed</code> - Triggers when the control is destroyed. The event arguments are of type <code>DestroyedEventArgs</code>.</li>
+        <li><code>focus</code> - Triggers when the editor is in focus. The event arguments are of type <code>FocusEventArgs</code>.</li>
+        <li><code>blur</code> - Triggers when focused out of the editor. The event arguments are of type <code>BlurEventArgs</code>.</li>
+        <li><code>change</code> - Triggers when the content of the editor is changed. The event arguments are of type <code>ChangeEventArgs</code>.</li>
+        <li><code>beforeCommandExecute</code> - Triggers before every command runs. The event arguments are of type <code>BeforeCommandExecuteEventArgs</code>.</li>
+        <li><code>commandExecuted</code> - Triggers after every command that ran, with its status. The event arguments are of type <code>CommandExecutedEventArgs</code>.</li>
+        <li><code>beforeKeyAction</code> - Triggers before the editor handles Enter, Backspace or Delete. The event arguments are of type <code>BeforeKeyActionEventArgs</code>.</li>
+        <li><code>beforeDialogOpen</code> - Triggers before a built-in dialog is opened. The event arguments are of type <code>BeforeDialogOpenEventArgs</code>.</li>
+        <li><code>beforeDialogClose</code> - Triggers before a built-in dialog is closed. The event arguments are of type <code>BeforeDialogCloseEventArgs</code>.</li>
+        <li><code>beforeFileUpload</code> - Triggers before a file is uploaded. The event arguments are of type <code>BeforeFileUploadEventArgs</code>.</li>
+        <li><code>beforeFileDrop</code> - Triggers when a file is dropped into the editor. The event arguments are of type <code>BeforeFileDropEventArgs</code>.</li>
+        <li><code>fileSelected</code> - Triggers when a file is selected for upload. The event arguments are of type <code>FileSelectedEventArgs</code>.</li>
+        <li><code>fileUploading</code> - Triggers when the selected file begins to upload. The event arguments are of type <code>FileUploadingEventArgs</code>.</li>
+        <li><code>fileUploadSuccess</code> - Triggers when the file is successfully uploaded. The event arguments are of type <code>FileUploadSuccessEventArgs</code>.</li>
+        <li><code>fileUploadFailed</code> - Triggers when there is an error during the file upload. The event arguments are of type <code>FileUploadFailedEventArgs</code>.</li>
+        <li><code>fileRemoving</code> - Triggers when the selected file is removed. The event arguments are of type <code>FileRemovingEventArgs</code>.</li>
+        <li><code>slashCommandSettings.itemSelect</code> - Triggers when an item is selected from the Slash Command menu. The event arguments are of type <code>SlashCommandItemSelectArgs</code>.</li>
+        <li><code>toolbarSettings.itemClicked</code> - Triggers when a toolbar item is clicked. The event arguments are of type <code>ToolbarItemClickedEventArgs</code>.</li>
+        <li><code>resizeStart</code> - Triggers when the resize operation starts. The event arguments are of type <code>ResizeStartEventArgs</code>.</li>
+        <li><code>resizing</code> - Triggers continuously while the editor is being resized. The event arguments are of type <code>ResizingEventArgs</code>.</li>
+        <li><code>resizeStop</code> - Triggers when the resize operation is completed. The event arguments are of type <code>ResizeStopEventArgs</code>.</li>
+        <li><code>beforePasteCleanup</code> - Triggers before the pasted content is cleaned up. The event arguments are of type <code>BeforePasteCleanupEventArgs</code>.</li>
+        <li><code>afterPasteCleanup</code> - Triggers after the pasted content is cleaned up. The event arguments are of type <code>AfterPasteCleanupEventArgs</code>.</li>
     </ul>
-    <p><b>Injecting Module</b></p>
-    <p>The above features built as modules have to be included in your application. For example, to use image and link,
-        inject the specific module using
-        <code>RichTextEditor.Inject (Toolbar, Link, Image, HtmlEditor, QuickToolbar, Table, EmojiPicker, PasteCleanup, Audio ,Video, FormatPainter, FileManager)</code>.
+    <p><b>Enabling Extensions</b></p>
+    <p>The above features are provided as extensions and have to be included in your application. To use them,
+        add the required extensions to the <code>extensions</code> collection of the editor. For example, to use
+        image and link, use <code>standardExtension</code> or list the individual extensions using
+        <code>extensions: [imageExtension, linkExtension]</code>.
     </p>
 </div>

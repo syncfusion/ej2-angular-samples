@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { IDataOptions, IDataSet, PivotViewModule, FieldListService, ToolbarItems, PivotView, ToolbarService, ExcelExportService, PDFExportService } from '@syncfusion/ej2-angular-pivotview';
+import { IDataOptions, IDataSet, PivotViewModule, FieldListService, ToolbarItems, PivotView, ToolbarService, ExcelExportService, PDFExportService, HtmlExportService } from '@syncfusion/ej2-angular-pivotview';
 import { GridSettings } from '@syncfusion/ej2-pivotview/src/pivotview/model/gridsettings';
 import { Browser,enableRipple } from '@syncfusion/ej2-base';
 import { SBDescriptionComponent } from '../common/dp.component';
@@ -20,7 +20,7 @@ let data: IDataSet[] = require('./Pivot_Data.json');
     styleUrls: ['classic-layout.css'],
     templateUrl: 'classic-layout.html',
     standalone: true,
-    providers: [FieldListService, ToolbarService, ExcelExportService, PDFExportService],
+    providers: [FieldListService, ToolbarService, ExcelExportService, PDFExportService, HtmlExportService],
     imports: [PivotViewModule, SBActionDescriptionComponent, SBDescriptionComponent, SwitchModule]
 })
 

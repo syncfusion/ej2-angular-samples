@@ -121,22 +121,6 @@ function filterIgnoredViolations(results: any, ignoredFailures: any[]): void {
         .filter((rule: any) => rule.nodes.length);
 }
 
-function unhideDemoPanelForScan(demo: HTMLElement | null): () => void {
-    if (!(demo instanceof Element)) return () => undefined;
-    const panel = demo.closest('.e-item, [role="tabpanel"]') as HTMLElement | null;
-    if (!panel || getComputedStyle(panel).display !== 'none') return () => undefined;
-    const styleBackup = panel.getAttribute('style');
-    const ariaBackup = panel.getAttribute('aria-hidden');
-    panel.style.setProperty('display', 'block', 'important');
-    panel.style.setProperty('visibility', 'visible', 'important');
-    if (ariaBackup !== null) panel.removeAttribute('aria-hidden');
-    return function restore(): void {
-        if (styleBackup === null) panel.removeAttribute('style');
-        else panel.setAttribute('style', styleBackup);
-        if (ariaBackup !== null) panel.setAttribute('aria-hidden', ariaBackup);
-    };
-}
-
 /* -------------------------
  * Main entry
  * ------------------------- */
@@ -148,7 +132,7 @@ export async function runAxeReport(): Promise<void> {
 
         const target =
             document.querySelector('.sb-demo-section') || document;
-        const restore = unhideDemoPanelForScan(target as HTMLElement | null);
+
         const accessibilityConfig: any = loadSampleAccessibilityConfig();
         const results = await axe.run({
             include: [target],
@@ -161,7 +145,6 @@ export async function runAxeReport(): Promise<void> {
             }
         });
         filterIgnoredViolations(results, accessibilityConfig.ignore);
-        restore();
         const win = window.open('', '_blank');
         if (!win) {
             alert('Popup blocked');

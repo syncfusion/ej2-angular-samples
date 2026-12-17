@@ -5,7 +5,7 @@ import { SBActionDescriptionComponent } from '../common/adp.component';
 import { Button } from "@syncfusion/ej2-angular-buttons";
 import { TextArea } from "@syncfusion/ej2-angular-inputs";
 import { defaultPromptResponseData, defaultSuggestions } from './promptResponseData';
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 
 @Component({
     selector: 'control-content',
@@ -31,7 +31,19 @@ export class AIAssistCustomViewsComponent{
 
     public suggestions: string[] = defaultSuggestions;
 
-    public viewTemplate: string = '<div class="view-container"><h5>Custom view content</h5></div>';
+    private generating: boolean = false;
+    private isCreated: boolean = false;
+
+    public customViewContent = (): string => {
+        return `<div class="view-container"><h5>Custom view content</h5></div>`;
+    };
+
+    private selectTab(index: number): void {
+        if (this.viewsAIAssistView.activeView !== index) {
+            this.viewsAIAssistView.activeView = index;
+            this.viewsAIAssistView.dataBind();
+        }
+    }
 
     public promptViewContent = () => {
         var suggestionsElem = '';
@@ -42,7 +54,7 @@ export class AIAssistCustomViewsComponent{
                    <textarea id="promptTextarea"></textarea>
                    <button id="generateBtn"></button>
                    <ul class="suggestions">${suggestionsElem}</ul>
-                </div>`;
+                   </div>`;
     };
 
     public responseViewContent = () => {
@@ -50,10 +62,14 @@ export class AIAssistCustomViewsComponent{
             <div class="responseItemContent default-response e-card">
             <span class="e-icons e-circle-info"></span>
             No prompt provided. Please enter a prompt and click 'Generate Prompt' to see the response.</div>
-        </div>`;
+            </div>`;
     };
 
     public onCreate = () => {
+        if (this.isCreated) {
+            return;
+        }
+        this.isCreated = true;
         var textareaObj: TextArea = new TextArea({
             placeholder: "Enter your prompt...",
             rows: 5,
@@ -68,27 +84,30 @@ export class AIAssistCustomViewsComponent{
         generateBtn.appendTo('#generateBtn');
         generateBtn.element.addEventListener('click',() => {
             var promptValue = textareaObj.value;
-            if (promptValue) {
+            if (promptValue && !this.generating) {
+                this.generating = true;
                 textareaObj.value = '';
                 generateBtn.disabled = true;
-                this.viewsAIAssistView.activeView = 1;
-                this.viewsAIAssistView.dataBind();   
                 this.updateResponseView(promptValue);
+                this.selectTab(2);
             }
         });
 
-        this.viewsAIAssistView.element.querySelector('.view-container .suggestions').addEventListener('click',(e) => {
-            if ((e.target as any).classList.contains('suggestion-item')) {
-                textareaObj.value = (e.target as any).textContent;
-                generateBtn.disabled = false;
-            }
-        });
+        const suggestionsList = this.viewsAIAssistView.element.querySelector('.view-container .suggestions');
+        if (suggestionsList) {
+            suggestionsList.addEventListener('click',(e) => {
+                if ((e.target as any).classList.contains('suggestion-item')) {
+                    textareaObj.value = (e.target as any).textContent;
+                    generateBtn.disabled = false;
+                }
+            });
+        }
     };
 
     private abortController?: AbortController;
 
     public updateResponseView = async (prompt: string) => {
-        var responseView = this.viewsAIAssistView.element.querySelector('.view-container');
+        var responseView = this.viewsAIAssistView.element.querySelector('.response-view');
         var separatorElem = '<hr style="height: 1px;margin: 0;">';
         var responseItemElem = `<div class="responseItemContent e-card">
                                     <div class="response-header"><b>Prompt:</b> ${prompt}</div>${separatorElem}
@@ -111,7 +130,16 @@ export class AIAssistCustomViewsComponent{
             this.abortController = new AbortController();
             var foundPrompt = this.prompts.find((promptObj) => promptObj.prompt === prompt);
             var args = { prompt: prompt };
-            var response = foundPrompt ? foundPrompt.response : await getAIResponse(args as any, this.abortController);
+            var response: any = foundPrompt ? foundPrompt.response : null;
+            if (!foundPrompt) {
+                var result: any = await getOpenAIModelAssistview(args as any, this.abortController);
+                this.generating = false;
+                if (!result) {
+                    return;
+                }
+                response = result.response;
+            }
+            this.generating = false;
             responseView.children[0].querySelector('.content').innerHTML = response as string;
             var copyBtn = responseView.children[0].querySelector('#copyBtn');
             copyBtn.classList.remove('e-skeleton', 'e-shimmer-wave');

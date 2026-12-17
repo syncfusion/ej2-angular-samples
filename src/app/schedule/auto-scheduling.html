@@ -14,7 +14,6 @@
                         [group]="group"
                         [allowOverlap]="false"
                         [allowResizing]="false"
-                        eventDragArea='.control-wrapper'
                         [eventSettings]="eventSettings"
                         [resourceHeaderTemplate]="resourceTemplate"
                         cssClass='grid-auto-scheduling'
@@ -89,7 +88,7 @@
                         [editSettings]="editOptions"
                         [rowDropSettings]="{ targetID: 'Schedule' }">
                         <e-columns>
-                            <e-column field="Task" headerText="Task" width="170">
+                            <e-column field="Task" headerText="Task" width="200">
                                 <ng-template #template let-data>
                                     <div class="task-template">
                                         <div class="task-name">
@@ -101,7 +100,7 @@
                                     </div>
                                 </ng-template>
                             </e-column>
-                            <e-column field='Duration' headerText='Duration' width=80></e-column>
+                            <e-column field='Duration' headerText='Duration' width=110></e-column>
                         </e-columns>
                     </ejs-grid>
                 </div>
@@ -174,7 +173,7 @@
         </div>
 
         <div class="resource-header-workload">
-            {{ getResourceWorkloadForDate(data.resourceData.id, selectedDate) }}/8h
+            {{ getResourceWorkloadForDate(data.resourceData.id, scheduleObj?.selectedDate) }}/8h
         </div>
 
     </div>

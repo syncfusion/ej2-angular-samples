@@ -1,0 +1,59 @@
+<div class="control-section">
+  <div class="content-wrapper">
+    <div style="padding: 0 0 10px 0">
+      <ejs-checkbox id="collapsed-only" label="Collapsed Only" [checked]="false"
+        (change)="onCollapsedOnlyChange($event)"></ejs-checkbox>
+    </div>
+    <ejs-schedule #scheduleObj id="schedule" cssClass='group-summary-schedule' width='100%' height='650px'
+      [selectedDate]="selectedDate" [currentView]="currentView" [firstDayOfWeek]="firstDayOfWeek" startHour='08:00'
+      endHour='18:00' [timeScale]="timeScale" [allowDragAndDrop]="true" [allowResizing]="true"
+      [rowAutoHeight]="false" [showQuickInfo]="false" [group]="group" [views]="views"
+      [eventSettings]="eventSettings" (popupOpen)="onPopupOpen($event)" (eventRendered)="onEventRendered($event)">
+      <e-resources>
+        <e-resource field='DepartmentId' title='Department' name='Departments' [allowMultiple]='false'
+          [dataSource]='departments' textField='text' idField='id' colorField='color' expandedField='expanded'>
+        </e-resource>
+        <e-resource field='DoctorId' title='Doctor' name='Doctors' [allowMultiple]='false'
+          [dataSource]='doctors' textField='text' idField='id' groupIDField='departmentId' colorField='color'>
+        </e-resource>
+      </e-resources>
+    </ejs-schedule>
+  </div>
+</div>
+
+<div id="action-description">
+  <p>
+    This sample demonstrates the group summary feature of the Scheduler in the Timeline views. Summary cells show the
+    number of appointments for each department in each time period. Select the <b>Collapsed Only</b> check box to show
+    the summary only for collapsed departments, or clear it to show the summary for all departments. Hover over a
+    summary cell to view the department, start time, and appointment count for each doctor.
+  </p>
+</div>
+
+<div id="description">
+  <p>
+    The <code>Summary</code> module is injected, and the group summary is configured with the
+    <code>groupSummary</code> option. The <code>resources</code> option of
+    <code>groupSummary</code> sets the resource level to summarize, which is <code>Departments</code> in this
+    sample. The <code>cellUnit</code> option sets the period of each summary cell: <code>Hour</code> in the
+    Timeline Day and Timeline Week views, and <code>Week</code> in the Timeline Month view.
+  </p>
+  <p>
+    The summary content is defined with the <code>template</code> option. The template receives the resource, time
+    range, and appointments of the summary cell, and displays the total number of appointments for the department
+    in that period.
+  </p>
+  <p>
+    The template renders only when the <code>mode</code> argument is <code>Refresh</code>. The
+    <code>isCollapsed</code> argument is used to show the summary either for all departments or only for collapsed
+    departments. When the <code>Collapsed Only</code> check box changes, the <code>refreshSummary</code> method is
+    called to update the summary cells immediately.
+  </p>
+  <p>
+    A tooltip is attached to each summary cell. When the tooltip is rendered, it displays the department name, summary
+    start time, and the appointment count for each doctor in that department.
+  </p>
+  <p>
+    Looking for the full Angular Scheduler component overview, features, pricing, and documentation? Visit our <a target="_blank" href="https://www.syncfusion.com/scheduler-sdk/angular-scheduler">Angular Scheduler</a> component page.
+  </p>
+</div>

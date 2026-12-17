@@ -559,9 +559,9 @@ export const doctorsAppointment: any = {
       "name": "mobileNumber",
       "type": "string",
       "label": "Mobile Number",
-      "textboxType": "tel",
+      "textboxType": "number",
       "required": true,
-      "widget": "textbox",
+      "widget": "inputMask",
       "size": "Bigger",
       "labelPosition": "top"
     },
@@ -588,7 +588,9 @@ export const doctorsAppointment: any = {
         "Dr. Sarah Wilson",
         "Dr. Michael Brown",
         "Dr. David Lee",
-        "Dr. Lisa Thomas"
+        "Dr. Lisa Thomas",
+        "Dr. Robert Taylor",
+        "Dr. James Walker"
       ],
       "widget": "dropdown",
       "conditions": {
@@ -1057,4 +1059,363 @@ export const contactForm: Schema = {
     "settings": {
         "name": "Contact Us"
     }
+};
+
+export const pagingSchema: Schema = {
+  "version": "0.1.0",
+  "properties": {
+    "equipmentSetup": {
+      "id": "equipmentSetup",
+      "name": "equipmentSetup",
+      "type": "matrix",
+      "label": "Equipment Setup",
+      "required": true,
+      "widget": "matrix",
+      "inputType": "radio",
+      "tooltip": "Select the status that best describes each equipment item.",
+      "matrixRows": [
+        {
+          "name": "laptop",
+          "label": "Laptop"
+        },
+        {
+          "name": "monitor",
+          "label": "External monitor"
+        },
+        {
+          "name": "headset",
+          "label": "Headset"
+        },
+        {
+          "name": "ergonomicEquipment",
+          "label": "Ergonomic equipment"
+        }
+      ],
+      "matrixOptions": [
+        "Not needed",
+        "Requested",
+        "Received"
+      ],
+      "size": "Bigger"
+    },
+    "html": {
+      "id": "staticHtml_1795522433826_859",
+      "name": "staticHtml_466",
+      "type": "string",
+      "label": "HTML",
+      "defaultValue": "<p><br><br></p>",
+      "widget": "staticHtml",
+      "size": "Bigger"
+    },
+    "accountAndBuildingAccess": {
+      "id": "accountAccess",
+      "name": "accountAccess",
+      "type": "matrix",
+      "label": "Account and Building Access",
+      "required": true,
+      "widget": "matrix",
+      "inputType": "radio",
+      "tooltip": "Select the setup status for each account or access item.",
+      "matrixRows": [
+        {
+          "name": "email",
+          "label": "Company email"
+        },
+        {
+          "name": "hrPortal",
+          "label": "HR portal"
+        },
+        {
+          "name": "projectTools",
+          "label": "Project tools"
+        },
+        {
+          "name": "buildingBadge",
+          "label": "Building access badge"
+        }
+      ],
+      "matrixOptions": [
+        "Not started",
+        "In progress",
+        "Ready"
+      ],
+      "size": "Bigger"
+    },
+    "html_522": {
+      "id": "staticHtml_1795522490287_522",
+      "name": "staticHtml_366",
+      "type": "string",
+      "label": "HTML",
+      "defaultValue": "<p><br><br></p>",
+      "widget": "staticHtml",
+      "size": "Bigger"
+    },
+    "roleReadiness": {
+      "id": "roleConfidence",
+      "name": "roleConfidence",
+      "type": "matrix",
+      "label": "Role Readiness",
+      "required": true,
+      "widget": "matrix",
+      "inputType": "radio",
+      "tooltip": "Rate your current familiarity with each role-related area.",
+      "matrixRows": [
+        {
+          "name": "roleResponsibilities",
+          "label": "My role and responsibilities"
+        },
+        {
+          "name": "companyPolicies",
+          "label": "Company policies"
+        },
+        {
+          "name": "securityPractices",
+          "label": "Security practices"
+        },
+        {
+          "name": "roleSoftware",
+          "label": "Software used in my role"
+        }
+      ],
+      "matrixOptions": [
+        "Need an introduction",
+        "Somewhat familiar",
+        "Confident",
+        "Can help others"
+      ],
+      "size": "Bigger"
+    },
+    "html_274": {
+      "id": "staticHtml_1795522496929_274",
+      "name": "staticHtml_234",
+      "type": "string",
+      "label": "HTML",
+      "defaultValue": "<p><br><br></p>",
+      "widget": "staticHtml",
+      "size": "Bigger"
+    },
+    "trainingProgress": {
+      "id": "trainingProgress",
+      "name": "trainingProgress",
+      "type": "matrix",
+      "label": "Training Progress",
+      "required": true,
+      "widget": "matrix",
+      "inputType": "radio",
+      "tooltip": "Select the current completion status for each training item.",
+      "matrixRows": [
+        {
+          "name": "orientation",
+          "label": "Company orientation"
+        },
+        {
+          "name": "dataPrivacy",
+          "label": "Data privacy training"
+        },
+        {
+          "name": "securityTraining",
+          "label": "Security training"
+        },
+        {
+          "name": "roleTraining",
+          "label": "Role-specific training"
+        }
+      ],
+      "matrixOptions": [
+        "Not assigned",
+        "Not started",
+        "In progress",
+        "Completed"
+      ],
+      "size": "Bigger"
+    },
+    "html_66": {
+      "id": "staticHtml_1795522504307_66",
+      "name": "staticHtml_571",
+      "type": "string",
+      "label": "HTML",
+      "defaultValue": "<p><br><br></p>",
+      "widget": "staticHtml",
+      "size": "Bigger"
+    },
+    "preferredSupport": {
+      "id": "supportPreferences",
+      "name": "supportPreferences",
+      "type": "matrix",
+      "label": "Preferred Support",
+      "required": true,
+      "widget": "matrix",
+      "inputType": "radio",
+      "tooltip": "Choose how helpful each type of support would be to you.",
+      "matrixRows": [
+        {
+          "name": "weeklyCheckIns",
+          "label": "Weekly manager check-ins"
+        },
+        {
+          "name": "teamBuddy",
+          "label": "A teammate or onboarding buddy"
+        },
+        {
+          "name": "writtenGuides",
+          "label": "Written guides and procedures"
+        },
+        {
+          "name": "earlyFeedback",
+          "label": "Frequent feedback on early work"
+        }
+      ],
+      "matrixOptions": [
+        "Not useful",
+        "Somewhat helpful",
+        "Very helpful"
+      ],
+      "size": "Bigger"
+    },
+    "html_700": {
+      "id": "staticHtml_1795522509769_700",
+      "name": "staticHtml_149",
+      "type": "string",
+      "label": "HTML",
+      "defaultValue": "<p><br><br></p>",
+      "widget": "staticHtml",
+      "size": "Bigger"
+    },
+    "firstmonthMilestones": {
+      "id": "firstMonthMilestones",
+      "name": "firstMonthMilestones",
+      "type": "matrix",
+      "label": "First-Month Milestones",
+      "required": true,
+      "widget": "matrix",
+      "inputType": "radio",
+      "tooltip": "Select the current progress status for each onboarding milestone.",
+      "matrixRows": [
+        {
+          "name": "meetTeam",
+          "label": "Meet key teammates"
+        },
+        {
+          "name": "learnTools",
+          "label": "Learn the main role-specific tools"
+        },
+        {
+          "name": "completeFirstTask",
+          "label": "Complete a first work assignment"
+        },
+        {
+          "name": "reviewGoals",
+          "label": "Review goals with my manager"
+        }
+      ],
+      "matrixOptions": [
+        "Not started",
+        "In progress",
+        "Completed"
+      ],
+      "size": "Bigger"
+    },
+    "html_121": {
+      "id": "staticHtml_1795522515470_121",
+      "name": "staticHtml_832",
+      "type": "string",
+      "label": "HTML",
+      "defaultValue": "<p><br><br></p>",
+      "widget": "staticHtml",
+      "size": "Bigger"
+    }
+  },
+  "layout": [
+    {
+      "type": "page",
+      "id": "page_workspace",
+      "name": "workspace",
+      "label": "Page",
+      "pageTitle": "Workspace Setup",
+      "pageSubtitle": "Track your equipment requests and access setup.",
+      "position": "SpaceBetween",
+      "children": [
+        {
+          "type": "field",
+          "propertyId": "equipmentSetup"
+        },
+        {
+          "type": "field",
+          "propertyId": "html"
+        },
+        {
+          "type": "field",
+          "propertyId": "accountAndBuildingAccess"
+        },
+        {
+          "type": "field",
+          "propertyId": "html_522"
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "id": "page_training",
+      "name": "training",
+      "label": "Page",
+      "pageTitle": "Training and Readiness",
+      "pageSubtitle": "Share your confidence and track required training.",
+      "position": "SpaceBetween",
+      "children": [
+        {
+          "type": "field",
+          "propertyId": "roleReadiness"
+        },
+        {
+          "type": "field",
+          "propertyId": "html_274"
+        },
+        {
+          "type": "field",
+          "propertyId": "trainingProgress"
+        },
+        {
+          "type": "field",
+          "propertyId": "html_66"
+        }
+      ]
+    },
+    {
+      "type": "page",
+      "id": "page_firstMonth",
+      "name": "firstMonth",
+      "label": "Page",
+      "pageTitle": "First-Month Plan",
+      "pageSubtitle": "Choose useful support and track your initial milestones.",
+      "position": "SpaceBetween",
+      "children": [
+        {
+          "type": "field",
+          "propertyId": "preferredSupport"
+        },
+        {
+          "type": "field",
+          "propertyId": "html_700"
+        },
+        {
+          "type": "field",
+          "propertyId": "firstmonthMilestones"
+        },
+        {
+          "type": "field",
+          "propertyId": "html_121"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "name": "New Employee Onboarding",
+    "validationMode": "description",
+    "formType": "wizard",
+    "showProgressbar": true,
+    "showThankYouPage": true,
+    "showRestartButton": true,
+    "width": "100%",
+    "size": "Bigger"
+  }
 };

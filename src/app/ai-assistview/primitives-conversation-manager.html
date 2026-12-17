@@ -1,0 +1,30 @@
+<div class="col-lg-12 control-section">
+    <div class="primitive-conversation-manager">
+        <div class="demo-shell" id="shell">
+            <div id="history" #history></div>
+            <div class="e-main-content">
+                <div class="demo-bar">
+                    <button type="button" class="e-btn" id="open" aria-controls="history" (click)="openPanel()">Chats</button>
+                    <strong id="title">{{ title }}</strong>
+                </div>
+                <div class="demo-chat" id="chat" aria-live="polite">
+                    <span *ngIf="!lines">Select a conversation.</span>
+                    <ng-container *ngIf="lines">
+                        <ng-container *ngFor="let b of blocks">
+                            <h5 *ngIf="b.type === 'h'">{{ b.text }}</h5>
+                            <p *ngIf="b.type === 'p'">{{ b.text }}</p>
+                            <ul *ngIf="b.type === 'ul'"><li *ngFor="let i of b.items">{{ i }}</li></ul>
+                        </ng-container>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates the Conversation Manager primitive, a chat history sidebar with search, pin, archive, delete, branch, import and export.</p>
+</div>
+<div id="description">
+    <p>In this example, the <code>ConversationManagerPrimitive</code> is a Sidebar that is docked on wide screens and opens over the content on narrow ones. The application owns the data: an in-memory store applies every <code>select</code>, <code>rename</code>, <code>pin</code>, <code>archive</code>, <code>restore</code>, <code>delete</code> (with undo), <code>branch</code>, <code>search</code>, <code>import</code> and <code>export</code> that the control reports. Use the Chats button to open the panel on a small screen.</p>
+</div>

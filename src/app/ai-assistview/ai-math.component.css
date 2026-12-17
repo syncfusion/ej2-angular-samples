@@ -1,0 +1,15 @@
+.math-aiassistview {
+    height: 620px;
+    width: 70vw;
+    margin: 0 auto;
+}
+
+.math-aiassistview .banner-content .e-calculation:before {
+    font-size: 35px;
+}
+
+@media only screen and (max-width: 750px) {
+    .math-aiassistview {
+        width: 100%;
+    }
+}

@@ -9,7 +9,6 @@ import {
     Inject,
     Input,
     OnDestroy,
-    TemplateRef,
     ViewChild,
     ViewEncapsulation
 } from '@angular/core';
@@ -125,6 +124,8 @@ interface HistorySession {
     updatedAt: Date;
     messages: HistoryMessage[];
 }
+
+const TOOL_PAYLOADS: Record<string, any> = {};
 
 const CHART_PROVIDERS: any[] = [
     CategoryService, DateTimeService, DateTimeCategoryService, LogarithmicService, LineSeriesService, ColumnSeriesService,
@@ -319,6 +320,7 @@ export class GeneratedChartPreviewComponent implements AfterViewInit, OnDestroy 
             });
         });
     }
+
     private observeTheme(): void {
         this.themeObserver = new MutationObserver((): void => {
             const theme: string = this.getCurrentChartTheme();
@@ -365,12 +367,14 @@ export class GeneratedChartPreviewComponent implements AfterViewInit, OnDestroy 
 })
 export class GeneratedCodeViewComponent {
     @Input() public config: CodeToolConfig = {};
+
     public copyCode(view: CodeToolView): void {
         if (view.code && navigator.clipboard) {
             void navigator.clipboard.writeText(view.code);
         }
     }
 }
+
 @Component({
     selector: 'app-change-summary-view',
     standalone: true,
@@ -399,9 +403,13 @@ export class ChangeSummaryViewComponent {
 })
 export class GenerateChartComponent implements AfterViewInit, OnDestroy {
     @ViewChild('aiAssistViewComponent') public aiAssistViewComponent!: AIAssistViewComponent;
-    @ViewChild('chartToolTemplate') public chartToolTemplate!: TemplateRef<unknown>;
-    @ViewChild('codeToolTemplate') public codeToolTemplate!: TemplateRef<unknown>;
-    @ViewChild('changeSummaryTemplate') public changeSummaryTemplate!: TemplateRef<unknown>;
+    private toolObserver: MutationObserver | null = null;
+
+    public uiTemplates: Record<string, string> = {
+        'chart-tool': '<div class="chart-tool-host" data-ui-type="chart-tool" data-ui-id="${data.toolId}"></div>',
+        'code-tool': '<div class="code-tool-host" data-ui-type="code-tool" data-ui-id="${data.toolId}"></div>',
+        'change-summary-tool': '<div class="change-summary-tool-host" data-ui-type="change-summary-tool" data-ui-id="${data.toolId}"></div>'
+    };
 
     public histories: HistorySession[] = [];
     public currentHistoryId: string | null = null;
@@ -442,12 +450,14 @@ export class GenerateChartComponent implements AfterViewInit, OnDestroy {
     }
 
     public ngAfterViewInit(): void {
-        this.registerTools();
+        this.watchToolHosts((this.aiAssistViewComponent as any).element as HTMLElement);
     }
 
     public ngOnDestroy(): void {
         this.requestSequence += 1;
         this.abortController?.abort();
+        this.toolObserver?.disconnect();
+        this.toolObserver = null;
         this.destroyToolComponents();
     }
 
@@ -460,7 +470,7 @@ export class GenerateChartComponent implements AfterViewInit, OnDestroy {
         try {
             const payload: ChartResponse = await fetchChartConfig(prompt, this.latestChartConfig, this.abortController.signal);
             if (requestId !== this.requestSequence) return;
-            this.addPromptResponse(payload);
+            this.writeResponseBlocks(args.responseWriter, this.buildResponseBlocks(payload));
             if (payload.CHART && payload.ChartConfig) {
                 this.latestChartConfig = this.clone(payload.ChartConfig);
                 this.appendHistoryMessage(prompt, payload);
@@ -468,7 +478,10 @@ export class GenerateChartComponent implements AfterViewInit, OnDestroy {
         } catch (error) {
             if (this.abortController.signal.aborted || requestId !== this.requestSequence) return;
             console.error('Unable to process the chart prompt:', error);
-            this.addTextResponse(`AI service error: ${error instanceof Error ? error.message : 'Unknown error'}`);
+            this.writeResponseBlocks(args.responseWriter, [{
+                blockType: 'text',
+                content: `AI service error: ${error instanceof Error ? error.message : 'Unknown error'}`
+            }]);
         }
     };
 
@@ -489,7 +502,7 @@ export class GenerateChartComponent implements AfterViewInit, OnDestroy {
         if (this.aiAssistViewComponent) {
             this.aiAssistViewComponent.prompts = session.messages.map((message: HistoryMessage) => ({
                 prompt: message.prompt,
-                blocks: this.buildResponseBlocks(message.payload)
+                response: this.getResponseText(this.buildResponseBlocks(message.payload))
             }));
         }
     }
@@ -522,55 +535,65 @@ export class GenerateChartComponent implements AfterViewInit, OnDestroy {
             args?.props || args?.ChartConfig || args?.chartConfig || args?.config || args;
         return this.sanitizeChartConfig(source);
     }
+
     private getCodeToolConfig(args: any): CodeToolConfig {
         return (args?.config?.props || args?.config || args?.props?.props || args?.props || args || {}) as CodeToolConfig;
     }
+
     private getChangeSummaryConfig(args: any): ChangeSummaryConfig {
         return (args?.config?.props || args?.config || args?.props?.props || args?.props || args || {}) as ChangeSummaryConfig;
     }
-    private registerTools(): void {
-        if (!this.aiAssistViewComponent) return;
-        (this.aiAssistViewComponent as any).registerToolUI({
-            toolName: 'code-tool',
-            template: this.codeToolTemplate as any,
-            handler: (container: HTMLElement, args: any): void => {
-                const config: CodeToolConfig = this.getCodeToolConfig(args);
-                this.mountComponent(container, GeneratedCodeViewComponent, { config }, '.code-tool-host');
-            }
+
+    private writeResponseBlocks(writer: any, blocks: any[]): void {
+        const text: string = this.getResponseText(blocks);
+        writer.addPromptResponse(text, false);
+        blocks.filter((block: any) => block.blockType === 'tool').forEach((block: any) => {
+            const toolId: string = this.createId('tool');
+            TOOL_PAYLOADS[toolId] = this.clone(block.props);
+            writer.showUi({ type: block.toolName, data: { toolId } }, false);
         });
-        (this.aiAssistViewComponent as any).registerToolUI({
-            toolName: 'chart-tool',
-            template: this.chartToolTemplate as any,
-            handler: (container: HTMLElement, args: any): void => {
-                const config: ChartConfig | null = this.getChartToolConfig(args);
-                if (!config) {
-                    this.getToolHost(container, '.chart-tool-host').innerHTML =
-                        '<div class="tool-error">Unable to render the chart configuration.</div>';
-                    return;
-                }
-                this.mountComponent(container, GeneratedChartPreviewComponent, { config }, '.chart-tool-host');
-            }
-        });
-        (this.aiAssistViewComponent as any).registerToolUI({
-            toolName: 'change-summary-tool',
-            template: this.changeSummaryTemplate as any,
-            handler: (container: HTMLElement, args: any): void => {
-                const config: ChangeSummaryConfig = this.getChangeSummaryConfig(args);
-                this.mountComponent(container, ChangeSummaryViewComponent,
-                    { changes: Array.isArray(config.changes) ? config.changes : [] }, '.change-summary-tool-host');
+        writer.addPromptResponse(text, true);
+    }
+
+    private getResponseText(blocks: any[]): string {
+        return blocks.filter((block: any) => block.blockType === 'text').map((block: any) => block.content).join('\n\n');
+    }
+
+    private watchToolHosts(root: HTMLElement): void {
+        this.toolObserver?.disconnect();
+        this.toolObserver = new MutationObserver((): void => this.mountPendingTools(root));
+        this.toolObserver.observe(root, { childList: true, subtree: true });
+        this.mountPendingTools(root);
+    }
+
+    private mountPendingTools(root: HTMLElement): void {
+        root.querySelectorAll<HTMLElement>('[data-ui-type]:not([data-mounted])').forEach((host: HTMLElement): void => {
+            const payload: any = TOOL_PAYLOADS[host.getAttribute('data-ui-id') || ''];
+            if (!payload) return;
+            host.setAttribute('data-mounted', 'true');
+            const type: string | null = host.getAttribute('data-ui-type');
+            if (type === 'chart-tool') {
+                this.mountChartTool(host, payload);
+            } else if (type === 'code-tool') {
+                this.mountComponent(host, GeneratedCodeViewComponent, { config: this.getCodeToolConfig(payload) });
+            } else if (type === 'change-summary-tool') {
+                const config: ChangeSummaryConfig = this.getChangeSummaryConfig(payload);
+                this.mountComponent(host, ChangeSummaryViewComponent,
+                    { changes: Array.isArray(config.changes) ? config.changes : [] });
             }
         });
     }
-    private getToolHost(container: HTMLElement, selector: string): HTMLElement {
-        return container.matches(selector) ? container : container.querySelector(selector) as HTMLElement || container;
+
+    private mountChartTool(host: HTMLElement, payload: any): void {
+        const config: ChartConfig | null = this.getChartToolConfig(payload);
+        if (!config) {
+            host.innerHTML = '<div class="tool-error">Unable to render the chart configuration.</div>';
+            return;
+        }
+        this.mountComponent(host, GeneratedChartPreviewComponent, { config });
     }
-    private mountComponent<T>(container: HTMLElement, component: any, inputs: Record<string, unknown>,
-                               hostSelector: string): ComponentRef<T> {
-        const toolHost: HTMLElement = this.getToolHost(container, hostSelector);
-        toolHost.innerHTML = '';
-        const host: HTMLElement = document.createElement('div');
-        host.className = 'dynamic-tool-component-host';
-        toolHost.appendChild(host);
+
+    private mountComponent<T>(host: HTMLElement, component: any, inputs: Record<string, unknown>): ComponentRef<T> {
         const ref: ComponentRef<T> = createComponent(component, {
             hostElement: host,
             environmentInjector: this.environmentInjector
@@ -581,40 +604,7 @@ export class GenerateChartComponent implements AfterViewInit, OnDestroy {
         this.componentRefs.push(ref as ComponentRef<unknown>);
         return ref;
     }
-    private addPromptResponse(payload: ChartResponse): void {
-        this.aiAssistViewComponent?.addPromptResponse({ blocks: this.buildResponseBlocks(payload) } as any);
-    }
 
-    private addTextResponse(text: string): void {
-        this.aiAssistViewComponent?.addPromptResponse({ blocks: [{ blockType: 'text', content: text }] } as any);
-    }
-
-    private buildResponseBlocks(payload: ChartResponse): any[] {
-        if (!payload.CHART || !payload.ChartConfig) {
-            return [{ blockType: 'text', content: payload.Text || 'No valid chart configuration was returned.' }];
-        }
-        const blocks: any[] = [
-            { blockType: 'text', content: payload.Text || 'The chart is ready.' }
-        ];
-        const views: CodeToolView[] = [];
-        if (payload.ChangedCode) {
-            views.push({ id: 'changes', title: 'Code changes', description: 'Updated Angular sections.',
-                language: 'typescript', code: payload.ChangedCode });
-        }
-        if (payload.ShowCode && payload.Code) {
-            views.push({ id: 'complete', title: payload.CodeTitle || 'Complete Angular TypeScript code',
-                description: payload.CodeDescription || 'Complete standalone Angular chart.', language: 'typescript', code: payload.Code });
-        }
-        if (views.length) {
-            blocks.push({ blockType: 'tool', toolName: 'code-tool',
-                props: { activeView: payload.ChangedCode ? 'changes' : 'complete', views } });
-        }
-        blocks.push({ blockType: 'tool', toolName: 'chart-tool', props: { ChartConfig: payload.ChartConfig } });
-        if (payload.ChangeSummary?.length) {
-            blocks.push({ blockType: 'tool', toolName: 'change-summary-tool', props: { changes: payload.ChangeSummary } });
-        }
-        return blocks;
-    }
     private sanitizeChartConfig(config: any): any {
         if (!config?.series?.length) return null;
         const cloned: any = this.clone(config);
@@ -650,6 +640,33 @@ export class GenerateChartComponent implements AfterViewInit, OnDestroy {
     private getSeriesFill(index: number, palettes?: string[]): string {
         const palette: string[] = palettes?.length ? palettes : ['#1089E9', '#08CDAA', '#F58400', '#9656FF', '#F9C200', '#F954A3'];
         return palette[index % palette.length];
+    }
+
+    private buildResponseBlocks(payload: ChartResponse): any[] {
+        if (!payload.CHART || !payload.ChartConfig) {
+            return [{ blockType: 'text', content: payload.Text || 'No valid chart configuration was returned.' }];
+        }
+        const blocks: any[] = [
+            { blockType: 'text', content: payload.Text || 'The chart is ready.' }
+        ];
+        const views: CodeToolView[] = [];
+        if (payload.ChangedCode) {
+            views.push({ id: 'changes', title: 'Code changes', description: 'Updated Angular sections.',
+                language: 'typescript', code: payload.ChangedCode });
+        }
+        if (payload.ShowCode && payload.Code) {
+            views.push({ id: 'complete', title: payload.CodeTitle || 'Complete Angular TypeScript code',
+                description: payload.CodeDescription || 'Complete standalone Angular chart.', language: 'typescript', code: payload.Code });
+        }
+        if (views.length) {
+            blocks.push({ blockType: 'tool', toolName: 'code-tool',
+                props: { activeView: payload.ChangedCode ? 'changes' : 'complete', views } });
+        }
+        blocks.push({ blockType: 'tool', toolName: 'chart-tool', props: { ChartConfig: payload.ChartConfig } });
+        if (payload.ChangeSummary?.length) {
+            blocks.push({ blockType: 'tool', toolName: 'change-summary-tool', props: { changes: payload.ChangeSummary } });
+        }
+        return blocks;
     }
 
     private appendHistoryMessage(prompt: string, payload: ChartResponse): void {
@@ -690,7 +707,6 @@ export class GenerateChartComponent implements AfterViewInit, OnDestroy {
 
     private async waitForAssistView(): Promise<void> {
         await new Promise<void>((resolve: () => void) => requestAnimationFrame((): void => resolve()));
-        this.registerTools();
     }
 
     private destroyToolComponents(): void {

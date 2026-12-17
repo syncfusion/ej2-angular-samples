@@ -1,0 +1,30 @@
+<div class="col-lg-12 control-section">
+    <div class="primitive-tool-call">
+        <section class="demo-section">
+            <h4>Live flow</h4>
+            <p>Pending, Awaiting Approval (Accept or Reject), Responded, Running, then Completed or Denied.</p>
+            <div class="demo-controls">
+                <button type="button" class="e-btn" id="restart" (click)="startFlow()">Restart the flow</button>
+            </div>
+            <div id="live" #live></div>
+        </section>
+        <section class="demo-section">
+            <h4>Error and Denied</h4>
+            <div class="demo-list">
+                <div id="error-call" #errorCall></div>
+                <div id="denied-call" #deniedCall></div>
+            </div>
+        </section>
+        <section class="demo-section">
+            <h4>Gallery: one card per status</h4>
+            <div class="demo-list" id="gallery" #gallery></div>
+        </section>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates the Tool Call primitive, which shows an agent tool call with its input, approval, progress and result.</p>
+</div>
+<div id="description">
+    <p>In this example, the <code>ToolCallPrimitive</code> displays one tool call in a status such as Pending, AwaitingApproval, Running, Completed, Error, Denied or Cancelled. The application owns <code>status</code> and <code>approval</code>; the control only raises events such as <code>approvalResponse</code>, <code>statusChange</code>, <code>retry</code> and <code>cancel</code>. The live flow walks through approval, running and completion, and the gallery shows one card per status.</p>
+</div>

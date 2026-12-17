@@ -1,6 +1,6 @@
 import { Component, ViewChild, OnDestroy, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RichTextEditorUIComponent, RichTextEditorUIModule, SlashCommandService, SlashCommandSettingsModel, ToolbarSettingsModel } from '@syncfusion/ej2-angular-richtexteditor-ui';
+import { RichTextEditorUIComponent, RichTextEditorUIModule, ToolbarSettingsModel, DialogSettingsModel,basicExtension, slashCommandExtension, fontSizeExtension, codeBlockExtension, backgroundColorExtension, fontColorExtension, imageExtension, calloutExtension, checklistExtension, collapsibleExtension, tableExtension } from '@syncfusion/ej2-angular-richtexteditor-ui';
 import { ChatUIModule, ChatUIComponent } from '@syncfusion/ej2-angular-interactive-chat';
 import { UserModel, MessageModel, MessageToolbarSettingsModel } from '@syncfusion/ej2-interactive-chat';
 import { SBDescriptionComponent } from '../common/dp.component';
@@ -11,7 +11,6 @@ import { SBActionDescriptionComponent } from '../common/adp.component';
     templateUrl: 'chat-ui.html',
     styleUrls: ['chat-ui.css'],
     standalone: true,
-    providers: [ SlashCommandService ],
     imports: [ CommonModule, ChatUIModule, RichTextEditorUIModule, SBActionDescriptionComponent, SBDescriptionComponent ]
 })
 export class ChatUiComponent implements OnDestroy {
@@ -44,19 +43,21 @@ export class ChatUiComponent implements OnDestroy {
 
     public toolbarSettings: ToolbarSettingsModel = {
         position: 'Bottom',
-         items: [ 'Bold', 'Italic', 'Underline', 'Strikethrough', '|', 'BulletFormatList', 'NumberFormatList', '|', 'Formats', 'FontColor', 'FontSize', 'BackgroundColor', '|', 'Quote', 'Link', 'CodeBlock', 'Image', '|',
+         items: [ 'Bold', 'Italic', 'Underline', 'Strikethrough', '|', 'BulletFormatList', 'NumberFormatList', 'Checklist', '|', 'Formats', 'FontColor', 'FontSize', 'BackgroundColor', '|', 'Quote', 'Link', 'Table', 'CodeBlock', 'Image', '|',
             {
                 align: 'Right',
                 id: 'send_tbar',
                 tooltipText: 'Send Message',
                 actionId: 'sendMessage',
-                prefixIcon: 'e-icons e-send'
+                prefixIcon: 'e-icons e-send',
+                overflow: 'Show'
             }
-        ]
+        ],
+        type: 'Expanded'
     };
 
-    public slashCommandSettings: SlashCommandSettingsModel = {
-        enable: true
+    public dialogSettings: DialogSettingsModel = {
+        target: 'body'
     };
 
     public messageToolbarSettings: MessageToolbarSettingsModel = {
@@ -134,10 +135,6 @@ export class ChatUiComponent implements OnDestroy {
         this.selectedReplyMessage = null;
         this.editor.value = '';
         this.editor.dataBind();
-        const editableElement: HTMLElement | null = this.editor.element.querySelector('[contenteditable="true"]');
-        if (editableElement) {
-            editableElement.innerHTML = '';
-        }
         this.editor.focusIn();
     }
 
@@ -172,4 +169,8 @@ export class ChatUiComponent implements OnDestroy {
         this.sendBtn = null;
         this.sendBtnClickHandler = null;
     }
+    /**
+     * Extensions loaded by the Rich Text Editor UI.
+     */
+    public extensions = [basicExtension, slashCommandExtension, fontSizeExtension, codeBlockExtension, backgroundColorExtension, fontColorExtension, imageExtension, calloutExtension, checklistExtension, collapsibleExtension, tableExtension];
 }

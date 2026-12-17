@@ -1,0 +1,213 @@
+.timeline-zooming-schedule .e-toolbar-item.zoom-slider-item {
+    min-width: 300px;
+}
+
+/* Remove the default toolbar button appearance */
+.timeline-zooming-schedule .e-toolbar-item.zoom-slider-item .e-tbar-btn {
+    width: 100%;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.timeline-zooming-schedule .e-toolbar-item.zoom-slider-item .e-tbar-btn:hover,
+.timeline-zooming-schedule .e-toolbar-item.zoom-slider-item .e-tbar-btn:focus {
+    background: transparent;
+    box-shadow: none;
+}
+
+.timeline-zooming-schedule .e-toolbar-item.zoom-slider-item .e-tbar-btn-text {
+    width: 100%;
+}
+
+/* Zoom label and Slider layout */
+.timeline-zooming-schedule .zoom-toolbar-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 280px;
+    padding: 0 8px;
+    box-sizing: border-box;
+}
+
+.timeline-zooming-schedule .zoom-level-label {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/*
+ * The Slider creates .e-slider-container as the parent
+ * wrapper of #zoom-slider.
+ */
+.timeline-zooming-schedule .zoom-toolbar-wrapper>.e-slider-container {
+    flex: 1 1 auto;
+    width: 200px;
+    min-width: 200px;
+    margin: 0;
+}
+
+/* Actual Slider element */
+.timeline-zooming-schedule .zoom-toolbar-wrapper #zoom-slider.e-slider {
+    width: 100%;
+}
+
+/* Resource header indent */
+.timeline-zooming-schedule.e-schedule .e-resource-header-indent,
+.timeline-zooming-schedule.e-schedule .e-resource-cells.e-parent-node .e-resource-text,
+.timeline-zooming-schedule.e-schedule .e-resource-header-table .e-resource-header-indent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.timeline-zooming-schedule .resource-header-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+/* Display Staff only in the first timeline header row */
+.timeline-zooming-schedule .e-left-indent-wrap tbody tr:not(:first-child) .resource-header-text {
+    display: none;
+}
+
+/* Fallback for an alternate Scheduler header structure */
+.timeline-zooming-schedule .e-resource-left-td:not(:first-child) .resource-header-text {
+    display: none;
+}
+
+/* Resource avatar, name, and designation */
+.timeline-zooming-schedule .resource-template {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    padding: 6px 12px;
+    box-sizing: border-box;
+}
+
+/* Resource avatar wrapper (round, hosts either an image or an initial) */
+.timeline-zooming-schedule .resource-avatar {
+    position: relative;
+    display: flex;
+    flex: 0 0 34px;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Round photo of the resource */
+.timeline-zooming-schedule .resource-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Colored circle with the resource initial (used when no photo is set) */
+.timeline-zooming-schedule .resource-initial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* Resource text wrapper */
+.timeline-zooming-schedule .resource-details {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Resource name */
+.timeline-zooming-schedule .resource-name {
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Designation badge */
+.timeline-zooming-schedule .resource-designation {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 16px;
+    margin-top: 3px;
+    padding: 0 6px;
+    overflow: hidden;
+    border: 1px solid #c7d2fe;
+    border-radius: 9px;
+    background-color: #eef2ff;
+    color: #3730a3;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+/* Timeline Year appointment subject */
+.timeline-zooming-schedule.e-schedule .e-timeline-year-view .e-appointment .e-subject {
+    font-size: 12px;
+}
+
+/* Hide appointment time only in Timeline Year */
+.timeline-zooming-schedule.e-schedule .e-timeline-year-view .e-appointment .e-time {
+    display: none;
+}
+
+.timeline-zooming-schedule .resource-name {
+    padding-left: 6px;
+}
+
+.timeline-zooming-schedule.e-rtl .resource-name {
+    padding-right: 6px;
+}
+
+/* Responsive toolbar Slider */
+@media screen and (max-width: 900px) {
+    .timeline-zooming-schedule .e-toolbar-item.zoom-slider-item {
+        min-width: 250px;
+    }
+
+    .timeline-zooming-schedule .zoom-toolbar-wrapper {
+        min-width: 230px;
+    }
+
+    .timeline-zooming-schedule .zoom-toolbar-wrapper>.e-slider-container {
+        width: 150px;
+        min-width: 150px;
+    }
+}

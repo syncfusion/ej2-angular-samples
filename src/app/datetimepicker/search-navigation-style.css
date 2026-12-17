@@ -1,0 +1,11 @@
+.search-control-wrapper {
+    text-align: center;
+    max-width: 246px;
+    margin: 30px auto;
+    padding-top: 50px;
+}
+
+.searchStatus {
+    margin-top: 16px;
+    font-size: 13px;
+}

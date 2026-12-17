@@ -12,7 +12,7 @@ let election: object[] = require('./election-data.json');
 
 interface PopulationData {
     State?: string;
-    Candidate?: string; 
+    Candidate?: string;
     Trump?: string;
     Clinton?: string;
 }
@@ -75,17 +75,18 @@ export class MapsSelectionComponent {
                 popup.style.display = 'none';
                 closebutton.style.display = 'none';
             };
-
-            if (browser !== 'mozilla') {
-                state.innerText = (args.data as PopulationData).State;
-                winner.innerText = (args.data as PopulationData).Candidate;
-                trumpvote.innerText = (args.data as PopulationData).Trump + '%';
-                clintonvote.innerText = (args.data as PopulationData).Clinton + '%';
-            } else {
-                state.textContent = (args.data as PopulationData).State;
-                winner.textContent = (args.data as PopulationData).Candidate;
-                trumpvote.textContent = (args.data as PopulationData).Trump + '%';
-                clintonvote.textContent = (args.data as PopulationData).Clinton + '%';
+            if (!isNullOrUndefined(args.data as PopulationData)) {
+              if (browser !== 'mozilla') {
+                  state.innerText = (args.data as PopulationData).State;
+                  winner.innerText = (args.data as PopulationData).Candidate;
+                  trumpvote.innerText = (args.data as PopulationData).Trump + '%';
+                  clintonvote.innerText = (args.data as PopulationData).Clinton + '%';
+              } else {
+                  state.textContent = (args.data as PopulationData).State;
+                  winner.textContent = (args.data as PopulationData).Candidate;
+                  trumpvote.textContent = (args.data as PopulationData).Trump + '%';
+                  clintonvote.textContent = (args.data as PopulationData).Clinton + '%';
+              }
             }
         }
     };

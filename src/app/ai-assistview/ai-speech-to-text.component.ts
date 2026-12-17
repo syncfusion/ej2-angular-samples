@@ -1,7 +1,7 @@
 import { Component, ViewChild, ElementRef, NgZone, ChangeDetectorRef, Inject } from '@angular/core';
-import { AIAssistViewModule, AIAssistViewComponent, ToolbarSettingsModel, ToolbarItemClickedEventArgs, PromptRequestEventArgs, FooterToolbarSettingsModel,AttachmentSettingsModel,SpeechToTextSettingsModel } from '@syncfusion/ej2-angular-interactive-chat';
+import { AIAssistViewModule, AIAssistViewComponent, ToolbarSettingsModel, ToolbarItemClickedEventArgs, PromptRequestEventArgs, AttachmentSettingsModel, SpeechToTextSettingsModel } from '@syncfusion/ej2-angular-interactive-chat';
 import * as Marked from 'marked';
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 import {AIToastComponent} from '../common/ai-toast.component';
 
 @Component({
@@ -16,7 +16,6 @@ export class SpeechToTextAssistComponent {
   @ViewChild('contentEditor') contentEditor!: ElementRef<HTMLDivElement>;
 
   private abortController?: AbortController;
-  public enableStreaming: boolean = true;
   constructor(
     private zone: NgZone, 
     private cdr: ChangeDetectorRef,
@@ -34,15 +33,6 @@ export class SpeechToTextAssistComponent {
     items: [{ iconCss: 'e-icons e-refresh', align: 'Right' }],
     itemClicked: this.onToolbarItemClicked.bind(this),
   };
-
-  public footerToolbarSettings: FooterToolbarSettingsModel= {
-        toolbarPosition: 'Bottom',
-        items: [
-            { iconCss: 'e-icons e-assist-send', align: 'Right' },
-            { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left', tooltip: 'Attach File' },
-            { iconCss: 'e-icons e-assist-speech-to-text', align: 'Left'}
-        ]
-    }
 
   public enableAttachments: boolean = true;
   public attachmentSettings : AttachmentSettingsModel = {
@@ -74,8 +64,11 @@ export class SpeechToTextAssistComponent {
 public async onPromptRequest(args: PromptRequestEventArgs): Promise<void> {
     if (!args?.prompt?.trim() || !this.assistViewInstance) return;
     this.abortController = new AbortController();
-    const response = await getAIResponse(args as any, this.abortController);
-    this.assistViewInstance.addPromptResponse(response);
+    const result: any = await getOpenAIModelAssistview(args as any, this.abortController);
+    if (!result) {
+        return;
+    }
+    this.assistViewInstance.addPromptResponse(result.response);
   }
 
   public onToolbarItemClicked(args: ToolbarItemClickedEventArgs): void {

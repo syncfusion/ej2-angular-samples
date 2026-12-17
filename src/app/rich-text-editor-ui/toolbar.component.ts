@@ -1,10 +1,10 @@
 import { Component, ViewEncapsulation, ViewChild, Inject } from '@angular/core';
-import { RichTextEditorUIComponent, RichTextEditorUIModule } from '@syncfusion/ej2-angular-richtexteditor-ui';
+import { RichTextEditorUIComponent, RichTextEditorUIModule, basicExtension, fontFamilyExtension, fontSizeExtension, alignmentExtension, backgroundColorExtension, clearFormatExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, checklistExtension } from '@syncfusion/ej2-angular-richtexteditor-ui';
 import { DropDownListComponent, DropDownListModule } from '@syncfusion/ej2-angular-dropdowns';
 import { CheckBoxModule } from '@syncfusion/ej2-angular-buttons';
 import { SBDescriptionComponent } from '../common/dp.component';
 import { SBActionDescriptionComponent } from '../common/adp.component';
-import { ToolbarType, ToolbarPosition, ValueFormat } from '@syncfusion/ej2-richtexteditor-ui';
+import { ToolbarPosition, ToolbarType, ValueFormat } from '@syncfusion/ej2-richtexteditor-ui';
 import { TOOLBAR_CONTENT } from './toolbar-content';
 
 @Component({
@@ -30,7 +30,7 @@ export class ToolbarComponent {
     public value: ValueFormat = TOOLBAR_CONTENT;
 
     public tools = {
-        items: ['Undo', 'Redo', '|', 'Bold', 'Italic', 'Underline', 'Strikethrough', '|', 'FontColor', 'BackgroundColor', '|', 'Formats', 'Alignment', '|', 'Table' , 'Image' , 'Link', '|', 'FontName', 'FontSize','|', 'NumberFormatList', 'BulletFormatList','|','Subscript','Superscript', '|', 'ClearFormat'],
+        items: ['Undo', 'Redo', '|', 'Bold', 'Italic', 'Underline', 'Strikethrough', '|', 'FontColor', 'BackgroundColor', '|', 'Formats', 'Alignment', '|', 'Table' , 'Image' , 'Link', '|', 'FontName', 'FontSize','|', 'NumberFormatList', 'BulletFormatList','Checklist','|','Subscript','Superscript', '|', 'ClearFormat'],
         type: this.toolbarType,
         position: this.toolbarPosition,
         enableFloating: this.enableFloating
@@ -71,4 +71,8 @@ export class ToolbarComponent {
     constructor(@Inject('sourceFiles') sourceFiles: any) {
         sourceFiles.files = ['toolbar-content.ts'];
     }
+    /**
+     * Extensions loaded by the Rich Text Editor UI.
+     */
+    public extensions = [basicExtension, fontFamilyExtension, fontSizeExtension, alignmentExtension, backgroundColorExtension, clearFormatExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, checklistExtension];
 }

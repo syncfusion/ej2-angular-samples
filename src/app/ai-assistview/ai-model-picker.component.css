@@ -1,0 +1,15 @@
+.model-picker-aiassistview {
+    height: 620px;
+    width: 70vw;
+    margin: 0 auto;
+}
+
+.model-picker-aiassistview .banner-content .e-ai-chat:before {
+    font-size: 35px;
+}
+
+@media only screen and (max-width: 750px) {
+    .model-picker-aiassistview {
+        width: 100%;
+    }
+}

@@ -1,0 +1,74 @@
+.csl-shell {
+    padding: 4px 8px 0;
+}
+
+.csl-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    align-items: baseline;
+}
+
+.csl-meta p {
+    margin: 0;
+    font-size: 12px;
+}
+
+.csl-source {
+    opacity: .75;
+}
+
+.csl-source a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.csl-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.csl-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #9ca3af;
+    flex: none;
+}
+
+.csl-live .csl-dot {
+    background: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, .2);
+}
+
+.csl-snapshot .csl-dot {
+    background: #d97706;
+}
+
+.csl-insight {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 72ch;
+    min-height: 1.5em;
+}
+
+.csl-count {
+    margin: 4px 0 8px;
+    font-size: 12px;
+    opacity: .75;
+    min-height: 1.5em;
+}
+
+#container {
+    min-height: 540px;
+}
+
+@media (max-width: 640px) {
+    #container {
+        min-height: 460px;
+    }
+}

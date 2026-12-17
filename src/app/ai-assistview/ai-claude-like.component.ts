@@ -64,20 +64,6 @@ export class AIAssistClaudeCloneComponent {
         }
     ];
 
-    public footerToolbarSettings = {
-        toolbarPosition: 'Bottom',
-        items: [
-            {
-                iconCss: 'e-icons e-assist-attachment-icon',
-                align: 'Left'
-            },
-            {
-                align: 'Right',
-                template: '<button id="custombtn">Opus 4.6</button>'
-            }
-        ]
-    };
-
     public attachmentSettings = {
         saveUrl: 'https://services.syncfusion.com/angular/production/api/FileUploader/Save',
         removeUrl: 'https://services.syncfusion.com/angular/production/api/FileUploader/Remove'
@@ -90,7 +76,8 @@ export class AIAssistClaudeCloneComponent {
     public initializeModelDropdown = () => {
         setTimeout(() => {
             const custombtn = document.getElementById('custombtn');
-            if (custombtn && !custombtn.classList.contains('e-dropdown-btn')) {
+            // if (custombtn && !custombtn.classList.contains('e-dropdown-btn')) {
+            if (false) {
                 const dropdownBtn = new DropDownButton({
                     items: this.modelItems,
                     content: this.currentModel,

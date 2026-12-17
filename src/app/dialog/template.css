@@ -186,7 +186,7 @@
 .bootstrap5-dark .template .e-dialog .e-footer-content {
     border-top: 1px solid #444c54;
 }
-.highcontrast .template .dialogContent .dialogText { 
+.highcontrast .template .dialogContent .dialogText {
     background-color: #bfbfbf;
 }
 .template .dialogContent {
@@ -251,7 +251,7 @@
     color: #fff;
 }
 .template .e-dialog .e-dlg-header-content .e-dlg-header .e-avatar.template-image {
-    background-image: url('/assets/dialog/images/1.png');
+    background-image: url('../../assets/dialog/images/1.png');
     vertical-align: middle;
     display: inline-block;
     width: 36px;

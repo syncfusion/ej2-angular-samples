@@ -12,6 +12,7 @@
                     [toolbarSettings]="toolbarSettings"
                     [responseToolbarSettings]="responseToolbarSettings"
                     [bannerTemplate]="bannerTemplate"
+                    [uiTemplates]="uiTemplates"
                     (promptRequest)="onPromptRequest($event)">
                 </div>
             </div>
@@ -74,19 +75,6 @@
             <h2>AI-Powered Chart Creation and Editing</h2>
             <p>Generate chart code, create visual previews, and modify charts using natural language.</p>
         </div>
-    </ng-template>
-
-    <!-- Response-local components are mounted into these tool hosts by the registered tool handlers. -->
-    <ng-template #changeSummaryTemplate>
-        <div class="change-summary-tool-host"></div>
-    </ng-template>
-
-    <ng-template #codeToolTemplate>
-        <div class="code-tool-host"></div>
-    </ng-template>
-
-    <ng-template #chartToolTemplate>
-        <div class="chart-tool-host"></div>
     </ng-template>
 </div>
 

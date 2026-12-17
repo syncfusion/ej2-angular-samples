@@ -1,0 +1,27 @@
+<div class="col-lg-12 control-section">
+    <div class="wf-options" role="group" aria-label="Defaults">
+        <div class="wf-field">
+            <label class="wf-label" for="wf-connection-type">Connection Type</label>
+            <ejs-dropdownlist id="wf-connection-type" [dataSource]="connectionTypes" value="Orthogonal" width="180px"
+                (change)="typeChanged($event)"></ejs-dropdownlist>
+        </div>
+        <ejs-checkbox label="Color Steps by Kind" [checked]="true" (change)="colorChanged($event)"></ejs-checkbox>
+    </div>
+    <ejs-workflowdesigner #workflow id="workflow"
+        style="border: 1px solid #e5e7eb;"
+        height="620px"
+        [getStepDefaults]="getStepDefaults"
+        [getConnectionDefaults]="getConnectionDefaults"
+        (notificationRequested)="onNotifyRequested($event)"
+        (created)="onCreated()">
+    </ejs-workflowdesigner>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates how to give every step and connection a consistent look in the Angular Workflow Designer. The connection type and the step colours are changed in one place.</p>
+</div>
+
+<div id="description">
+    <p><code>getStepDefaults</code> defines the default size and appearance of every step, while <code>getConnectionDefaults</code> defines the line type, arrowheads, and colors of every connection. Each callback receives a copy of the item and returns the updated item with the defaults applied. New steps and connections automatically use these defaults.</p>
+    <p>Change the <strong>Connection Type</strong> or clear <strong>Color Steps by Kind</strong> to update the canvas. Add a step from the step collection to see the defaults applied automatically. Select <strong>Execute</strong> to view the execution states: running steps appear magenta, completed steps indigo, failed steps amber, and completed connections indigo.</p>
+</div>

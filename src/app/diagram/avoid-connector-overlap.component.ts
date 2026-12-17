@@ -270,7 +270,14 @@ export class AvoidOverlapDiagramComponent {
     ];
     public constraints: DiagramConstraints = DiagramConstraints.Default | DiagramConstraints.LineRouting | DiagramConstraints.AvoidLineOverlapping
     public snapSettings: SnapSettingsModel = { constraints: SnapConstraints.None };
+    private diagramCreated: boolean = false;
     public created(): void {
+        this.diagramCreated = true;
         this.diagram.fitToPage();
+    }
+    public load(): void {
+        if (this.diagramCreated) {
+            this.diagram.fitToPage();
+        }
     }
 }

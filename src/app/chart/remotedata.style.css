@@ -1,6 +1,6 @@
     .waitingpopup {
         position: absolute;
-        z-index: 100;       
+        z-index: 100;
         top: 0;
         left: 0;
         background-color: #fff;
@@ -9,7 +9,7 @@
         width: 50px;
         height: 50px;
     }
-    
+
     .image {
         position: absolute;
         background-repeat: no-repeat;

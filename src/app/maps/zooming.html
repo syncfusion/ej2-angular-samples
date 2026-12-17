@@ -103,12 +103,12 @@
                                 <td>
                                     Animation duration
                                 </td>
-                                <td style="padding-top: 10px; padding-left: 30px">
-                                    <ejs-slider #slide1 id="range" min=0 max=1000 (change)='setAnimation($event)' value=500
-                                        step=250 style="width: 90%;"></ejs-slider>
-                                </td>
-                                <td style="text-align: center; padding-top: -10%;">
-                                    <span id='slider1' style="margin-left: -10%;">500ms</span>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <ejs-slider #slide1 id="range" min=0 max=1000 (change)='setAnimation($event)' value=500
+                                            step=250 style="flex: 1 1 auto; min-width: 0;"></ejs-slider>
+                                        <span id='slider1' style="flex: 0 0 auto; white-space: nowrap;">500ms</span>
+                                    </div>
                                 </td>
                             </tr>
                     </table>

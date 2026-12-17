@@ -7,7 +7,8 @@
                 [value] = 'value'
                 [toolbarSettings]='tools'
                 [quickToolbarSettings]='quickToolbarSettings'
-                placeholder='Type something ...'>
+                [commentSettings]="commentSettings"
+                placeholder='Type something ...' [extensions]='extensions'>
             </ejs-richtexteditor-ui>
         </div>
     </div>
@@ -21,7 +22,9 @@
     <p>Inline mode can be achieved using the following configuration:</p>
     <ul>
         <li><code>toolbarSettings.enable</code> - Disables the main toolbar to provide an inline editing experience.</li>
-        <li><code>quickToolbarSettings.text</code> - Configures the text quicktoolbar that appears when text is selected.</li>
+        <li><code>quickToolbarSettings.text</code> - Configures the text quick
+            toolbar that appears when text is selected.
+        </li>
     </ul>
     <p>Additionally, the <code>placeholder</code> property is configured to display placeholder text when the editor is empty.</p>
 </div>

@@ -1,0 +1,15 @@
+.diagrams-aiassistview {
+    height: 620px;
+    width: 70vw;
+    margin: 0 auto;
+}
+
+.diagrams-aiassistview .banner-content .e-chart-2d-line:before {
+    font-size: 35px;
+}
+
+@media only screen and (max-width: 750px) {
+    .diagrams-aiassistview {
+        width: 100%;
+    }
+}

@@ -1,6 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RichTextEditorUIComponent, RichTextEditorUIModule, SlashCommandService, SlashCommandSettingsModel, ToolbarSettingsModel } from '@syncfusion/ej2-angular-richtexteditor-ui';
+import { RichTextEditorUIComponent, RichTextEditorUIModule, ToolbarSettingsModel, DialogSettingsModel, basicExtension, slashCommandExtension, fontFamilyExtension, fontSizeExtension, alignmentExtension, backgroundColorExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, calloutExtension, checklistExtension, collapsibleExtension } from '@syncfusion/ej2-angular-richtexteditor-ui';
 import { MultiSelectModule, MultiSelectComponent } from '@syncfusion/ej2-angular-dropdowns';
 import { ToastModule, ToastComponent } from '@syncfusion/ej2-angular-notifications';
 import { ButtonModule } from '@syncfusion/ej2-angular-buttons';
@@ -13,7 +13,6 @@ import { SBActionDescriptionComponent } from '../common/adp.component';
     styleUrls: ['email-composer.css'],
     standalone: true,
     imports: [ FormsModule, RichTextEditorUIModule, MultiSelectModule, ToastModule, ButtonModule, SBActionDescriptionComponent, SBDescriptionComponent],
-    providers: [SlashCommandService]
 })
 export class EmailComposerComponent {
 
@@ -62,14 +61,14 @@ export class EmailComposerComponent {
             'FontColor', 'BackgroundColor', '|',
             'Formats', 'Alignment', '|',
             'FontName', 'FontSize', '|',
-            'NumberFormatList', 'BulletFormatList', '|',
+            'NumberFormatList', 'BulletFormatList', 'Checklist', '|',
             'Table', 'Image', 'Link', '|',
             'Subscript', 'Superscript'
         ]
     };
 
-    public slashCommandSettings: SlashCommandSettingsModel = {
-        enable: true
+    public dialogSettings: DialogSettingsModel = {
+        target: 'body'
     };
 
     public onSend(): void {
@@ -107,4 +106,8 @@ export class EmailComposerComponent {
             });
         }
     }
+    /**
+     * Extensions loaded by the Rich Text Editor UI.
+     */
+    public extensions = [basicExtension, slashCommandExtension, fontFamilyExtension, fontSizeExtension, alignmentExtension, backgroundColorExtension, fontColorExtension, imageExtension, subscriptExtension, superscriptExtension, tableExtension, calloutExtension, checklistExtension, collapsibleExtension];
 }

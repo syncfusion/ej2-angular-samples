@@ -18,14 +18,14 @@ export class DragAndDropBetweenComponent implements OnInit {
     public destData: Object[] = [];
     public pageOptions: Object;
     public selectionOptions: Object;
-    public srcDropOptions: Object;
-    public destDropOptions: Object;
+    public firstTree: Object;
+    public secondTree: Object;
 
     ngOnInit(): void {
         this.srcData = dragData;
         this.pageOptions = { pageCount: 2 };
         this.selectionOptions = { type: 'Multiple' };
-        this.srcDropOptions = { targetID: 'DestGrid' };
-        this.destDropOptions = { targetID: 'TreeGrid' };
+        this.firstTree = { targetID: ['DestGrid'] };
+        this.secondTree = { targetID: ['TreeGrid'] };
     }
 }

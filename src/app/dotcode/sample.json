@@ -1,0 +1,23 @@
+{
+  "name": "DotCode",
+  "directory": "dotcode",
+  "category": "Data Visualization",
+  "ftName": "dotcode",
+  "type": "new",
+  "samples": [
+    {
+      "url": "dotcode",
+      "name": "DotCode",
+      "description": "This sample demonstrates how to generate a DotCode barcode. Its dot-based matrix is designed for compact, high-capacity data marking and can be adapted to different label layouts.",
+      "category": "Getting Started",
+      "type": "new"
+    },
+    {
+      "url": "gs1dotcode",
+      "name": "GS1 DotCode",
+      "description": "This sample demonstrates how to generate a GS1 DotCode barcode. It encodes GS1 application identifiers in a compact dot-based matrix for dense packaging and traceability labels.",
+      "category": "Getting Started",
+      "type": "new"
+    }
+  ]
+}

@@ -1,15 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { EditService, FilterService, GroupService, PageService, SortService, ToolbarService, GridModule } from '@syncfusion/ej2-angular-grids';
+import { EditService, FilterService, GroupService, PageService, ResizeService, SortService, ToolbarService, GridModule } from '@syncfusion/ej2-angular-grids';
 import { L10n, setCulture } from '@syncfusion/ej2-base';
 import { orderDetails } from './data';
+import { SBActionDescriptionComponent } from '../common/adp.component';
 import { SBDescriptionComponent } from '../common/dp.component';
 
 @Component({
-    selector: '',
+    selector: 'app-grid-keyboard-navigation',
     templateUrl: 'keyboard-navigation.html',
-    providers: [GroupService, SortService, EditService, FilterService, PageService, ToolbarService],
+    providers: [GroupService, SortService, EditService, FilterService, PageService, ResizeService, ToolbarService],
     standalone: true,
-    imports: [GridModule, SBDescriptionComponent]
+    imports: [GridModule, SBActionDescriptionComponent, SBDescriptionComponent]
 })
 export class GridKeyboardNavigationComponent implements OnInit {
     public data: Object[];

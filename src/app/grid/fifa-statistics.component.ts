@@ -285,7 +285,7 @@ export class FIFAStatisticsComponent implements OnInit, AfterViewInit {
         value = rowDetails.BestPlayerCountry;
         break;
     }
-    const src = `./assets/grid/images/FIFA_Statistics/country/${this.webpfiles.indexOf(value) > -1 ? value + '.webp' : value + '.png'}`;
+    const src = './assets/grid/images/FIFA_Statistics/country/' + (this.webpfiles.indexOf(value) > -1 ? value + '.webp' : value + '.png');
     const img: HTMLImageElement = document.createElement('img');
     img.alt = '';
     img.src = src;

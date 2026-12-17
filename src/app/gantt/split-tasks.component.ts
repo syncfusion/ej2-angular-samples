@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
-import { ContextMenuService, DayMarkersService, EditService, GanttModule, SelectionService, ToolbarService } from '@syncfusion/ej2-angular-gantt';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ContextMenuService, DayMarkersService, EditService, GanttComponent, GanttModule, SelectionService, ToolbarService } from '@syncfusion/ej2-angular-gantt';
 import { splitTasksData } from './data';
+import { SwitchAllModule, ChangeEventArgs } from '@syncfusion/ej2-angular-buttons';
 import { SBDescriptionComponent } from '../common/dp.component';
 import { SBActionDescriptionComponent } from '../common/adp.component';
 @Component({
@@ -8,11 +9,14 @@ import { SBActionDescriptionComponent } from '../common/adp.component';
   templateUrl: 'split-tasks.html',
   standalone: true,
   providers: [EditService, SelectionService, ToolbarService, DayMarkersService, ContextMenuService],
-  imports: [SBActionDescriptionComponent, GanttModule, SBDescriptionComponent]
+  imports: [SBActionDescriptionComponent, GanttModule, SBDescriptionComponent, SwitchAllModule]
 })
 
 export class GanttSplitTasksComponent implements OnInit {
+  @ViewChild('splittasks')
+  public ganttObj: GanttComponent;
   public data: object[];
+  public tooltipSettings: object;
   public taskSettings: object;
   public splitterSettings: object;
   public columns: object[];
@@ -33,6 +37,10 @@ export class GanttSplitTasksComponent implements OnInit {
       dependency: 'Predecessor',
       child: 'subtasks',
       segments: 'Segments'
+    };
+    this.tooltipSettings = {
+      showTooltip: true,
+      showSegmentTooltip: true
     };
     this.editSettings = {
       allowAdding: true,
@@ -59,6 +67,10 @@ export class GanttSplitTasksComponent implements OnInit {
       taskLabel: '${Progress}%'
     };
     this.projectStartDate = new Date('01/29/2025');
-    this.projectEndDate = new Date('04/25/2025');
+    this.projectEndDate = new Date('04/20/2025');
+  }
+
+  public segmentTooltipChange(args: ChangeEventArgs): void {
+    this.ganttObj.tooltipSettings.showSegmentTooltip = args.checked;
   }
 }

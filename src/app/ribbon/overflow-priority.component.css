@@ -1,0 +1,384 @@
+#overflowPriority-pictureList {
+  border: 1px;
+  box-shadow: 0px 0px 2px;
+  display: none;
+}
+
+#overflowPriority-pictureddl-popup #overflowPriority-pictureList {
+  display: block;
+}
+
+.e-bigger #overflowPriority-pictureddl-popup #overflowPriority-pictureList .e-list-header {
+  background-color: white;
+}
+
+body[class*="dark"].e-bigger #overflowPriority-pictureddl-popup #overflowPriority-pictureList .e-list-header,
+body[class*="high"].e-bigger #overflowPriority-pictureddl-popup #overflowPriority-pictureList .e-list-header {
+  background-color: #212529;
+}
+
+.e-bigger #overflowPriority-pictureddl-popup #overflowPriority-pictureList ul {
+  padding: 0;
+  margin-top: 0;
+}
+
+#overflowPriority-ribbonContainer {
+  padding: 12px 20px 20px;
+  background: linear-gradient(180deg, #f7f9fc 0%, #eceff3 100%);
+  display: flex;
+  flex-direction: column;
+  height: 550px;
+  box-sizing: border-box;
+}
+
+#overflowPriority-ribbonContainer .title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  flex: none;
+  padding: 6px 8px 6px 4px;
+  margin-bottom: 4px;
+  border: 1px solid rgba(15, 60, 110, 0.08);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 10px rgba(31, 52, 78, 0.06);
+  color: #242424;
+  font-family: 'Segoe UI', -apple-system, Roboto, sans-serif;
+  white-space: nowrap;
+}
+
+#overflowPriority-ribbonContainer .title-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 38%;
+}
+
+#overflowPriority-ribbonContainer .app-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #2b7cd3 0%, #185abd 100%);
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 34px;
+  box-shadow: 0 3px 8px rgba(24, 90, 189, 0.22);
+}
+
+#overflowPriority-ribbonContainer .document-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#overflowPriority-ribbonContainer .doc-name {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#overflowPriority-ribbonContainer .save-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #616161;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+#overflowPriority-ribbonContainer .save-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #107c10;
+}
+
+#overflowPriority-ribbonContainer .title-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#overflowPriority-ribbonContainer .header-icon-button,
+#overflowPriority-ribbonContainer .profile-button,
+#overflowPriority-ribbonContainer .share-button {
+  border: 0;
+  font-family: 'Segoe UI', sans-serif;
+  cursor: pointer;
+}
+
+#overflowPriority-ribbonContainer .header-icon-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  color: #424242;
+}
+
+#overflowPriority-ribbonContainer .header-icon-button:hover,
+#overflowPriority-ribbonContainer .profile-button:hover,
+#overflowPriority-ribbonContainer .share-button:hover {
+  box-shadow: 0 0 0 2px rgba(15, 108, 189, 0.14);
+}
+
+#overflowPriority-ribbonContainer .comments-icon {
+  display: inline-block;
+  width: 15px;
+  height: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  position: relative;
+  top: 1px;
+}
+
+#overflowPriority-ribbonContainer .comments-icon::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  left: 2px;
+  bottom: -4px;
+  border-left: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  background: #fff;
+}
+
+#overflowPriority-ribbonContainer .share-button {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 6px;
+  background: #0f6cbd;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(15, 108, 189, 0.18);
+}
+
+#overflowPriority-ribbonContainer .profile-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #735da8;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#overflowPriority-ribbonContainer .profile-icon {
+  width: 14px;
+  height: 14px;
+  display: block;
+  position: relative;
+}
+
+#overflowPriority-ribbonContainer .profile-icon::before {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  left: 4px;
+  top: 1px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+}
+
+#overflowPriority-ribbonContainer .profile-icon::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 6px;
+  left: 1px;
+  bottom: 0;
+  border: 1.5px solid #fff;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+}
+
+#overflowPriority-ribbonContainer .resize-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 38px;
+  flex: none;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+#overflowPriority-ribbonContainer .resize-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#overflowPriority-ribbonContainer .resize-label {
+  display: block;
+  flex: 0 0 auto;
+  color: #323130;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 38px;
+  white-space: nowrap;
+}
+
+#overflowPriority-ribbonContainer #overflowPriority-ribbonSlider {
+  width: 180px;
+  max-width: 180px;
+  min-width: 70px;
+  flex: 0 1 180px;
+}
+
+
+#overflowPriority-ribbonContainer #overflowPriority-ribbon {
+  box-sizing: border-box;
+}
+
+#overflowPriority-ribbonContainer #overflowPriority-ribbonPlaceHolder {
+  flex-grow: 1;
+  background-color: transparent;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+#overflowPriority-ribbonContainer #overflowPriority-ribbonPlaceHolder .content1 {
+  background-color: #3a9ae5;
+  width: 150px;
+  height: 50%;
+}
+
+#overflowPriority-ribbonContainer #overflowPriority-ribbonPlaceHolder .content2 {
+  background-color: #9d9c9a;
+  width: calc(100% - 160px);
+  height: 50%;
+}
+
+#overflowPriority-ribbonContainer #overflowPriority-ribbonPlaceHolder .content3 {
+  background-color: #7f7e7d;
+  width: 150px;
+  height: calc(50% - 60px);
+}
+
+#overflowPriority-ribbonContainer #overflowPriority-ribbonPlaceHolder .content4 {
+  background-color: #c8c6c4;
+  width: calc(100% - 160px);
+  height: calc(50% - 60px);
+}
+
+#overflowPriority-ribbonContainer #overflowPriority-ribbonPlaceHolder #toast .e-toast-close-icon {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  transform: translateY(-50%);
+  margin: 0px;
+}
+
+#overflowPriority-ribbonContainer #overflowPriority-ribbonPlaceHolder #toast .e-toast-content {
+  padding-right: 25px;
+}
+
+#overflowPriority-ribbonContainer #overflowPriority-ribbonSlider .e-slider-track {
+  background: #848587;
+}
+
+body[class*="dark"] #overflowPriority-ribbonContainer,
+body[class*="high"] #overflowPriority-ribbonContainer {
+  background: #a7a7a742;
+}
+
+#overflowPriority-ribbonContainer .ribbon-overflow-priority .font-group .e-ribbon-group-content {
+  justify-content: center;
+}
+
+#overflowPriority-ribbonContainer .e-ribbon:not(.e-ribbon-simplified-mode) #paragraph .e-ribbon-group-content {
+  justify-content: center;
+}
+
+#overflowPriority-ribbonContainer #header_footer .e-ribbon-group-overflow-ddb {
+  min-width: 10ch;
+  height: 85px;
+}
+
+#overflowPriority-ribbonContainer .e-insert-hierarchy-charts {
+  transform: scale(1.6);
+}
+
+#overflowPriority-ribbonContainer .e-ribbon:not(.e-ribbon-simplified-mode) #styles .e-ribbon-collection {
+  height: 100%;
+  align-items: center;
+}
+
+#overflowPriority-ribbonContainer .e-ribbon:not(.e-ribbon-simplified-mode) #overflowPriority-style-gallery_container {
+  height: 52px;
+  min-height: 52px;
+  max-height: 52px;
+  align-items: center;
+}
+
+#overflowPriority-ribbonContainer .e-ribbon:not(.e-ribbon-simplified-mode) #overflowPriority-style-gallery_container .e-ribbon-gallery-wrapper,
+#overflowPriority-ribbonContainer .e-ribbon:not(.e-ribbon-simplified-mode) #overflowPriority-style-gallery_container .e-ribbon-gallery-button {
+  height: 52px;
+  min-height: 52px;
+  max-height: 52px;
+}
+
+.tailwind3 #overflowPriority-ribbonContainer .e-ribbon.e-ribbon-simplified-mode #overflowPriority-style-gallery_container .e-ribbon-gallery-text,
+.tailwind3-dark #overflowPriority-ribbonContainer .e-ribbon.e-ribbon-simplified-mode #overflowPriority-style-gallery_container .e-ribbon-gallery-text {
+  line-height: 16px;
+}
+
+#overflowPriority-ribbonContainer .e-ribbon:not(.e-ribbon-simplified-mode) #overflowPriority-style-gallery_container .e-ribbon-gallery-item.e-ribbon-gallery-selected,
+#overflowPriority-ribbonContainer .e-ribbon:not(.e-ribbon-simplified-mode) #overflowPriority-style-gallery_container .e-ribbon-gallery-item:hover {
+  padding: 2px;
+  background-clip: content-box;
+  border-color: transparent;
+}
+
+#overflowPriority-ribbonContainer #overflowPriority-ribbon #overflowPriority-style-gallery_container .e-ribbon-gallery-button {
+  border-left: 1px solid var(--color-sf-border);
+}
+
+#overflowPriority-style-gallery_galleryPopup .e-ribbon-gallery-item {
+  flex: 0 0 69px;
+  width: 69px;
+}
+
+#overflowPriority-ribbonContainer #paragraph .e-ribbon-group-overflow-ddb,
+#overflowPriority-ribbonContainer #font .e-ribbon-group-overflow-ddb {
+  min-width: 0;
+  width: auto;
+  padding: 0 2px;
+}
+
+#overflowPriority-ribbonContainer #paragraph .e-ribbon-group-overflow-ddb .e-btn,
+#overflowPriority-ribbonContainer #font .e-ribbon-group-overflow-ddb .e-btn,
+#overflowPriority-ribbonContainer #paragraph .e-ribbon-group-overflow-ddb .e-dropdown-btn,
+#overflowPriority-ribbonContainer #font .e-ribbon-group-overflow-ddb .e-dropdown-btn {
+  min-width: 0;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+.bootstrap5\.3.e-bigger #overflowPriority-ribbonContainer #overflowPriority-ribbonPlaceHolder #toast .e-toast-content:last-child {
+  padding: 0;
+}
+
+.bootstrap5\.3.e-bigger #overflowPriority-ribbonContainer #overflowPriority-ribbonPlaceHolder #toast .e-toast-content:first-child {
+  padding: 10px;
+}

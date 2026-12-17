@@ -1,6 +1,6 @@
 {
   "name": "ej2-angular-samples",
-  "version": "35.2.12",
+  "version": "36.1.28",
   "private": true,
   "dependencies": {
     "@angular/animations": "21.2.22",
@@ -20,6 +20,7 @@
     "@syncfusion/ej2-angular-charts": "*",
     "@syncfusion/ej2-angular-circulargauge": "*",
     "@syncfusion/ej2-angular-diagrams": "*",
+    "@syncfusion/ej2-angular-workflow-designer": "*",
     "@syncfusion/ej2-angular-dropdowns": "*",
     "@syncfusion/ej2-angular-filemanager": "*",
     "@syncfusion/ej2-angular-form-builder": "*",
@@ -51,7 +52,8 @@
     "@syncfusion/ej2-angular-interactive-chat": "*",
     "@syncfusion/ej2-markdown-converter": "*",
     "@syncfusion/ej2-angular-blockeditor": "*",
-    "@syncfusion/ej2-angular-form-renderer": "*"
+    "@syncfusion/ej2-angular-form-renderer": "*",
+    "@syncfusion/ej2-angular-emoji-picker": "*"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "21.2.22",

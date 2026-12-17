@@ -1,6 +1,6 @@
 import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
 import { FormRenderer, FormRendererComponent, FormRendererModule, Schema } from '@syncfusion/ej2-angular-form-renderer';
-import { RadioButtonModule } from '@syncfusion/ej2-angular-buttons';
+import { RadioButtonComponent, RadioButtonModule } from '@syncfusion/ej2-angular-buttons';
 import { SBDescriptionComponent } from '../common/dp.component';
 import { SBActionDescriptionComponent } from '../common/adp.component';
 import { customerService, userRegistration, doctorsAppointment } from './datasource';
@@ -19,6 +19,7 @@ import { customerService, userRegistration, doctorsAppointment } from './datasou
 
 export class DefaultformRendererController {
    @ViewChild(FormRendererComponent) formRenderer?: FormRenderer;
+   @ViewChild('userRegistrationRadio') userRegistrationRadio!: RadioButtonComponent;
 
    selectedSchema: 'userRegistration' | 'customerservice' | 'doctorsAppointment' = 'userRegistration';
    formSchema: Schema = userRegistration;
@@ -27,6 +28,10 @@ export class DefaultformRendererController {
       customerservice: customerService,
       doctorsAppointment
    };
+
+   ngAfterViewInit(): void {
+      this.userRegistrationRadio.checked = true;
+   }
 
    changeSchema(args: { value: 'userRegistration' | 'customerservice' | 'doctorsAppointment' }): void {
       if (!args?.value) {

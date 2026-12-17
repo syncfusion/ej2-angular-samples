@@ -177,7 +177,7 @@ export class CrosshairChartComponent {
 
     public legend: Object = {
         visible: false,
-       
+
     }
     public crosshair: Object = {
         enable: true,

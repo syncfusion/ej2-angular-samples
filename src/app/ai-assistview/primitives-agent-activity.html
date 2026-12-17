@@ -1,0 +1,21 @@
+<div class="col-lg-12 control-section">
+    <div class="primitive-agent-activity">
+        <section class="demo-section">
+            <h4>Simulated run</h4>
+            <p>The demo owns status. Pause, Resume, Stop, Retry and Review only raise events.</p>
+            <p>
+                <button type="button" class="e-btn" id="restart" (click)="restart()">Restart</button>
+                <button type="button" class="e-btn" id="fail" (click)="simulateFailure()">Simulate failure</button>
+            </p>
+            <div id="live" #live></div>
+            <div id="approval" #approval hidden></div>
+        </section>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates the Agent Activity primitive, which shows the live status, steps and progress of an agent run.</p>
+</div>
+<div id="description">
+    <p>In this example, the <code>AgentActivityPrimitive</code> shows the run status, queue position, steps and elapsed time. The application owns the status; the Pause, Resume, Stop, Retry and Review buttons only raise the <code>pause</code>, <code>resume</code>, <code>stop</code>, <code>retry</code> and <code>review</code> events. In this sample, Review opens an <code>ApprovalCardPrimitive</code> and its decision continues or cancels the run. The second section shows one card for every status.</p>
+</div>

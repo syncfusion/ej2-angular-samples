@@ -40,12 +40,38 @@
         </ejs-symbolpalette>
     </div>
     <div id="diagram-space" style="width:55%;float:left"class="sb-mobile-diagram">
-        <ejs-diagram #diagram id="diagram" width="100%" height="700px" [snapSettings]='snapSettings' (created)="created()" [getConnectorDefaults]='connectorDefaults' (dragEnter)="dragEnter($event)" (created)="diagramCreate($event)" [scrollSettings] = "scrollSettings">
+        <ejs-diagram #diagram id="diagram" width="100%" height="700px" [snapSettings]='snapSettings' (created)="created()" [rulerSettings]='rulerSettings' [getConnectorDefaults]='connectorDefaults'  (created)="diagramCreate($event)" [scrollSettings] = "scrollSettings" [nodes]="flowNodes" [connectors] ="flowConnectors" [getNodeDefaults]='getNodeDefaults'>
         </ejs-diagram>
     </div>
     <div id="properties" class="property-section" style="width:22%;float:right">
         <div class="property-panel-header">
             Properties
+        </div>
+        <div class="row db-prop-row" style="margin-top: 10px;">
+            <div class="col-xs-7 db-col-left">
+                <div style="margin-top: 5px;">
+                    <span>Restrict Negative Axis Drag</span>
+                </div>
+            </div>
+            <div class="col-xs-5 db-col-right">
+                <div class="db-text-input">
+                    <ejs-checkbox id="restrictNegativeAxis" [checked]="false" (change)="restrictNegativeAxisFn($event)"></ejs-checkbox>
+                </div>
+            </div>
+        </div>
+        <div style="padding-top: 20px;">
+            <div class="row db-prop-row">
+                <div class="col-xs-12 db-col-left">
+                    <div style="width:40%;float:left;margin-top: 5px;">
+                        <span>Ruler Unit</span>
+                    </div>
+                    <div style="width:60%;float:right">
+                        <div class="db-text-input">
+                            <ejs-dropdownlist id="rulerUnit" [dataSource]='rulerUnitDatasource' value='Pixel' (change)='rulerUnitChange($event)'></ejs-dropdownlist>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="row db-prop-row" style="margin-top: 10px;">
             <div class="col-xs-12 db-col-left">
@@ -54,7 +80,7 @@
                 </div>
                 <div style="width:60%;float:right">
                     <div class="db-text-input">
-                        <ejs-dropdownlist id='games' #sample [dataSource]='scrollLimitDatasource' (change)='scrollLimitChange($event)' [value]='value' ></ejs-dropdownlist>
+                        <ejs-dropdownlist id='scrollLimitDropdown' #sample [dataSource]='scrollLimitDatasource' (change)='scrollLimitChange($event)' [value]='value' ></ejs-dropdownlist>
                     </div>
                 </div>
             </div>
@@ -168,13 +194,13 @@
                     </div>
                 </div>
             </div>
-        </div>    
+        </div>
     </div>
 </div>
 </div>
 <div id="action-description">
     <p>
-        This example illustrates how to scroll a diagram using vertical and horizontal scrollbars. The scroll limit property helps limit the scrolling area.
+        This example illustrates how to scroll a diagram using vertical and horizontal scrollbars. The scroll limit property helps limit the scrolling area. The Restrict Negative Axis Drag option prevents panning into negative coordinates, and the Ruler Unit option changes the ruler measurement unit.
     </p>
 </div>
 <div id="description">
@@ -185,7 +211,13 @@
         The scrollSettings <code>scrollLimit</code> property allows you to define the scrollable region of a Diagram. You may scroll inside the designated region if the scrollLimit is set to <code>limited</code>. When the scrollLimit is set to <code>Diagram</code>, you can scroll within the Diagram content. When the scrollLimit is set to <code>Infinity</code>, it allows infinite scrolling.
     </p>
     <p>
-        The scrollSettings <code>autoScrollBorder</code> property is used to specify the distance from the edge of a control at which auto-scrolling should occur. 
+        The scrollSettings <code>restrictNegativeAxis</code> property prevents the diagram from being dragged into negative axis coordinates. Enable the <b>Restrict Negative Axis Drag</b> checkbox to toggle it at runtime.
+    </p>
+    <p>
+        The rulerSettings <code>measurementUnit</code> property defines the unit used by the rulers. Use the <b>Ruler Unit</b> dropdown to switch between <code>Pixel</code>, <code>Point</code>, <code>Inch</code>, <code>Centimeter</code>, and <code>Millimeter</code>.
+    </p>
+    <p>
+        The scrollSettings <code>autoScrollBorder</code> property is used to specify the distance from the edge of a control at which auto-scrolling should occur.
     </p>
     <br>
 </div>

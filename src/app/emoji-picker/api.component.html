@@ -1,0 +1,119 @@
+<div class="control-section" id="emoji-api">
+    <div class="api-layout">
+        
+        <div class="api-left-column">
+            <!-- Emoji Picker preview -->
+            <section class="api-preview">
+                <div class="api-preview-header">
+                    <h3>Emoji Picker playground</h3>
+                    <p>Open the picker, then adjust its properties to see the changes live.</p>
+                </div>
+                <div class="api-picker-actions">
+                    <ejs-emojipicker *ngIf="!destroyed" id="api-picker" #picker
+                        [enableSearch]="state.enableSearch" [showRecent]="state.showRecent" [disabled]="state.disabled"
+                        [enableRtl]="state.enableRtl" [enablePersistence]="state.enablePersistence" [items]="state.items"
+                        [iconCss]="state.iconCss" [popupWidth]="state.popupWidth" [popupHeight]="state.popupHeight"
+                        (created)="onCreated(picker)"
+                        (beforeOpen)="logEvent('beforeOpen', 'event is called')"
+                        (open)="logEvent('open', 'event is called')"
+                        (search)="onSearch($event)"
+                        (select)="onSelect($event)"
+                        (beforeClose)="onBeforeClose($event)"
+                        (close)="logEvent('close', 'event is called')"
+                        (destroyed)="logEvent('destroyed', 'event is called')">
+                    </ejs-emojipicker>
+                    <p id="api-selection" aria-live="polite">
+                        {{ selection }}
+                    </p>
+                </div>
+            </section>
+            <!-- Event Log -->
+            <section class="api-event-log">
+                <div class="api-log-heading">
+                    <div>
+                        <h4>Event log</h4>
+                        <p class="api-hint">Latest 20 entries</p>
+                    </div>
+                    <button id="api-clear" type="button" class="e-btn e-primary" (click)="clearLog()">
+                        Clear
+                    </button>
+                </div>
+                <ol id="api-events"
+                    aria-label="Picker events"
+                    aria-live="polite"
+                    aria-relevant="additions">
+                    <li *ngFor="let entry of events" [title]="entry.time">
+                        <strong class="api-event-name">{{ entry.name }}</strong>
+                        <span class="api-event-description"> {{ entry.description }}</span>
+                        <span class="api-event-detail" *ngIf="entry.detail"> — {{ entry.detail }}</span>
+                    </li>
+                </ol>
+            </section>
+        </div>
+        
+        <aside class="api-sidebar">
+            <!-- Properties -->
+            <section class="api-properties">
+                <h3>Properties</h3>
+                <div class="api-property">
+                    <label for="api-enableSearch">Enable search</label>
+                    <input id="api-enableSearch" type="checkbox" [checked]="state.enableSearch" (change)="update({ enableSearch: $any($event.target).checked })">
+                </div>
+                <div class="api-property">
+                    <label for="api-showRecent">Show recent</label>
+                    <input id="api-showRecent" type="checkbox" [checked]="state.showRecent" (change)="update({ showRecent: $any($event.target).checked })">
+                </div>
+                <div class="api-property">
+                    <label for="api-disabled">Disabled</label>
+                    <input id="api-disabled" type="checkbox" [checked]="state.disabled" (change)="update({ disabled: $any($event.target).checked })">
+                </div>
+                <div class="api-property">
+                    <label for="api-enableRtl">Right to left</label>
+                    <input id="api-enableRtl" type="checkbox" [checked]="state.enableRtl" (change)="update({ enableRtl: $any($event.target).checked })">
+                </div>
+                <div class="api-property">
+                    <label for="api-enablePersistence">Persistence</label>
+                    <input id="api-enablePersistence" type="checkbox" [checked]="state.enablePersistence" (change)="update({ enablePersistence: $any($event.target).checked })">
+                </div>
+                <div class="api-property">
+                    <label for="api-icon">Icon</label>
+                    <ejs-dropdownlist id="api-icon" cssClass="emoji-api-options" [dataSource]="iconOptions" value="Smile" (change)="onIconChange($event)"></ejs-dropdownlist>
+                </div>
+                <div class="api-property">
+                    <label for="api-popupWidth">Popup width (px)</label>
+                    <ejs-numerictextbox id="api-popupWidth" [min]="240" [max]="480" format="n0" [decimals]="0" [validateDecimalOnType]="true" placeholder="auto" [showClearButton]="true" (change)="onSizeChange('popupWidth', $event)"></ejs-numerictextbox>
+                </div>
+                <div class="api-property">
+                    <label for="api-popupHeight">Popup height (px)</label>
+                    <ejs-numerictextbox id="api-popupHeight" [min]="200" [max]="400" format="n0" [decimals]="0" [validateDecimalOnType]="true" placeholder="auto" [showClearButton]="true" (change)="onSizeChange('popupHeight', $event)"></ejs-numerictextbox>
+                </div>
+            </section>
+            <!-- Methods -->
+            <section class="api-methods-section">
+                <h3>Methods</h3>
+                <div class="api-methods">
+                    <button id="api-show" type="button" class="e-btn e-primary" [disabled]="destroyed" (click)="callMethod('show')">Show</button>
+                    <button id="api-hide" type="button" class="e-btn e-primary" [disabled]="destroyed" (click)="callMethod('hide')">Hide</button>
+                    <button id="api-toggle" type="button" class="e-btn e-primary" [disabled]="destroyed" (click)="callMethod('toggle')">Toggle</button>
+                    <button id="api-focusIn" type="button" class="e-btn e-primary" [disabled]="destroyed" (click)="callMethod('focusIn')">Focus in</button>
+                    <button id="api-lifecycle" type="button" class="e-btn e-primary" (click)="toggleLifecycle()">{{ destroyed ? 'Re-create' : 'Destroy' }}</button>
+                </div>
+            </section>
+        </aside>
+    </div>
+</div>
+<div id="action-description">
+    <p>This sample demonstrates the Emoji Picker properties, methods, and events through an interactive playground with options to configure the component and monitor its events.</p>
+</div>
+
+<div id="description">
+    <ul>
+        <li>Demonstrates dynamic configuration of properties, including <code>enableSearch</code>, <code>showRecent</code>, <code>disabled</code>, <code>enableRtl</code>, and <code>enablePersistence</code>.</li>
+        <li>Demonstrates trigger icon customization using <code>iconCss</code> and popup sizing using <code>popupWidth</code> and <code>popupHeight</code>.</li>
+        <li>Demonstrates the <code>show()</code>, <code>hide()</code>, <code>toggle()</code>, and <code>focusIn()</code> methods.</li>
+        <li>Provides options to destroy and recreate the Emoji Picker instance.</li>
+        <li>Displays component lifecycle and interaction events, including <code>created</code>, <code>beforeOpen</code>, <code>open</code>, <code>search</code>, <code>select</code>, <code>beforeClose</code>, <code>close</code>, and <code>destroyed</code>.</li>
+        <li>Displays selected emoji details and search query results in the event log.</li>
+        <li>Maintains the latest 20 event entries and provides an option to clear the event log.</li>
+    </ul>
+</div>

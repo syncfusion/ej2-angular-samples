@@ -1,0 +1,125 @@
+<div class="control-section">
+    <div class="col-md-8">
+        <ejs-chart #chart style='display:block;' id='chartcontainer' [primaryXAxis]='primaryXAxis' [primaryYAxis]='primaryYAxis'
+            [chartArea]='chartArea' [title]='title' [subTitle]='subTitle' [legendSettings]='legendSettings' [tooltip]='tooltip'
+            [width]='width' [height]='height' (load)='load($event)'>
+            <e-series-collection>
+                <e-series [dataSource]='data' type='Column' name='Electricity generation' xName='country' yName='generation'
+                    columnWidth='0.62' [cornerRadius]='cornerRadius' [marker]='marker'>
+                </e-series>
+            </e-series-collection>
+        </ejs-chart>
+    </div>
+    <div class="col-md-4 property-section">
+        <div class="property-panel-section">
+            <div class="property-panel-header">Properties</div>
+            <div class="property-panel-content">
+                <table id="property" class="property-panel-table" title="Properties" style="width: 100%">
+                    <tr style="height: 50px">
+                        <td style="width: 40%">
+                            <div>Enable axis break</div>
+                        </td>
+                        <td style="width: 60%">
+                            <div>
+                                <ejs-checkbox id="breakEnable" [checked]="true" (change)="enableChange($event)"></ejs-checkbox>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr style="height: 50px">
+                        <td style="width: 40%">
+                            <div>Break start</div>
+                        </td>
+                        <td style="width: 60%">
+                            <div>
+                                <ejs-numerictextbox id="breakStart" [value]="5000" [min]="0" [max]="breakMax" [step]="breakStep" format="n0" (change)="startChange($event)"></ejs-numerictextbox>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr style="height: 50px">
+                        <td style="width: 40%">
+                            <div>Break end</div>
+                        </td>
+                        <td style="width: 60%">
+                            <div>
+                                <ejs-numerictextbox id="breakEnd" [value]="10000" [min]="0" [max]="breakMax" [step]="breakStep" format="n0" (change)="endChange($event)"></ejs-numerictextbox>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr style="height: 50px">
+                        <td style="width: 40%">
+                            <div>Line type</div>
+                        </td>
+                        <td style="width: 60%">
+                            <div>
+                                <ejs-dropdownlist id="breakLineType" [dataSource]="lineTypes" value="Wave" (change)="lineTypeChange($event)"></ejs-dropdownlist>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr style="height: 50px">
+                        <td style="width: 40%">
+                            <div>Gap</div>
+                        </td>
+                        <td style="width: 60%">
+                            <div>
+                                <input type="range" name="breakGap" value="14" min="4" max="40" step="2"
+                                    (touchmove)="gapChange($event)" (change)="gapChange($event)"
+                                    autocomplete="off" id="breakGap" style="width:100%" aria-label="Gap">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr style="height: 50px">
+                        <td style="width: 40%">
+                            <div>Fill</div>
+                        </td>
+                        <td style="width: 60%">
+                            <div>
+                                <input ejs-colorpicker id="breakFill" value="#CBD5E1" mode="Palette" [showButtons]="false" (change)="fillChange($event)" />
+                            </div>
+                        </td>
+                    </tr>
+                    <tr style="height: 50px">
+                        <td style="width: 40%">
+                            <div>Opacity</div>
+                        </td>
+                        <td style="width: 60%">
+                            <div>
+                                <input type="range" name="breakOpacity" value="1" min="0" max="1" step="0.1"
+                                    (touchmove)="opacityChange($event)" (change)="opacityChange($event)"
+                                    autocomplete="off" id="breakOpacity" style="width:100%" aria-label="Opacity">
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="action-description">
+    <p>
+        This sample demonstrates the axis break feature in the chart, which hides a range of Y-axis values that contains no data points.
+    </p>
+</div>
+<div id="description">
+    <p>
+        In this example, a break on the Y-axis hides the empty range between the United States (4,520 TWh of electricity in 2025) and China (10,583 TWh), so the nine smaller producers are not compressed at the bottom of the chart. An axis break changes only how the axis is drawn and does not modify the data. The China column crosses the break, and its data label still shows the actual value. Use the properties panel to enable or disable the break, change the range it hides with <b>Break start</b> and <b>Break end</b>, and customize its <b>Line type</b>, <b>Gap</b>, <b>Fill</b> and <b>Opacity</b>.
+    </p>
+    <p>
+        Axis breaks are configured in the <code>breaks</code> collection of an axis. The <code>enable</code> property shows or hides the break, and the <code>start</code> and <code>end</code> properties define the range of axis values to hide. The <code>gap</code> property sets the space, in pixels, between the two sections of the axis. The <code>lineType</code> property sets the style of the break indicator: <code>Wave</code>, <code>ZigZag</code>, <code>Curve</code>, <code>Straight</code> or <code>None</code>. The <code>fill</code> and <code>opacity</code> properties customize the color and transparency of the break region. The <code>amplitude</code>, <code>frequency</code> and <code>border</code> properties are set in the sample code to shape the wave and outline the break.
+    </p>
+    <p><code>Tooltip</code> is enabled in this example. To see the tooltip in action, hover over a point or tap on a point in touch-enabled devices.</p>
+    <p style="font-weight: 500"><b>Injecting Module</b></p>
+    <p>
+        Chart component features are segregated into individual feature-wise modules. To use the axis break, inject
+        <code>AxisBreakService</code> into the <code>&#64;NgModule.providers</code> section. This sample also injects
+        <code>ColumnSeriesService</code>, <code>CategoryService</code>, <code>DataLabelService</code> and <code>TooltipService</code>.
+    </p>
+    <p>
+        More information on axis customization can be found in this
+        <a target="_blank" href="https://help.syncfusion.com/chart-sdk/angular/charts/axis/axis-customization" aria-label="Navigate to the documentation for axis customization in Angular Chart control">documentation section</a>.
+    </p>
+</div>
+<style>
+    #control-container {
+        padding: 0px !important;
+    }
+</style>

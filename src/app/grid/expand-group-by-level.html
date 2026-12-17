@@ -1,0 +1,42 @@
+<div id="action-description">
+    <p>This sample demonstrates the Data Grid Expand Group by Level feature. It expands grouped records to a specified level, improving data visibility and enabling easier navigation through hierarchical data.</p>
+</div>
+<div class="control-section">
+    <ejs-grid
+        [dataSource]="data"
+        [allowSorting]="true"
+        [allowFiltering]="true"
+        [filterSettings]="filterSettings"
+        [allowGrouping]="true"
+        [groupSettings]="groupOptions"
+        [allowPaging]="true"
+        [pageSettings]="pageSettings"
+        height="400"
+    >
+        <e-columns>
+            <e-column field="accountId" headerText="Account ID" width="150" isPrimaryKey="true"></e-column>
+            <e-column field="fullName" headerText="Full Name" width="180"></e-column>
+            <e-column field="state" headerText="State" width="160"></e-column>
+            <e-column field="portfolioType" headerText="Portfolio Type" width="160"></e-column>
+            <e-column field="balanceUsd" headerText="Balance (USD)" width="150" format="C2" textAlign="Right"></e-column>
+            <e-column field="ytdReturnPct" headerText="YTD Return (%)" width="150" format="P2" textAlign="Right"></e-column>
+            <e-column field="riskLevel" headerText="Risk Level" width="130"></e-column>
+        </e-columns>
+    </ejs-grid>
+    <div id="description">
+        <p>The Data Grid groups records by "State" and "PortfolioType" using the <code><a target="_blank" class="code" href="https://ej2.syncfusion.com/angular/documentation/api/grid/groupSettings#columns">groupSettings.columns</a></code> property. In this sample, only the first grouping level is expanded by default through the <code><a target="_blank" class="code" href="https://ej2.syncfusion.com/angular/documentation/api/grid/groupSettings#defaultexpanded">groupSettings.defaultExpanded</a></code> property, while the child groups remain collapsed.</p>
+        <p style="font-weight: 500"><strong>Injecting Module:</strong></p>
+        <p>
+            Data Grid component features are segregated into individual feature-wise modules. To use the grouping feature, inject
+            <code>GroupService</code> into the <code>providers</code> section.
+        </p>
+        <p>
+            More information on the grouping feature configuration can be found in this
+            <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/grid/groupSettingsModel/">documentation section</a>.
+        </p>
+        <p>
+            Looking for the full Angular Data Grid component overview, features, pricing, and documentation? Visit our
+            <a target="_blank" href="https://www.syncfusion.com/angular-components/angular-data-grid">Angular Data Grid component</a> page.
+        </p>
+    </div>
+</div>

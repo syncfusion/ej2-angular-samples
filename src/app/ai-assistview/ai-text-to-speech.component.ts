@@ -1,7 +1,7 @@
 import { Component, ViewChild, Inject} from '@angular/core';
-import { AIAssistViewModule, AIAssistViewComponent, ToolbarSettingsModel, ToolbarItemClickedEventArgs, PromptRequestEventArgs, PromptToolbarSettingsModel, ResponseToolbarSettingsModel, PromptModel } from '@syncfusion/ej2-angular-interactive-chat';
+import { AIAssistViewModule, AIAssistViewComponent, ToolbarSettingsModel, ToolbarItemClickedEventArgs, PromptRequestEventArgs, PromptModel } from '@syncfusion/ej2-angular-interactive-chat';
 import * as Marked from 'marked';
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 import {AIToastComponent} from '../common/ai-toast.component';
 
 @Component({
@@ -27,7 +27,6 @@ import {AIToastComponent} from '../common/ai-toast.component';
           ];
   }
   private abortController?: AbortController;
-  public enableStreaming: boolean = true;
   private stopStreaming: boolean = false;
 
    public promptsData = [
@@ -36,12 +35,12 @@ import {AIToastComponent} from '../common/ai-toast.component';
             response: "<div>AI stands for Artificial Intelligence, enabling machines to mimic human intelligence for tasks such as learning, problem-solving, and decision-making.</div>"
         }
     ];
-  public responseToolbarSettings: ResponseToolbarSettingsModel = {
+  public responseToolbarSettings: any = {
     items: [
-      { type: 'Button', iconCss: 'e-icons e-assist-copy', tooltip: 'Copy' },
-      { type: 'Button', iconCss: 'e-icons e-assist-audio', tooltip: 'Read Aloud' },
-      { type: 'Button', iconCss: 'e-icons e-assist-like', tooltip: 'Like' },
-      { type: 'Button', iconCss: 'e-icons e-assist-dislike', tooltip: 'Need Improvement' },
+      { iconCss: 'e-icons e-assist-copy', tooltip: 'Copy' },
+      { iconCss: 'e-icons e-assist-audio', tooltip: 'Read Aloud' },
+      { iconCss: 'e-icons e-assist-like', tooltip: 'Like' },
+      { iconCss: 'e-icons e-assist-dislike', tooltip: 'Need Improvement' },
     ],
   };
 
@@ -71,7 +70,10 @@ import {AIToastComponent} from '../common/ai-toast.component';
   public async onPromptRequest(args: PromptRequestEventArgs): Promise<void> {
     if (!args?.prompt?.trim() || !this.assistViewInstance) return;
     this.abortController = new AbortController();
-    const response = await getAIResponse(args as any, this.abortController);
-    this.assistViewInstance.addPromptResponse(response);
+    const result: any = await getOpenAIModelAssistview(args as any, this.abortController);
+    if (!result) {
+        return;
+    }
+    this.assistViewInstance.addPromptResponse(result.response);
   }
 }

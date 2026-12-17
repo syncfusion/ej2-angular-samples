@@ -1,11 +1,12 @@
 import { Component, ViewChild, ViewEncapsulation, Inject } from '@angular/core';
-import { AIAssistViewModule, AIAssistViewComponent, PromptRequestEventArgs, ToolbarSettingsModel, ToolbarItemClickedEventArgs } from '@syncfusion/ej2-angular-interactive-chat';
-import { ChangeEventArgs, DropDownListModule } from '@syncfusion/ej2-angular-dropdowns';
+import { AIAssistViewModule, AIAssistViewComponent, PromptRequestEventArgs } from '@syncfusion/ej2-angular-interactive-chat';
+import { DropDownListModule, ChangeEventArgs } from '@syncfusion/ej2-angular-dropdowns';
+
 import { SBDescriptionComponent } from '../common/dp.component';
 import { SBActionDescriptionComponent } from '../common/adp.component';
 
 import { defaultPromptResponseData, defaultSuggestions } from './promptResponseData';
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 
 type LoadingType = 'dot' | 'spinner' | 'text' | 'textIndicator';
 @Component({
@@ -55,44 +56,26 @@ export class AIAssistLoadingIndicatorComponent {
                             '<div class="assistview-dots"><span></span><span></span><span></span></div>' +
                        '</div>'
     };
-    public toolbarSettings: ToolbarSettingsModel = {
-        items: [{ iconCss: 'e-icons e-refresh', align: 'Right' }],
-        itemClicked: (args: ToolbarItemClickedEventArgs) => {
-            if (args.item.iconCss === 'e-icons e-refresh') {
-                this.loadingAIAssistView.prompts = [];
-                this.loadingAIAssistView.promptSuggestions = this.promptSuggestions;
-            }
-        }
+    public onLoadingTypeChange = (args: ChangeEventArgs): void => {
+        this.selectedLoadingType = args.value as LoadingType;
+        this.currentAnimationTemplate = this.loadingTypeTemplates[this.selectedLoadingType] || this.loadingTypeTemplates.dot;
+        this.loadingAIAssistView.responseAnimationTemplate = this.currentAnimationTemplate;
+        this.loadingAIAssistView.dataBind();
     };
     private abortController?: AbortController;
-    public created = (): void => {
-        this.setAnimationTemplate();
-    };
-    public onLoadingTypeChange(args: ChangeEventArgs): void {
-    const value = args.value as LoadingType;
-
-    this.selectedLoadingType = value;
-    this.currentAnimationTemplate =
-        this.loadingTypeTemplates[value] ||
-        this.loadingTypeTemplates.dot;
-
-    this.setAnimationTemplate();
-}
-    public setAnimationTemplate = (): void => {
-        if (this.loadingAIAssistView) {
-            const inst: any = this.loadingAIAssistView;
-            inst.responseAnimationTemplate = this.currentAnimationTemplate;
-            inst.dataBind();
-            if (inst.skeletonContainer) {
-                inst.skeletonContainer.innerHTML = this.currentAnimationTemplate;
-            }
-        }
-    };
     public promptRequest = async (args: PromptRequestEventArgs): Promise<void> => {
         this.abortController = new AbortController();
         const foundPrompt = this.prompts.find((promptObj) => promptObj.prompt === args.prompt);
-        const response = await getAIResponse(args as any, this.abortController);
-        this.loadingAIAssistView.addPromptResponse(response);
+        const result: any = await getOpenAIModelAssistview(args as any, this.abortController);
+        if (!result) {
+            return;
+        }
+        this.loadingAIAssistView.addPromptResponse(result.response);
         this.loadingAIAssistView.promptSuggestions = (foundPrompt?.suggestions as string[]) || this.promptSuggestions;
+    };
+    public stopRespondingClick = (): void => {
+        if (this.abortController) {
+            this.abortController.abort();
+        }
     };
 }

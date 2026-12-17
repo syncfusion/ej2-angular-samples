@@ -11,7 +11,7 @@ import { ChartAllModule } from '@syncfusion/ej2-angular-charts';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { Browser } from '@syncfusion/ej2-base';
 import { generativeSuggestions, promptsData, toolSystemPrompt } from './promptResponseData';
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 
 /**
  * Generative UI Component
@@ -48,9 +48,9 @@ export class AIAssistGenerativeUIComponent implements AfterViewInit {
   // Configuration Properties
   public currentChartConfig: any = {};
   public currentGridConfig: any = {};
-  public promptSuggestionsHeader: string = 'Suggested Prompts';
-  public enableStreaming: boolean = true;
+  // public promptSuggestionsHeader: string = 'Suggested Prompts';
   public showClearButton: boolean = true;
+  public uiTemplates: { [key: string]: any } = {};
   public promptSuggestions: string[] = generativeSuggestions;
   public prompts: any = [];
 
@@ -97,8 +97,73 @@ export class AIAssistGenerativeUIComponent implements AfterViewInit {
    * Angular lifecycle hook - Register tools after view initialization
    */
   ngAfterViewInit(): void {
-      this.registerTools();
+      this.uiTemplates = {
+        'weather-card': this.responseCardTemplate,
+        'chart-tool': this.responseChartTemplate,
+        'grid-tool': this.responseGridTemplate
+      };
       this.generativeAIAssistView.prompts = promptsData;
+  }
+
+  public onPromptRequest = async (args: PromptRequestEventArgs): Promise<void> => {
+    try {
+      const aiArgs: any = { prompt: args.prompt, systemPrompt: toolSystemPrompt };
+      const reply: any = await getOpenAIModelAssistview(aiArgs, new AbortController());
+      if (!reply) {
+        return;
+      }
+      const aiData: any = JSON.parse(reply.response || '{}');
+      const blocks: any[] = aiData.blocks || [{ blockType: 'text', content: 'We could not reach the AI service; please try again later.' }];
+      this.generativeAIAssistView.addPromptResponse({ blocks: blocks } as any);
+      this.showTools(blocks);
+    } catch (error) {
+      this.generativeAIAssistView.addPromptResponse('We could not reach the AI service; please try again later.');
+    }
+  };
+
+  private showTools(blocks: any[]): void {
+    const view: any = this.generativeAIAssistView;
+    const tool: any = (blocks || []).filter((block: any) => block && block.blockType === 'tool')[0];
+    const state: any = view.runtime && view.runtime.getState && view.runtime.getState();
+    const threads: any = state && state.threads;
+    const thread: any = threads && (threads[state.activeThreadId] || threads[Object.keys(threads)[0]]);
+    if (!tool || !thread) {
+      return;
+    }
+    Object.keys(thread.messages || {}).forEach((id: string) => {
+      const node: any = thread.messages[id];
+      if (!node || node.role !== 'assistant') {
+        return;
+      }
+      node.parts = node.parts || [];
+      if (node.parts.some((part: any) => part.type === 'ui')) {
+        return;
+      }
+      const textIndex: number = node.parts.findIndex((part: any) => part.type === 'text');
+      node.parts.splice(textIndex < 0 ? node.parts.length : textIndex + 1, 0, {
+        type: 'ui',
+        uiId: tool.toolName + '-' + id,
+        status: 'submitted',
+        spec: {
+          type: tool.toolName,
+          title: (tool.props && tool.props.title) || tool.toolName,
+          data: tool.props || {}
+        }
+      });
+    });
+    if (view.threadView && view.threadView.refresh) {
+      view.threadView.refresh();
+    }
+  }
+
+  public onChartResult(data: any): boolean {
+    this.processChartConfig((data && data.data) || {});
+    return true;
+  }
+
+  public onGridResult(data: any): boolean {
+    this.processGridConfig((data && data.data) || {});
+    return true;
   }
 
   private processChartConfig(args: any): any {
@@ -138,52 +203,4 @@ export class AIAssistGenerativeUIComponent implements AfterViewInit {
     this.currentGridConfig = gridConfig;
   }
 
-  /**
-   * Register custom tools for rendering in AI responses using Angular Components
-   */
-  private registerTools(): void {
-    if (!this.generativeAIAssistView) return;
-
-    // Register Weather Card Tool
-    (this.generativeAIAssistView as any).registerToolUI({
-      toolName: 'weather-card',
-      template: this.responseCardTemplate as any,
-    });
-
-    // Register Chart Tool using Angular ChartComponent
-    (this.generativeAIAssistView as any).registerToolUI({
-      toolName: 'chart-tool',
-      template: this.responseChartTemplate as any,
-      handler: (container: any, args: any) => {
-        this.processChartConfig(args);
-      }
-    });
-
-    // Register Grid Tool using Angular GridComponent
-    (this.generativeAIAssistView as any).registerToolUI({
-      toolName: 'grid-tool',
-      template: this.responseGridTemplate as any,
-      handler: (container: any, args: any) => {
-        this.processGridConfig(args);
-      }
-    });
-  }
-
-  public onPromptRequest = async (args: PromptRequestEventArgs) => {
-    try {
-      const aiArgs = {
-        prompt: args.prompt,
-        systemPrompt: toolSystemPrompt
-      };
-      const reply = await getAIResponse(aiArgs);
-      const jsonText = reply.response || '{}';
-      const aiData = JSON.parse(jsonText);
-
-      this.generativeAIAssistView.addPromptResponse({ 
-        blocks: aiData.blocks || [{ blockType: 'text', content: "We could not reach the AI service; please try again later." }] 
-      });
-    } catch (error) {
-      this.generativeAIAssistView.addPromptResponse("We could not reach the AI service; please try again later.");
-    }
-  };
 }

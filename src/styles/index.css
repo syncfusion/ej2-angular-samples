@@ -968,7 +968,6 @@ margin-right: 6px;
 .sdk-wrapper {
   width: 200px;
   height: 32px;
-  margin-top: 5px;
   margin-left: 8px;
   cursor: default;
   padding: 0px 10px;
@@ -6190,7 +6189,6 @@ body.fluent2-highcontrast,
     color: #c2c0c0;
     background:  #2B2831;
 }
-
 .fluent2-highcontrast .property-panel-section {
     background: #1C1B1F !important;
 }
@@ -6560,7 +6558,6 @@ cursor: pointer;
         display: block;
     }
 }
-
 
 /* ===== WCAG Button Styles ===== */
 .sb-wcag-btn {

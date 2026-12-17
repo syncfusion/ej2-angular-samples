@@ -1,0 +1,50 @@
+<div class="control-section">
+  <div class="content-wrapper">
+    <ejs-schedule #scheduleObj id="schedule" cssClass='summary-schedule' width='100%' height='650px'
+      [selectedDate]="selectedDate" [currentView]="currentView" [firstDayOfWeek]="firstDayOfWeek" startHour='08:00'
+      endHour='18:00' [timeScale]="timeScale" [allowDragAndDrop]="true" [allowResizing]="false"
+      [allowOverlap]="false" [rowAutoHeight]="false" [views]="views" [showQuickInfo]="false"
+      [eventSettings]="eventSettings" (popupOpen)="onPopupOpen($event)" (actionBegin)="onActionBegin($event)"
+      (dataBound)="onDataBound()" (actionComplete)="onActionComplete($event)">
+      <e-resources>
+        <e-resource field='MemberId' title='Member' name='Members' [allowMultiple]='false'
+          [dataSource]='members' textField='text' idField='id' colorField='color'>
+        </e-resource>
+      </e-resources>
+    </ejs-schedule>
+  </div>
+</div>
+
+<div id="action-description">
+  <p>
+    This sample demonstrates a summary row and summary column that show multiple KPIs in the Scheduler. In this sample,
+    the summary row shows the appointments, hours, and revenue for each time slot, and the
+    summary column shows the tasks, hours, and utilization for each team member in Timeline week view. In the Day view,
+    the summary row covers the whole day, and the summary column covers each hour. In the Month view, the summary row
+    shows the number of tasks for each day, and the grand total cell shows the total hours for the month.
+  </p>
+</div>
+
+<div id="description">
+  <p>
+    The <code>Summary</code> module is injected, and the summary is enabled with the <code>enable</code> option of
+    <code>summaryRow</code> and <code>summaryColumn</code>, configured separately for each view. The
+    <code>cellUnit</code> option defines the range each summary cell covers. In the Day view, the summary row uses
+    <code>Week</code> (the whole day) and the summary column uses <code>MajorSlot</code> (one hour). In the
+    Timeline Week view, the summary row uses <code>Hour</code> (one time slot) and the summary column uses the default
+    cell unit (one team member row). The grand total is shown where the summary row and column meet.
+  </p>
+  <p>
+    The Month view has a summary row only, with a <code>template</code> that shows the number of tasks for each day and
+    a <code>totalTemplate</code> that shows the hours for the visible month. The <code>group</code> option is set on the
+    Day and Timeline Week views, so the Month view is not grouped by resource.
+  </p>
+  <p>
+    Summary cells are rendered with the <code>template</code>, <code>labelTemplate</code>, and
+    <code>totalTemplate</code> options. The template receives the time range, resource data, and appointments of
+    the cell, so several KPIs can be shown in one cell.
+  </p>
+  <p>
+    Looking for the full Angular Scheduler component overview, features, pricing, and documentation? Visit our <a target="_blank" href="https://www.syncfusion.com/scheduler-sdk/angular-scheduler">Angular Scheduler</a> component page.
+  </p>
+</div>

@@ -83,7 +83,7 @@
                         id='editor'
                         placeholder='Compose your email...'
                         [toolbarSettings]='toolbarSettings'
-                        [slashCommandSettings]='slashCommandSettings'>
+                        [dialogSettings]='dialogSettings' [extensions]='extensions'>
                     </ejs-richtexteditor-ui>
                 </div>
             </div>
@@ -112,4 +112,11 @@
         <li><code>Toast</code> &mdash; Displays a confirmation message when an email is sent or discarded.</li>
     </ul>
     <p>Click <strong>Send</strong> to clear the composer and show a success notification, or <strong>Discard</strong> to clear the composer and show a discard notification.</p>
+    <ul>
+        <li>
+            <code>dialogSettings.target</code> - Set to <code>'body'</code> to host the built-in dialogs on
+            <code>document.body</code> instead of inside the editor container, so that the insert image and table
+            dialogs are not clipped by the composer layout.
+        </li>
+    </ul>
 </div>

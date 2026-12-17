@@ -1,0 +1,102 @@
+        <div class="col-md-8 control-section">
+            <div class="csl-shell">
+                <div id="container"></div>
+                <p id="csl-count" class="csl-count"></p>
+            </div>
+        </div>
+        <div class="col-md-4 property-section">
+            <div class="property-panel-section">
+                <div class="property-panel-header">Properties</div>
+                <div class="property-panel-content">
+                <table id="property" title="Properties" style="width: 100%">
+                    <tr style="height: 50px">
+                        <td style="width: 55%">
+                            <div id="csl-smart-label">Smart Labels:</div>
+                        </td>
+                        <td style="width: 45%"><input type="checkbox" id="csl-smart" aria-labelledby="csl-smart-label"></td>
+                    </tr>
+                    <tr style="height: 50px">
+                        <td style="width: 55%">
+                            <div id="csl-overlap-label">Series Overlap:</div>
+                        </td>
+                        <td style="width: 45%">
+                            <select id="csl-overlap" aria-labelledby="csl-overlap-label">
+                                <option value="Hide">Hide</option>
+                                <option value="None">None</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr style="height: 50px">
+                        <td style="width: 55%">
+                            <div id="csl-pointer-label">Pointer Shape:</div>
+                        </td>
+                        <td style="width: 45%">
+                            <select id="csl-pointer" aria-labelledby="csl-pointer-label">
+                                <option value="Arrow">Arrow</option>
+                                <option value="None">None</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr style="height: 50px">
+                        <td style="width: 55%">
+                            <div id="csl-duplicates-label">Show Duplicate Labels:</div>
+                        </td>
+                        <td style="width: 45%"><input type="checkbox" id="csl-duplicates"
+                                aria-labelledby="csl-duplicates-label"></td>
+                    </tr>
+                    <tr style="height: 60px">
+                        <td style="width: 55%">
+                            <div id="csl-opacity-label">Connector Opacity:</div>
+                        </td>
+                        <td style="width: 45%">
+                            <div id="csl-opacity" aria-labelledby="csl-opacity-label"></div>
+                        </td>
+                    </tr>
+                </table>
+                </div>
+            </div>
+        </div>
+    <div id="action-description">
+        <p>
+            This sample tracks solar's share of electricity generation with Our World in Data figures. It demonstrates
+            smart
+            data labels, which keep labels readable where several countries' lines converge, on an Area series.
+        </p>
+    </div>
+    <div id="description">
+        <p>
+            China, India, Japan, Brazil and the United Kingdom are shown by default; select World, the United States,
+            Germany or
+            Australia in the legend to add them. As their values converge, their labels compete for the same space.
+            Setting
+            <code>enableSmartLabels</code> on the chart checks every label against the other labels, markers, series
+            shapes
+            and chart bounds, and moves an overlapping label to free space with a connector line back to its point. Turn
+            <b>Smart labels</b> off to compare.
+        </p>
+        <p>
+            Each series sets <code>marker.dataLabel.smartLabelSettings</code>. <code>seriesOverlapAction</code> set to
+            <code>Hide</code> hides a label only when no free position avoids the series elements.
+            <code>pointerShape</code>
+            and <code>connectorLineStyle.opacity</code> style the connector. <code>showDuplicateLabels</code> set to
+            <code>false</code> keeps one label when two series share a point and the label text; add World and the
+            United
+            States from the legend, whose shares match in several years, and switch <b>Show duplicate labels</b> to
+            compare.
+        </p>
+        <p>
+            Figures come from Our World in Data, based on Ember and the Energy Institute (CC BY 4.0), and are bundled
+            with the sample.
+        </p>
+        <p style="font-weight: 500"><b>Injecting Module</b></p>
+        <p>
+            Chart component features are segregated into individual feature-wise modules. To use data labels, inject the
+            <code>DataLabel</code> module using the <code>Chart.Inject(DataLabel)</code> method.
+        </p>
+        <p>
+            More information on data labels can be found in this
+            <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/chart/data-labels"
+                aria-label="Navigate to the documentation for Data Labels in Angular Chart control">documentation
+                section</a>.
+        </p>
+    </div>

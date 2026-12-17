@@ -1,0 +1,21 @@
+<div class="control-section">
+    <div class="sample-container">
+        <div class="default-section">
+            <div class="vh-options">
+                <label for="user">User</label>
+                <ejs-dropdownlist id="user" [dataSource]="users" [fields]="userFields" [value]="'selma-rose'" [valueTemplate]="userTemplate" [itemTemplate]="userTemplate" [width]="240" (change)="onUserChange($event)"></ejs-dropdownlist>
+            </div>
+            <ejs-richtexteditor-ui id="editor" #editor [value]="value" [height]="560" [toolbarSettings]="toolbarSettings" [extensions]="extensions" [versionHistorySettings]="versionHistorySettings"></ejs-richtexteditor-ui>
+        </div>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates how to save and restore versions of a document in the Modern Rich Text Editor. Select the <b>VersionHistory</b> toolbar item to open the History panel.</p>
+</div>
+
+<div id="description">
+    <p>The Modern Rich Text Editor saves versions of the document when the <code>versionHistoryExtension</code> is loaded. Use the <b>VersionHistory</b> toolbar item to open the History panel, where you can save the current revision, view an earlier version and restore it.</p>
+    <p>The <code>versionHistorySettings.storage</code> property keeps the saved versions. This sample uses <code>IndexedDbVersionHistoryStorage</code>, and <code>versionHistorySettings.documentId</code> identifies the document whose history is shown.</p>
+    <p>Choose a user in the <b>User</b> dropdown. The selected user is recorded as the creator of new versions.</p>
+</div>

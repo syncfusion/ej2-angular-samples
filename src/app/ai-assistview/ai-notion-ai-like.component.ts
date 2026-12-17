@@ -7,9 +7,7 @@ import {
   ToolbarItemClickedEventArgs,
   AttachmentSettingsModel,
   SpeechToTextSettingsModel,
-  ToolbarSettingsModel,
-  FooterToolbarSettingsModel,
-  ResponseToolbarSettingsModel
+  ToolbarSettingsModel
 } from '@syncfusion/ej2-angular-interactive-chat';
 import { ButtonModule, FabComponent, FabModule } from '@syncfusion/ej2-angular-buttons';
 import { DropDownButtonModule, DropDownButton, MenuEventArgs, ItemModel } from '@syncfusion/ej2-angular-splitbuttons';
@@ -18,7 +16,7 @@ import { SidebarModule, Sidebar } from '@syncfusion/ej2-angular-navigations';
 import { ToastModule, Toast } from '@syncfusion/ej2-angular-notifications';
 import { Switch, ChangeEventArgs } from '@syncfusion/ej2-buttons';
 import { notionSuggestions, iconMapByIndex, modelIcons } from './promptResponseData';
-import { getAIResponse } from '../common/ai-service';
+import { getOpenAIModelAssistview } from '../common/ai-service';
 
 @Component({
   selector: 'control-content',
@@ -133,57 +131,7 @@ export class NotionAICloneAssistComponent {
     }
   };
 
-  public footerToolbarSettings: FooterToolbarSettingsModel = {
-    toolbarPosition: 'Bottom',
-    items: [
-      {
-        iconCss: 'e-icons e-assist-attachment-icon',
-        align: 'Left',
-        tooltip: 'Attach File'
-      },
-      {
-        iconCss: 'e-icons e-settings',
-        align: 'Left',
-        tooltip: 'Settings',
-        template: '<button id="settings-icon"></button>'
-      },
-      {
-        iconCss: 'e-icons e-edit',
-        align: 'Left',
-        tooltip: 'Edit access',
-        visible: false
-      },
-      {
-        iconCss: 'e-icons e-time-zone',
-        align: 'Left',
-        tooltip: 'Web access',
-        visible: false
-      },
-      {
-        align: 'Right',
-        text: 'Auto',
-        template: '<button id="custombtn">Auto</button>'
-      },
-      {
-        iconCss: 'e-icons e-assist-speech-to-text',
-        align: 'Right'
-      },
-      {
-        iconCss: 'e-icons e-assist-send',
-        align: 'Right'
-      }
-    ],
-    itemClick: (args: ToolbarItemClickedEventArgs) => {
-      if (
-        args.item.iconCss === 'e-icons e-edit' ||
-        args.item.iconCss === 'e-icons e-time-zone'
-      ) {
-        this.settingsBtnObj.toggle();
-      }
-    }
-  };
-
-  public responseToolbarSettings: ResponseToolbarSettingsModel = {
+  public responseToolbarSettings: any = {
     items: [
       {
         iconCss: 'e-icons e-assist-copy'
@@ -210,7 +158,11 @@ export class NotionAICloneAssistComponent {
       prompt: content,
       attachedFiles: args.attachedFiles || []
     };
-    this.aiAssistView.addPromptResponse(await getAIResponse(modifiedArgs as any, this.abortController));
+    const result: any = await getOpenAIModelAssistview(modifiedArgs as any, this.abortController);
+    if (!result) {
+        return;
+    }
+    this.aiAssistView.addPromptResponse(result.response);
     if (!this.isFirstSessionAdded && !this.activeSessionId) {
       this.createNewSession(true);
       this.isFirstSessionAdded = true;
@@ -259,7 +211,7 @@ export class NotionAICloneAssistComponent {
         this.updateModelIcon(currentModel);
       }
     });
-    this.btnObj.appendTo('#custombtn');
+    // this.btnObj.appendTo('#custombtn');
 
     // Initialize Settings dropdown
     let settingsItems = [

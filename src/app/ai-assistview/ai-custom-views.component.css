@@ -1,6 +1,7 @@
 
 .views-aiassistview {
-    width: max(50%, 500px);
+    height: 620px;
+    width: 70vw;
     margin: 30px auto;
 }
 

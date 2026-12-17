@@ -16,7 +16,7 @@
   </div>
 <div class="col-lg-10 control-section">
             <div class="content-wrapper" style="width:100%;background: white">
-                <ejs-diagram #diagram id="diagram" width="100%" height="550px" [getConnectorDefaults]='connectorDefaults' [getNodeDefaults]='nodeDefaults' [nodes]="nodes" [connectors]="connectors"  (created)="created($event)" (selectionChange)="selectionChange($event)" [getCustomTool]="getCustomTool"
+                <ejs-diagram #diagram id="diagram" width="100%" height="550px" [getConnectorDefaults]='connectorDefaults' [getNodeDefaults]='nodeDefaults' [nodes]="nodes" [connectors]="connectors"  (created)="created($event)" (load)="load()" (selectionChange)="selectionChange($event)" [getCustomTool]="getCustomTool"
                 [selectedItems]="selectedItems" [contextMenuSettings]="contextMenuSettings" [rulerSettings]="{showRulers: true}">
                 </ejs-diagram>
             </div>

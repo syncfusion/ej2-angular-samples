@@ -2,49 +2,76 @@
     <div class="sample-container">
         <div class="default-section">
             <ejs-richtexteditor-ui
-                id='editor'
+                id="editor"
                 #editor
-                [slashCommandSettings]='slashCommandSettings'
-                [placeholder]='placeholder'>
+                [slashCommandSettings]="slashCommandSettings"
+                [toolbarSettings]="toolbarSettings"
+                [placeholder]="placeholder"
+                [extensions]="extensions">
             </ejs-richtexteditor-ui>
         </div>
     </div>
 </div>
 
 <div id="action-description">
-    <p>This sample demonstrates the <code>SlashCommand</code> feature of the Rich Text Editor UI, which allows
-        users to apply formatting such as headings, lists, blockquotes, and tables, as well as execute custom
-        commands within the editor. The slash command menu can be triggered by typing the "/" character in the
-        editor.</p>
+    <p>
+        This sample demonstrates the <code>SlashCommand</code> feature of the Rich Text Editor UI.
+        Typing <code>/</code> opens a command menu that provides quick access to built-in formatting
+        options and custom commands. In addition to standard formatting items, the sample includes
+        custom <strong>Meeting Notes</strong> and <strong>Signature</strong> commands that insert
+        predefined content templates into the editor.
+    </p>
 </div>
 
 <div id="description">
-    <p>In this example, the slash command menu is enabled by setting the <code>enable</code> property within
-        <code>slashCommandSettings</code> to <code>true</code>.</p>
-    <p>This example includes two <strong>Custom Slash Command items</strong> that allow you to easily insert
-        meeting notes and a signature into the content.</p>
-    <p>The slash command menu is configured with the following properties:</p>
+    <p>
+        The slash command feature is provided as an extension. To use it, add the
+        <code>slashCommandExtension</code> to the <code>extensions</code> collection of the editor.
+        This sample uses the <code>basicExtension</code> preset along with the
+        <code>slashCommandExtension</code>, <code>checklistExtension</code>,
+        <code>collapsibleExtension</code>, <code>calloutExtension</code>,
+        <code>imageExtension</code>, and <code>tableExtension</code> so that all
+        related formatting options are available through the slash command menu.
+    </p>
+    <p>
+        Once the <code>slashCommandExtension</code> is configured, typing
+        <code>/</code> in the editor opens the slash command menu. Users can quickly
+        insert and format content using built-in commands such as headings, lists,
+        tables, images, checklists, collapsible sections, and callouts without
+        accessing the toolbar.
+    </p>
+    <p>
+        An item is displayed in the slash command menu only when the extension that
+        provides it is loaded. For example, the <code>Checklist</code> item requires
+        the <code>checklistExtension</code>, the collapsible items require the
+        <code>collapsibleExtension</code>, and the <code>Info</code>,
+        <code>Warning</code>, <code>Error</code>, <code>Success</code>, and
+        <code>Note</code> items require the <code>calloutExtension</code>.
+    </p>
+    <p><strong>Custom Slash Command Items</strong></p>
+    <p>
+        This sample also demonstrates how to add custom slash command items using the
+        <code>slashCommandSettings.items</code> property. Two custom commands,
+        <strong>Meeting Notes</strong> and <strong>Signature</strong>, are added to
+        the slash command menu.
+    </p>
     <ul>
-        <li><code>enable</code>: Enables or disables the slash command menu in the editor. The default value is
-            <code>false</code>.</li>
-        <li><code>items</code>: Defines the items displayed in the slash command popup. Custom items can also be
-            added, and their actions can be handled using the <code>slashCommanditemSelect</code> event.</li>
+        <li>
+            <strong>Meeting Notes</strong> inserts a predefined meeting notes template
+            containing sections for attendees, date and time, agenda, discussed items,
+            and action items.
+        </li>
+        <li>
+            <strong>Signature</strong> inserts a predefined signature block that can
+            be used in emails, documents, or meeting summaries.
+        </li>
     </ul>
-    <p><strong>Adding Custom Slash Command Items</strong></p>
-    <p>The custom items can be added to the slash command menu by defining the <code>items</code> child property
-        within <code>slashCommandSettings</code>. The <code>items</code> property accepts a string of built-in
-        items and also an array of objects, where each object represents a custom slash command item. These
-        objects can include the following properties:</p>
+    <p>Custom slash command items can be defined using the following properties:</p>
     <ul>
-        <li><code>text</code> &mdash; Sets the text displayed for the slash command item.</li>
-        <li><code>command</code> &mdash; Specifies the action to be executed when the slash command item is
-            clicked.</li>
-        <li><code>type</code> &mdash; Groups related items within the slash command menu.</li>
-        <li><code>iconCss</code> &mdash; Sets the CSS class for the icon associated with the item.</li>
-        <li><code>description</code> &mdash; Provides a description for the slash command item.</li>
+        <li><code>text</code> - Specifies the display text shown in the slash command menu.</li>
+        <li><code>command</code> - Identifies the custom action to execute when the item is selected.</li>
+        <li><code>type</code> - Specifies the item category. Use <code>Custom</code> for custom commands.</li>
+        <li><code>iconCss</code> - Specifies the icon displayed for the slash command item.</li>
+        <li><code>description</code> - Provides additional information about the command.</li>
     </ul>
-    <p><strong>Injecting the SlashCommand Module</strong></p>
-    <p>The <code>SlashCommand</code> feature is provided as an injectable module. To use it, register the
-        <code>SlashCommandService</code> in the component's <code>providers</code> array so the editor can
-        resolve the module through Angular's dependency injection.</p>
 </div>

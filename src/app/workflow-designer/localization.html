@@ -1,0 +1,18 @@
+<div class="col-lg-12 control-section">
+    <ejs-workflowdesigner #workflow id="workflow"
+        style="border: 1px solid #e5e7eb;"
+        height="620px"
+        locale="fr"
+        (notificationRequested)="onNotifyRequested($event)"
+        (created)="onCreated()">
+    </ejs-workflowdesigner>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates the localization support of the Angular Workflow Designer. The whole designer interface is shown in French.</p>
+</div>
+
+<div id="description">
+    <p>The Workflow Designer reads captions, tooltips, help text, messages, and accessible names from the <code>workflow-designer</code> locale module. Register the translations using <code>L10n.load</code>, and set the <code>locale</code> property to the required culture name, such as <code>fr</code> for French. Untranslated keys fall back to English.</p>
+    <p>Select a step, open the step collection, or select <strong>Execute</strong> to view the translated text in the Properties panel, dialogs, and execution log. Step names, form labels, and sticky notes are part of the workflow data and must be translated separately.</p>
+</div>

@@ -1,422 +1,153 @@
 <script src="script/diagram-common.ts"></script>
-<style>
-    @font-face {
-        font-family: 'e-bpmn-icons';
-        src: url(data:application/x-font-ttf;charset=utf-8;base64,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cgBvACAAUwB0AHUAZABpAG8AdwB3AHcALgBzAHkAbgBjAGYAdQBzAGkAbwBuAC4AYwBvAG0AAAAAAgAAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAuAQIBAwEEAQUBBgEHAQgBCQEKAQsBDAENAQ4BDwEQAREBEgETARQBFQEWARcBGAEZARoBGwEcAR0BHgEfASABIQEiASMBJAElASYBJwEoASkBKgErASwBLQEuAS8AClN1YnByb2Nlc3MMQ2FsbEFjdGl2aXR5BFNlbmQGU2NyaXB0Bk91dHB1dAZTaWduYWwPRXZlbnRTdWJQcm9jZXNzB0NvbXBsZXgFRXZlbnQGQWQtSG9jClBhcmFsbGVsTUkEQ2FsbARMaW5rCUV4Y2x1c2l2ZQRMb29wBUVycm9yCE11bHRpcGxlDEludGVybWVkaWF0ZQxCdXNpbmVzc1J1bGUEVXNlcglUZXJtaW5hdGUHTWVzc2FnZQdEZWZhdWx0BkNhbmNlbBJQYXJhbGxlbEV2ZW50QmFzZWQHU2VydmljZQpFc2NhbGF0aW9uBFRhc2sTRXhjbHVzaXZlRXZlbnRCYXNlZAxTZXF1ZW50aWFsTUkJSW5jbHVzaXZlBVN0YXJ0BVRpbWVyCkV2ZW50QmFzZWQMQ29tcGVuc2F0aW9uA0VuZAtUcmFuc2FjdGlvbgZNYW51YWwETm9uZRBQYXJhbGxlbE11bHRpcGxlC0NvbmRpdGlvbmFsCFBhcmFsbGVsG05vbmludGVycnVwdGluZ0ludGVybWVkaWF0ZRROb25pbnRlcnJ1cHRpbmdzdGFydBRJbnN0YW50aWF0aW5nUmVjZWl2ZQAAAAAA) format('truetype');
-        font-weight: normal;
-        font-style: normal;
-    }
-
-    .e-bpmn-icons {
-        font-family: 'e-bpmn-icons' !important;
-        font-size: 55px;
-        font-style: normal;
-        font-weight: normal;
-        font-variant: normal;
-        text-transform: none;
-        line-height: 1;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-    }
-
-    .e-Order:before {
-        content: "\e700";
-    }
-
-    .e-InBOCatchMessage:before {
-        content: "\e701";
-    }
-
-    .e-NoneEnd:before {
-        content: "\e723";
-    }
-
-    .e-DataObjectCollection:before {
-        content: "\e703";
-    }
-
-    .e-DataOutput:before {
-        content: "\e704";
-    }
-
-    .e-EscalationEnd:before {
-        content: "\e705";
-    }
-
-    .e-Activity:before {
-        content: "\e706";
-    }
-
-    .e-EventBasedGateway:before {
-        content: "\e721";
-    }
-
-    .e-CatchParallelMultiple:before {
-        content: "\e708";
-    }
-
-    .e-CatchMultipleIn:before {
-        content: "\e709";
-    }
-
-    .e-BoCatchCompensation:before {
-        content: "\e70a";
-    }
-
-    .e-TimerIntermediate:before {
-        content: "\e70b";
-    }
-
-    .e-NonInBoCatchParallelMultiple:before {
-        content: "\e70d";
-    }
-
-    .e-NonInBoTimerIntermediate:before {
-        content: "\e70e";
-    }
-
-    .e-ParallelEventBasedGatewaytostart:before {
-        content: "\e718";
-    }
-
-    .e-NonInMultiple:before {
-        content: "\e710";
-    }
-
-    .e-CompensationEnd:before {
-        content: "\e711";
-    }
-
-    .e-InError:before {
-        content: "\e70f";
-    }
-
-    .e-NonCatchMultipleIn:before {
-        content: "\e713";
-    }
-
-    .e-InCompensation:before {
-        content: "\e722";
-    }
-
-    .e-NonInEscalation:before {
-        content: "\e716";
-    }
-
-    .e-ThrowMultipleIn:before {
-        content: "\e717";
-    }
-
-    .e-InMessage:before {
-        content: "\e715";
-    }
-
-    .e-OutMessage:before {
-        content: "\e702";
-    }
-
-    .e-ScriptCall:before {
-        content: "\e703";
-    }
-
-    .e-UserCall:before {
-        content: "\e713";
-    }
-
-    .e-NonInThrowMessage:before {
-        content: "\e719";
-    }
-
-    .e-EvBaseGateTostartProcess:before {
-        content: "\e71a";
-    }
-
-    .e-InterruptingNone:before {
-        content: "\e71e";
-    }
-
-    .e-ThrowingIntermediate:before {
-        content: "\e711";
-    }
-
-    .e-DataOutputCollection:before {
-        content: "\e71c";
-    }
-
-    .e-ThrowEscalationIn:before {
-        content: "\e71d";
-    }
-
-    .e-ExclusiveGatewayWithMarker:before {
-        content: "\e70d";
-    }
-
-    .e-ErrorEnd:before {
-        content: "\e71f";
-    }
-
-    .e-ComplexGateway:before {
-        content: "\e707";
-    }
-
-    .e-NonInParallelMultiple:before {
-        content: "\e721";
-    }
-
-    .e-InSignal:before {
-        content: "\e705";
-    }
-
-    .e-NonInBoCatchEscalation:before {
-        content: "\e723";
-    }
-
-    .e-InclusiveGateway:before {
-        content: "\e71e";
-    }
-
-    .e-MultipleEnd:before {
-        content: "\e725";
-    }
-
-    .e-ThrowLinkin:before {
-        content: "\e70c";
-    }
-
-    .e-ParallelGateway:before {
-        content: "\e729";
-    }
-
-    .e-SignalEnd:before {
-        content: "\e728";
-    }
-
-    .e-TerminateEnd:before {
-        content: "\e714";
-    }
-
-    .e-BoCatchCompensationIn:before {
-        content: "\e72a";
-    }
-
-    .e-InTimer:before {
-        content: "\e720";
-    }
-
-    .e-ThrowCompensationIn:before {
-        content: "\e72c";
-    }
-
-    .e-InConditional:before {
-        content: "\e728";
-    }
-
-    .e-BoCatchCancelIn:before {
-        content: "\e72f";
-    }
-
-    .e-ThrowMessage:before {
-        content: "\e730";
-    }
-
-    .e-CatchLinkIn:before {
-        content: "\e731";
-    }
-
-    .e-Gateway:before {
-        content: "\e732";
-    }
-
-    .e-DataInputCollection:before {
-        content: "\e733";
-    }
-
-    .e-NonInSignal:before {
-        content: "\e734";
-    }
-
-    .e-DataInput:before {
-        content: "\e70c";
-    }
-
-    .e-InMultiple:before {
-        content: "\e710";
-    }
-
-    .e-InEscalation:before {
-        content: "\e71a";
-    }
-
-    .e-CancelEnd:before {
-        content: "\e717";
-    }
-
-    .e-DataObject:before {
-        content: "\e739";
-    }
-
-    .e-NonInBOCatchMessage:before {
-        content: "\e73a";
-    }
-
-    .e-ManualCall:before {
-        content: "\e725";
-    }
-
-    .e-InParallelMultiple:before {
-        content: "\e727";
-    }
-
-    .e-Flow:before {
-        content: "\e73d";
-    }
-
-    .e-DataStore:before {
-        content: "\e73e";
-    }
-
-    .e-NoneStart:before {
-        content: "\e71f";
-    }
-
-    .e-ServiceTask:before {
-        content: "\e719";
-    }
-
-    .e-InBoCatchEscalation:before {
-        content: "\e741";
-    }
-
-    .e-NonInConditional:before {
-        content: "\e742";
-    }
-
-    .e-BusinessRule:before {
-        content: "\e712";
-    }
-
-    .e-NonInTimer:before {
-        content: "\e744";
-    }
-
-    .e-MessageEnd:before {
-        content: "\e745";
-    }
-
-    .e-None:before {
-        content: "\e726";
-    }
-
-    .e-SequentialMI:before {
-        content: "\e71d";
-    }
-
-    .e-ParallelMI:before {
-        content: "\e70a";
-    }
-
-    .e-Loop:before {
-        content: "\e70e";
-    }
-
-    .e-Compensation:before {
-        content: "\e722";
-    }
-
-    .e-SubProcess:before {
-        content: "\e700";
-    }
-
-    .e-Task:before {
-        content: "\e71b";
-    }
-
-    .e-Call:before {
-        content: "\e70b";
-    }
-
-    .e-adhoc:before {
-        content: "\e709";
-    }
-
-    .e-Default:before {
-        content: "\e71b";
-    }
-
-    .e-Event:before {
-        content: "\e708";
-    }
-
-    .e-CallActivity:before {
-        content: "\e701";
-    }
-
-    .e-ExclusiveEventBased:before {
-        content: "\e71c";
-    }
-
-    .e-Noninterruptingstart:before {
-        content: "\e72b";
-    }
-
-    .e-NoninterruptingIntermediate:before {
-        content: "\e72a";
-    }
-
-    .e-InstantiatingReceive:before {
-        content: "\e72c";
-    }
-
-    .sb-bpmn-editor {
-        border-color: rgba(0, 0, 0, 0.12);
-        border-width: 1px 1px 1px 0px;
-        border-style: solid;
-    }
-
-    @media (max-width: 550px) {
-        .sb-bpmn-editor {
-            border-width: 0px 1px 1px;
-        }
-    }
-</style>
-
 <div id="action-description">
     <p>
-        This sample visualizes the hotel booking reservation system with built-in BPMN shapes.
+        This sample demonstrates a hotel booking process using the BPMN shapes available in the Syncfusion Diagram component.
+        Explore the symbol palette, editing tools, and BPMN 2.0 import and export capabilities to create and modify BPMN diagrams.
     </p>
 </div>
+<div class="control-section bpmn-editor-sample">
+    <div class="bpmn-toolbar" role="toolbar" aria-label="BPMN editor">
+        <div class="bpmn-toolbar-group">
+            <button ejs-button id="bpmn-open" iconCss="e-icons e-folder-open" (click)="openFileDialog()">Open .bpmn</button>
+            <button ejs-button id="bpmn-save" [isPrimary]="true" iconCss="e-icons e-save" (click)="saveBpmn()">Save .bpmn</button>
+        </div>
+        <div class="bpmn-toolbar-group">
+            <label class="bpmn-inline-label" for="bpmn-example">Example</label>
+            <ejs-dropdownlist id="bpmn-example" width="230px" [value]="example" placeholder="Choose an example"
+                [dataSource]="exampleList" [fields]="textValueFields" (change)="onExampleChange($event)"></ejs-dropdownlist>
+        </div>
+        <div class="bpmn-toolbar-group">
+            <button ejs-button id="bpmn-undo" cssClass="e-flat" iconCss="e-icons e-undo" [disabled]="!history.undo" title="Undo (Ctrl+Z)" aria-label="Undo" (click)="undo()"></button>
+            <button ejs-button id="bpmn-redo" cssClass="e-flat" iconCss="e-icons e-redo" [disabled]="!history.redo" title="Redo (Ctrl+Y)" aria-label="Redo" (click)="redo()"></button>
+            <button ejs-button id="bpmn-select" [cssClass]="'e-flat' + (tool === 'select' ? ' e-active' : '')" iconCss="e-icons e-mouse-pointer" title="Select"
+                aria-label="Select" [attr.aria-pressed]="tool === 'select'" (click)="selectTool()"></button>
+            <button ejs-button id="bpmn-pan" [cssClass]="'e-flat' + (tool === 'pan' ? ' e-active' : '')" iconCss="e-icons e-pan" title="Pan" aria-label="Pan"
+                [attr.aria-pressed]="tool === 'pan'" (click)="panTool()"></button>
+        </div>
+        <div class="bpmn-toolbar-spacer"></div>
+        <div class="bpmn-toolbar-group">
+            <button ejs-button id="bpmn-zoom-out" cssClass="e-flat" iconCss="e-icons e-zoom-out" title="Zoom out" aria-label="Zoom out" (click)="zoomOut()"></button>
+            <span class="bpmn-zoom" aria-live="polite">{{zoom}}%</span>
+            <button ejs-button id="bpmn-zoom-in" cssClass="e-flat" iconCss="e-icons e-zoom-in" title="Zoom in" aria-label="Zoom in" (click)="zoomIn()"></button>
+            <button ejs-button id="bpmn-fit" cssClass="e-flat" iconCss="e-icons e-zoom-to-fit" title="Fit to page" (click)="fitToPage()">Fit</button>
+        </div>
+    </div>
 
-<div class="control-section">
-    <div class="sb-mobile-palette-bar">
-        <div id="palette-icon" style="float: right;" role="button" class="e-ddb-icons1 e-toggle-palette"></div>
+    <div class="bpmn-body">
+        <aside class="bpmn-palette" aria-label="Shapes">
+            <ejs-symbolpalette id="bpmn-palette" [expandMode]="expandMode" [palettes]="palettes" [enableSearch]="true"
+                width="100%" height="700px" [symbolHeight]="110" [symbolWidth]="100" [symbolMargin]="symbolMargin"
+                [getSymbolInfo]="getSymbolInfo" [getNodeDefaults]="getSymbolNodeDefaults">
+            </ejs-symbolpalette>
+        </aside>
+
+        <main class="bpmn-canvas" aria-label="Diagram" (dragover)="onCanvasDragOver($event)" (drop)="onCanvasDrop($event)">
+            <ejs-diagram #diagram id="bpmn-diagram" width="100%" height="660px" [snapSettings]="snapSettings" [contextMenuSettings]="contextMenu"
+                [getNodeDefaults]="taskLabelBelowIcon" [getConnectorDefaults]="getConnectorDefaults" (created)="created()"
+                (selectionChange)="onSelectionChange($event)" (contextMenuOpen)="contextMenuOpen($event)"
+                (contextMenuClick)="contextMenuClick($event)" (historyChange)="onHistoryChange()"
+                (scrollChange)="onScrollChange()">
+            </ejs-diagram>
+            <div class="bpmn-status" role="status">
+                <span [class]="'bpmn-status-tone bpmn-' + status.tone">
+                    <span [class]="'e-icons ' + statusIcon" aria-hidden="true"></span>
+                    {{status.text}}
+                </span>
+                <span *ngIf="status.file" class="bpmn-file">{{status.file}}</span>
+                <span *ngIf="exampleSourceNote" class="bpmn-muted">from {{report.source}}</span>
+                <button *ngIf="report" type="button" class="bpmn-link" (click)="openReport()">View {{report.title.toLowerCase()}}</button>
+                <span class="bpmn-toolbar-spacer"></span>
+                <span *ngIf="dirty" class="bpmn-muted">Unsaved changes</span>
+                <span class="bpmn-muted">Drop a .bpmn file here to open it</span>
+            </div>
+        </main>
+
+        <aside class="bpmn-properties" aria-label="Properties">
+            <div *ngIf="!selection" class="bpmn-empty">
+                <h2>Properties</h2>
+                <p>Select a shape or flow to edit it. Right-click a shape for more BPMN options.</p>
+            </div>
+            <ng-container *ngFor="let item of selectionItems; trackBy: trackSelection">
+                <div class="bpmn-fields">
+                    <div class="bpmn-heading">
+                        <h2>{{item.label}}</h2>
+                        <span class="bpmn-id">{{item.id}}</span>
+                    </div>
+                    <ejs-textbox *ngIf="item.kind !== 'Flow' || item.flow !== 'Association'" floatLabelType="Always" placeholder="Name"
+                        [value]="item.name" (change)="setName($event.value)"></ejs-textbox>
+                    <ejs-dropdownlist *ngIf="item.kind === 'Task'" floatLabelType="Always" placeholder="Task type" [dataSource]="taskTypes"
+                        [value]="item.taskType" (change)="setTaskType($event)"></ejs-dropdownlist>
+                    <ng-container *ngIf="item.kind === 'Task' || item.kind === 'SubProcess'">
+                        <ejs-dropdownlist floatLabelType="Always" placeholder="Loop" [dataSource]="loopTypes" [fields]="textValueFields"
+                            [value]="item.loop" (change)="setLoop($event)"></ejs-dropdownlist>
+                        <ejs-checkbox label="Compensation" [checked]="item.compensation" (change)="setCompensation($event)"></ejs-checkbox>
+                    </ng-container>
+                    <ng-container *ngIf="item.kind === 'Event'">
+                        <ejs-dropdownlist floatLabelType="Always" placeholder="Event type" [dataSource]="eventTypes" [fields]="textValueFields"
+                            [value]="item.eventType" (change)="setEventType($event)"></ejs-dropdownlist>
+                        <ejs-dropdownlist floatLabelType="Always" placeholder="Trigger" [dataSource]="triggers" [value]="item.trigger"
+                            (change)="setTrigger($event)"></ejs-dropdownlist>
+                    </ng-container>
+                    <ejs-dropdownlist *ngIf="item.kind === 'Gateway'" floatLabelType="Always" placeholder="Gateway type" [dataSource]="gatewayTypes"
+                        [fields]="textValueFields" [value]="item.gatewayType" (change)="setGatewayType($event)"></ejs-dropdownlist>
+                    <ejs-checkbox *ngIf="item.kind === 'Data' && item.label === 'Data object'" label="Collection" [checked]="item.collection"
+                        (change)="setCollection($event)"></ejs-checkbox>
+                    <ejs-dropdownlist *ngIf="item.kind === 'Flow' && item.flow === 'Sequence'" floatLabelType="Always" placeholder="Flow type"
+                        [dataSource]="sequenceTypes" [fields]="textValueFields" [value]="item.sequence" (change)="setSequence($event)"></ejs-dropdownlist>
+                    <section *ngIf="item.kept.length" class="bpmn-kept" aria-label="Kept from the imported file">
+                        <h3><span class="e-icons e-circle-info" aria-hidden="true"></span>Kept from the imported file</h3>
+                        <ul>
+                            <li *ngFor="let line of item.kept">{{line}}</li>
+                        </ul>
+                        <p>These aren&rsquo;t edited here, but they&rsquo;re written back unchanged when you save.</p>
+                    </section>
+                </div>
+            </ng-container>
+        </aside>
     </div>
-    <div id="palette-space" class="sb-mobile-palette">
-        <ejs-symbolpalette #symbolpalette id="symbolpalette" [expandMode]="expandMode" [palettes]="palette" width="400" height="471px" [symbolHeight]=60 [symbolWidth]=60 [symbolMargin]="symbolMargin" [getNodeDefaults]='getSymbolDefaults'>
-        </ejs-symbolpalette>
-    </div>
-    <div id="diagram-space" class="sb-mobile-diagram sb-bpmn-editor">
-        <ejs-diagram #diagram id="diagram" width="100%" height="445px" [nodes]="nodes" [connectors]="connectors" [snapSettings]="snapSettings" (created)="diagramCreate($event)" (dragEnter)="dragEnter($event)" [contextMenuSettings]="contextMenu" (contextMenuOpen)="contextMenuOpen($event)"
-            (contextMenuClick)="contextMenuClick($event)">
-        </ejs-diagram>
-    </div>
+
+    <ejs-dialog id="bpmn-report-dialog" [visible]="reportOpen" [isModal]="true" width="560px" [showCloseIcon]="true" [closeOnEscape]="true"
+        [header]="report ? report.title : ''" (close)="closeReport()" target=".bpmn-editor-sample" [buttons]="reportButtons">
+        <ng-template #content>
+            <div *ngIf="report" class="bpmn-report">
+                <p class="bpmn-report-file"><span class="bpmn-file">{{report.fileName}}</span> <span class="bpmn-muted">{{report.source}}</span></p>
+                <p [class]="'bpmn-report-summary bpmn-' + reportTone">
+                    {{reportSummary}} {{report.shapes}} shapes and {{report.flows}} flows.
+                </p>
+                <ul *ngIf="report.rows.length" class="bpmn-report-rows">
+                    <li *ngFor="let row of report.rows">
+                        <span [class]="'bpmn-chip bpmn-chip-' + row.kind.toLowerCase()">{{noteChipText(row)}}</span>
+                        <div>
+                            <p>{{row.text}}</p>
+                            <p class="bpmn-code">{{noteCodeText(row)}}</p>
+                        </div>
+                        <button *ngIf="canShowElement(row)" type="button" class="bpmn-link" (click)="showElement(row.ids[0])">Show</button>
+                    </li>
+                </ul>
+                <p *ngIf="!report.rows.length" class="bpmn-muted">No notes.</p>
+            </div>
+        </ng-template>
+    </ejs-dialog>
 </div>
-
 <div id="description">
     <p>
-        This sample visually represents the hotel booking reservation system. It is built with readymade BPMN shapes.
+        The hotel booking workflow demonstrates how to define process stages as BPMN nodes and connect them using BPMN flows.
+        The symbol palette provides predefined BPMN events, activities, gateways, data objects, annotations, sequence flows,
+        message flows, and association flows that can be dragged onto the canvas to create a diagram. The invoice approval
+        and order fulfillment examples demonstrate importing BPMN 2.0 diagrams containing pools, lanes, and other process elements.
+        Undo and redo operations are available while editing the diagram.
     </p>
-
     <p>
-        This sample shows how to create a hotel booking reservation system using the diagram control. The nodes property can be used to define different stages of the process. To define the flow between different stages, the connectors property is used.
+        Use the properties panel and context menu to configure BPMN properties such as task type, event trigger, gateway type,
+        loop, and compensation. The <code>importFromBpmn</code> method imports BPMN 2.0 XML from a string, Blob, or File and
+        returns the import status and diagnostic information. The <code>exportToBpmn</code> method exports the edited diagram
+        as BPMN 2.0 XML. Import diagnostics help identify elements that may require review when diagrams are exchanged between
+        different BPMN modeling tools.
     </p>
-
     <p>
-        This sample shows how to create a hotel booking reservation system using the diagram control. The nodes property can be used to define different stages of the process. To define the flow between different stages, the connectors property is used.
+        BPMN shapes and flows are enabled by injecting the <code>BpmnDiagrams</code> module. Inject the
+        <code>UndoRedo</code> module to support history operations, <code>DiagramContextMenu</code> to provide BPMN-related
+        context menu options, and <code>ImportAndExportBPMN</code> to import and export BPMN files. The
+        <code>PrintAndExport</code> module enables printing and image export.
     </p>
-    <p style="font-weight: 500">Injecting Module</p>
-    <p>
-        The diagram component’s features are segregated into individual feature-wise modules. To enable undo and redo features, inject UndoRedo module using <code>Diagram.Inject(UndoRedo)</code> method. To draw BPMN shapes, inject the BpmnDiagrams module.
-        To customize BPMN shapes using context menu, inject DiagramContextMenu module using <code>(BpmnDiagrams, UndoRedo, DiagramContextMenu)</code>.
-    </p>
-    <br>
 </div>

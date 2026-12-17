@@ -1,6 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RichTextEditorUIComponent, RichTextEditorUIModule, ToolbarSettingsModel } from '@syncfusion/ej2-angular-richtexteditor-ui';
+import { RichTextEditorUIComponent, RichTextEditorUIModule, ToolbarSettingsModel, DialogSettingsModel, basicExtension, ModalMode, backgroundColorExtension, fontColorExtension, checklistExtension, imageExtension, tableExtension } from '@syncfusion/ej2-angular-richtexteditor-ui';
 import { DialogComponent, DialogModule } from '@syncfusion/ej2-angular-popups';
 import { ButtonModule } from '@syncfusion/ej2-angular-buttons';
 import { SBDescriptionComponent } from '../common/dp.component';
@@ -25,9 +25,16 @@ export class EditorInDialogComponent {
     public toolbarSettings: ToolbarSettingsModel = {
         items: [
             'Bold', 'Italic', 'Underline', '|',
-            'Formats', 'BulletFormatList', 'NumberFormatList', '|',
-            'Link', 'Undo', 'Redo'
+            'FontColor', 'BackgroundColor',  '|',
+            'Formats', 'BulletFormatList', 'NumberFormatList', 'Checklist', '|',
+            'Link', 'Image', 'Table', '|', 'Undo', 'Redo'
         ]
+    };
+
+    public dialogSettings: DialogSettingsModel = {
+        modalMode: ModalMode.Auto,
+        target: 'body',
+        zIndex: 10001
     };
 
     public dialogButtons: Object[] = [
@@ -81,4 +88,8 @@ export class EditorInDialogComponent {
         }
         this.dialog.hide();
     }
+    /**
+     * Extensions loaded by the Rich Text Editor UI.
+     */
+    public extensions = [basicExtension, backgroundColorExtension, fontColorExtension, checklistExtension, imageExtension, tableExtension];
 }

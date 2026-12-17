@@ -1,0 +1,221 @@
+<div id="action-description">
+    <p>
+        This sample demonstrates how to generate a GS1 QR Code. It encodes GS1 application
+        identifiers in a two-dimensional symbol that can carry product and traceability data
+        for supply-chain use.
+    </p>
+</div>
+
+<div class="col-lg-8 control-section" style="width: 64%">
+    <div class="content-wrapper">
+        <div class="gs1-sample-preview gs1-sample-qr">
+            <div class="gs1-sample-preview-control">
+                <ejs-qrcodegenerator
+                    #barcode
+                    id="barcode_gs1qrcode"
+                    style="display: block"
+                    [width]="width"
+                    [height]="height"
+                    [value]="value"
+                    [mode]="mode"
+                    [displayText]="displayText"
+                    [backgroundColor]="backgroundColor"
+                    [foreColor]="foreColor"
+                    [margin]="margin"
+                    [errorCorrectionLevel]="errorCorrectionLevel"
+                    [version]="version"
+                    (invalid)="invalidInput($event)">
+                </ejs-qrcodegenerator>
+            </div>
+        </div>
+        <div [hidden]="!errorMessage" class="gs1-sample-error" role="alert">
+            {{ errorMessage }}
+        </div>
+    </div>
+</div>
+
+<div
+    class="col-lg-4 property-section gs1-sample-panel"
+    style="padding-right: 0; min-width: 36%; border-left: 1px solid #D5D5D5">
+    <div class="property-panel-header">Properties</div>
+    <div class="property-section-content">
+        <div class="row">
+            <div class="col-xs-2 top barcode-panel-left">Value</div>
+            <div class="col-xs-10 barcode-panel-left">
+                <ejs-textbox
+                    id="value_gs1qrcode"
+                    [value]="value"
+                    (change)="valueChange($event)">
+                </ejs-textbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-2 top barcode-panel-left">Width</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="width_gs1qrcode"
+                    [value]="300"
+                    min="120"
+                    max="900"
+                    (change)="widthChange($event)">
+                </ejs-numerictextbox>
+            </div>
+            <div class="col-xs-2 top barcode-panel-left">Height</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="height_gs1qrcode"
+                    [value]="250"
+                    min="100"
+                    max="600"
+                    (change)="heightChange($event)">
+                </ejs-numerictextbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-3 top barcode-panel-left">Display Text</div>
+            <div class="col-xs-9 barcode-panel-left">
+                <ejs-textbox
+                    id="displayText_gs1qrcode"
+                    [value]="displayText.text"
+                    (change)="displayTextChange($event)">
+                </ejs-textbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-6 barcode-panel-left">
+                <ejs-checkbox
+                    id="visibility_gs1qrcode"
+                    [checked]="true"
+                    (change)="textVisibilityChange($event)">
+                </ejs-checkbox>
+                <span>Text Visibility</span>
+            </div>
+            <div class="col-xs-6 barcode-panel-left">
+                <ejs-checkbox
+                    id="svg_gs1qrcode"
+                    [checked]="true"
+                    (change)="svgModeChange($event)">
+                </ejs-checkbox>
+                <span>SVG Mode</span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-3 barcode-panel-left">BG Color</div>
+            <div class="col-xs-3 barcode-panel-left">
+                <input
+                    ejs-colorpicker
+                    id="bg_gs1qrcode"
+                    type="color"
+                    [value]="backgroundColor"
+                    (change)="bgColorChange($event)">
+            </div>
+            <div class="col-xs-3 barcode-panel-left">Fore Color</div>
+            <div class="col-xs-3 barcode-panel-left">
+                <input
+                    ejs-colorpicker
+                    id="fore_gs1qrcode"
+                    type="color"
+                    [value]="foreColor"
+                    (change)="foreColorChange($event)">
+            </div>
+        </div>
+
+        <div class="property-panel-header">Margin</div>
+        <div class="row">
+            <div class="col-xs-2 top barcode-panel-left">Left</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="marginLeft_gs1qrcode"
+                    [value]="margin.left"
+                    min="0"
+                    max="40"
+                    (change)="marginLeftChange($event)">
+                </ejs-numerictextbox>
+            </div>
+            <div class="col-xs-2 top barcode-panel-left">Right</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="marginRight_gs1qrcode"
+                    [value]="margin.right"
+                    min="0"
+                    max="40"
+                    (change)="marginRightChange($event)">
+                </ejs-numerictextbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-2 top barcode-panel-left">Top</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="marginTop_gs1qrcode"
+                    [value]="margin.top"
+                    min="0"
+                    max="40"
+                    (change)="marginTopChange($event)">
+                </ejs-numerictextbox>
+            </div>
+            <div class="col-xs-2 top barcode-panel-left">Bottom</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="marginBottom_gs1qrcode"
+                    [value]="margin.bottom"
+                    min="0"
+                    max="40"
+                    (change)="marginBottomChange($event)">
+                </ejs-numerictextbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-6 top barcode-panel-left">Error Correction Level</div>
+            <div class="col-xs-6 barcode-panel-left">
+                <ejs-dropdownlist
+                    id="errorCorrection_gs1qrcode"
+                    [dataSource]="errorOptions"
+                    [fields]="dropDownFields"
+                    [value]="errorCorrectionLevel"
+                    (change)="errorCorrectionChange($event)">
+                </ejs-dropdownlist>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-6 top barcode-panel-left">Version</div>
+            <div class="col-xs-6 barcode-panel-left">
+                <ejs-dropdownlist
+                    id="version_gs1qrcode"
+                    [dataSource]="versionOptions"
+                    [fields]="dropDownFields"
+                    [value]="selectedVersion"
+                    (change)="versionChange($event)">
+                </ejs-dropdownlist>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-6 top barcode-panel-left">
+                <button ejs-button (click)="download()">Download PNG</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="description">
+    <p>Customize the barcode with the following options:</p>
+    <ul>
+        <li>Enter GS1 data as an element string in <code>value</code>.</li>
+        <li>Adjust <code>width</code> and <code>height</code> to control symbol dimensions.</li>
+        <li>
+            Set <code>errorCorrectionLevel</code> and <code>version</code> to configure
+            error recovery and symbol capacity.
+        </li>
+        <li>Customize colors and display-text visibility.</li>
+        <li>Adjust the four values in <code>margin</code>.</li>
+        <li>Download the generated QR Code as a PNG image.</li>
+    </ul>
+</div>

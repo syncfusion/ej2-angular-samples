@@ -82,7 +82,15 @@ export class FieldListComponent implements OnInit {
             { name: 'Amount', caption: 'Sold Amount' }],
             formatSettings: [{ name: 'Amount', format: 'C0' }],
             filters: [{ name: 'Product_Categories', caption: 'Product Categories' }],
-            enableSorting: true
+            enableSorting: true,
+            fieldMapping: [
+                { name: 'Country', groupName: 'Geography/Location' },
+                { name: 'Products', groupName: 'Product Details/Catalog' },
+                { name: 'Product_Categories', groupName: 'Product Details/Catalog' },
+                { name: 'In_Stock', groupName: 'Sales Metrics/Inventory' },
+                { name: 'Sold', groupName: 'Sales Metrics/Orders' },
+                { name: 'Amount', groupName: 'Sales Metrics/Orders' }
+            ]
         };
     }
 }

@@ -49,7 +49,7 @@
 <div class="control-section">
     <ejs-pivotview #pivotview id='PivotView' showFieldList='true' showGroupingBar='true' width='100%' height='450'
         [dataSourceSettings]=dataSourceSettings (dataBound)='onDataBound()'
-        allowDataCompression='true' allowExcelExport='true' allowPdfExport='true' showToolbar='true' [gridSettings]='gridSettings'
+        allowDataCompression='true' allowExcelExport='true' allowPdfExport='true' allowHtmlExport='true' allowImageExport='true' showToolbar='true' [gridSettings]='gridSettings'
         [toolbar]='toolbarOptions' (toolbarRender)='beforeToolbarRender($event)' (beforeExport)='beforeExport($event)'>
     </ejs-pivotview>
 </div>

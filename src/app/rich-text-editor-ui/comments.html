@@ -1,0 +1,25 @@
+<div class="control-section">
+    <div class="sample-container">
+        <div class="default-section">
+            <ejs-richtexteditor-ui
+                id='editor'
+                #editor
+                [value]='value'
+                [valueFormat]='valueFormat'
+                [toolbarSettings]='tools'
+                [commentSettings]='commentSettings'
+                [quickToolbarSettings]="quickToolbarSettings"
+                [extensions]='extensions'>
+            </ejs-richtexteditor-ui>
+        </div>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates how to add collaborative comments to selected content in the Rich Text Editor UI component.</p>
+</div>
+
+<div id="description">
+    <p>The Modern Rich Text Editor provides commenting support through the <code>commentsExtension</code>. Select text and click <b>Add Comment</b> in the toolbar to create a comment thread. Click <b>View Comments</b> to open the comments panel, where you can reply to, resolve, reopen, and filter comments.</p>
+    <p>The <code>commentSettings</code> property configures comment behavior. Use <code>user</code> to identify the current user, <code>documentId</code> to associate threads with a document.</p>
+</div>

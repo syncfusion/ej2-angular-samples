@@ -131,6 +131,7 @@ export class FullFeatureComponent {
         } else {
             this.rteObj.rootContainer.classList.add('e-rte-code-mirror-enabled');
             this.rteObj.rootContainer.classList.remove('e-source-code-enabled');
+            this.rteObj.rootContainer.classList.remove('e-count-enabled');
             const editorVlaue: string = (this.rteObj.element.querySelector('.e-rte-srctextarea') as HTMLTextAreaElement).value;
             if (!mirrorView) {
                 mirrorView = createElement('div', { className: 'rte-code-mirror', id: id, styles: 'display: none;' });

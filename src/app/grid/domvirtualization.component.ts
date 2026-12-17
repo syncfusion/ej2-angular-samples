@@ -34,7 +34,7 @@ export class DomVirtualizationComponent implements OnInit {
     this.query = new Query().addParams('dataCount', '100000');
     this.filterSettings = { type: 'CheckBox' };
     this.pageSettings = { pageSize: 100 };
-    this.domVirtualizationSettings = { rowBuffer: 10 };
+    this.domVirtualizationSettings = { rowBuffer: 10, columnBuffer: 5, virtualDomType: 'Both' };
   }
   public softwareValue(args: any): number {
     if (args <= 20) {

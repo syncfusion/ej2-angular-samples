@@ -1,6 +1,6 @@
 import { Component, ViewEncapsulation, ViewChild, OnInit } from '@angular/core';
 import { DropDownListComponent, ChangeEventArgs, DropDownListModule } from '@syncfusion/ej2-angular-dropdowns';
-import { InPlaceEditorComponent, TimePickerService, DateRangePickerService, RenderMode, InPlaceEditorModule } from '@syncfusion/ej2-angular-inplace-editor';
+import { InPlaceEditorComponent, DatePickerService, DateTimePickerService, TimePickerService, DateRangePickerService, RenderMode, InPlaceEditorModule } from '@syncfusion/ej2-angular-inplace-editor';
 import { DatePickerModel, TimePickerModel, DateTimePickerModel, DateRangePickerModel } from '@syncfusion/ej2-calendars';
 import { SBDescriptionComponent } from '../common/dp.component';
 import { SBActionDescriptionComponent } from '../common/adp.component';
@@ -13,7 +13,7 @@ import { SBActionDescriptionComponent } from '../common/adp.component';
     templateUrl: 'pickers.html',
     styleUrls: ['pickers.css'],
     encapsulation: ViewEncapsulation.None,
-    providers: [TimePickerService, DateRangePickerService],
+    providers: [DatePickerService, DateTimePickerService, TimePickerService, DateRangePickerService],
     standalone: true,
     imports: [InPlaceEditorModule, DropDownListModule, SBActionDescriptionComponent, SBDescriptionComponent]
 })

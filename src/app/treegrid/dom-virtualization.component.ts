@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { NgClass } from '@angular/common';
-import { TreeGridAllModule, DomVirtualizationService, SortService} from '@syncfusion/ej2-angular-treegrid';
+import { TreeGridAllModule, DomVirtualizationService, SortService, FilterService } from '@syncfusion/ej2-angular-treegrid';
 import { domVirtualizationData, domVirtualizationDataSource } from './jsontreegriddata';
 import { SBDescriptionComponent } from '../common/dp.component';
 import { SBActionDescriptionComponent } from '../common/adp.component';
@@ -8,7 +8,7 @@ import { SBActionDescriptionComponent } from '../common/adp.component';
     selector: 'ej2-treegrid-container',
     templateUrl: 'dom-virtualization.html',
     encapsulation: ViewEncapsulation.None,
-    providers: [ DomVirtualizationService, SortService],
+    providers: [ DomVirtualizationService, SortService, FilterService],
     standalone: true,
     styleUrls: ['dom-virtualization.style.css'],
     imports: [TreeGridAllModule, SBActionDescriptionComponent, SBDescriptionComponent, NgClass]
@@ -31,7 +31,6 @@ import { SBActionDescriptionComponent } from '../common/adp.component';
     }
 
     public ngOnInit(): void {
-        console.log(domVirtualizationData.length);
         if (domVirtualizationData.length === 0) {
             domVirtualizationDataSource();
         }

@@ -81,9 +81,16 @@ export class AnnotationDiagramComponent {
         document.getElementById('appearance').onclick = this.documentClick.bind(this);
     }
 
+    private diagramCreated: boolean = false;
     //Function to set diagram fit to page
     public created(): void {
+        this.diagramCreated = true;
         this.diagram.fitToPage();
+    }
+    public load(): void {
+        if (this.diagramCreated) {
+            this.diagram.fitToPage();
+        }
     }
 
     //Function to set the existing property in property panel 

@@ -17,11 +17,11 @@ async function canvasFingerprint(): Promise<string> {
         ["blue", "orange", "blue"],
         ["blue", "blue", "blue"]
     ];
-    function drawSquare(x, y, color) {
+    function drawSquare(x: number, y: number, color: string) {
         ctx.fillStyle = color;
         ctx.fillRect(x, y, size, size);
     }
-    function drawDiamond(centerX, centerY, size, color) {
+    function drawDiamond(centerX: number, centerY: number, size: number, color: string) {
         ctx.fillStyle = color;
         ctx.beginPath();
         ctx.moveTo(centerX, centerY - size / 2);
@@ -57,7 +57,7 @@ async function canvasFingerprint(): Promise<string> {
     ctx.arc(200, 200, 75, 0, Math.PI * 2, true);
     ctx.arc(200, 200, 25, 0, Math.PI * 2, true);
     ctx.fill("evenodd");
-    const sha256 = async function (str) {
+    const sha256 = async function (str: string) {
         const encoder = new TextEncoder();
         const data = encoder.encode(str);
         const hashBuffer = await crypto.subtle.digest('SHA-256', data);
@@ -89,11 +89,12 @@ export const serverAIRequest = async (settings: any): Promise<any> => {
         result.response = result.response.replace('END_INSERTION', '');
         return result.response;
     } catch (error) {
-        if (error.message.includes('token limit')) {
-            document.querySelector('.banner-message').innerHTML = error.message;
+        const message = error instanceof Error ? error.message : String(error);
+        if (message.includes('token limit')) {
+            document.querySelector('.banner-message').innerHTML = message;
             document.querySelector('.sb-header1').classList.remove('sb-hide');
         }
-        else if (error.message.includes('Failed to fetch')) {
+        else if (message.includes('Failed to fetch')) {
             console.warn("To test these samples locally, configure and use your own API key.");
         }
         else {
@@ -125,16 +126,83 @@ export const getOpenAiModelRTE = async (subQuery: string, promptQuery: string): 
 
         return result.response;
     } catch (error) {
-        if (error.message.includes('token limit')) {
-            document.querySelector('.banner-message').innerHTML = error.message;
+        const message = error instanceof Error ? error.message : String(error);
+        if (message.includes('token limit')) {
+            document.querySelector('.banner-message').innerHTML = message;
             document.querySelector('.sb-header1').classList.remove('sb-hide');
         }
-        else if (error.message.includes('Failed to fetch')) {
+        else if (message.includes('Failed to fetch')) {
             console.warn("To test these samples locally, configure and use your own API key.");
-        } 
+        }
         else {
             console.error('There was a problem with your fetch operation:', error);
         }
+    }
+};
+
+export const getOpenAIModelAssistview = async (args: any, abortController?: AbortController): Promise<any> => {
+    try {
+        let fileContents: any[] = [];
+        let aiPrompt = args.prompt;
+        if (args.attachedFiles && args.attachedFiles.length > 0) {
+            fileContents = await getFileContext(args.attachedFiles);
+            let attachedFileContext = 'Attached Files:\n';
+            fileContents.forEach((file: any) => {
+                attachedFileContext += '\n--- File: ' + file.name + ' (Type: ' + file.type + ', File Type: ' + file.fileType + ') ---\n';
+                if (file.fileType === 'text') {
+                    attachedFileContext += file.content + '\n';
+                } else if (file.fileType === 'image') {
+                    attachedFileContext += '[Image file: ' + file.name + ' - Base64 encoded data available]\n';
+                    attachedFileContext += file.content + '\n';
+                } else {
+                    attachedFileContext += '[Binary file: ' + file.name + ' - Please process this file]\n';
+                    attachedFileContext += file.content.substring(0, 500) + '...\n';
+                }
+            });
+            aiPrompt = attachedFileContext + '\n\nUser Prompt: ' + args.prompt;
+        }
+
+        const userID = await getUserID();
+        if (!userID) {
+            return { response: 'Failed to generate user ID. Please try again later.' };
+        }
+        const systemPrompt = args.systemPrompt || 'You are a helpful assistant.';
+        const requestBody: any = {
+            visitorId: userID,
+            messages: {
+                messages: [
+                    { role: 'system', content: systemPrompt },
+                    { role: 'user', content: aiPrompt }
+                ]
+            }
+        };
+        if (fileContents && fileContents.length > 0) {
+            requestBody.fileContents = fileContents;
+        }
+        const response = await fetch(AI_SERVICE_URL + '/api/assistview', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(requestBody),
+            signal: abortController ? abortController.signal : undefined
+        });
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.error || ('HTTP Error ' + response.status));
+        }
+        const result = await response.json().catch(async () => {
+            return { response: await response.text() };
+        });
+        const aiResponse = result.response ? result.response.replace('END_INSERTION', '') : 'We could not reach the AI service; please try again later.';
+        return { response: aiResponse, model: result.model, usage: result.usage };
+    } catch (error: any) {
+        if (error.name === 'AbortError') {
+            return null;
+        } else if (error.message && error.message.indexOf('token limit') !== -1) {
+            return { response: error.message };
+        }
+        return { response: 'We could not reach the AI service; please try again later.' };
     }
 };
 
@@ -199,72 +267,6 @@ async function getFileContext(attachedFiles: any[]): Promise<any[]> {
   return fileContents;
 }
 
-export const getOpenAIModelAssistview = async (args: any, abortController?: AbortController): Promise<any> => {
-  try {
-    let fileContents: any[] = [];
-    let aiPrompt = args.prompt;
-    if (args.attachedFiles && args.attachedFiles.length > 0) {
-      fileContents = await getFileContext(args.attachedFiles);
-      let attachedFileContext = 'Attached Files:\n';
-      fileContents.forEach((file: any) => {
-        attachedFileContext += '\n--- File: ' + file.name + ' (Type: ' + file.type + ', File Type: ' + file.fileType + ') ---\n';
-        if (file.fileType === 'text') {
-          attachedFileContext += file.content + '\n';
-        } else if (file.fileType === 'image') {
-          attachedFileContext += '[Image file: ' + file.name + ' - Base64 encoded data available]\n';
-          attachedFileContext += file.content + '\n';
-        } else {
-          attachedFileContext += '[Binary file: ' + file.name + ' - Please process this file]\n';
-          attachedFileContext += file.content.substring(0, 500) + '...\n';
-        }
-      });
-      aiPrompt = attachedFileContext + '\n\nUser Prompt: ' + args.prompt;
-    }
-
-    const userID = await getUserID();
-    if (!userID) {
-      return { response: 'Failed to generate user ID. Please try again later.' };
-    }
-    const systemPrompt = args.systemPrompt || 'You are a helpful assistant.';
-    const requestBody: any = {
-      visitorId: userID,
-      messages: {
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: aiPrompt }
-        ]
-      }
-    };
-    if (fileContents && fileContents.length > 0) {
-      requestBody.fileContents = fileContents;
-    }
-    const response = await fetch(AI_SERVICE_URL + '/api/assistview', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(requestBody),
-      signal: abortController ? abortController.signal : undefined
-    });
-    if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.error || ('HTTP Error ' + response.status));
-    }
-    const result = await response.json().catch(async () => {
-      return { response: await response.text() };
-    });
-    const aiResponse = result.response ? result.response.replace('END_INSERTION', '') : 'We could not reach the AI service; please try again later.';
-    return { response: aiResponse, model: result.model, usage: result.usage };
-  } catch (error: any) {
-    if (error.name === 'AbortError') {
-      return null;
-    } else if (error.message && error.message.indexOf('token limit') !== -1) {
-      return { response: error.message };
-    }
-    return { response: 'We could not reach the AI service; please try again later.' };
-  }
-};
-
 export async function getAIResponse(args: any, abortController?: AbortController): Promise<any> {
   try {
     let fileContents: any[] = [];
@@ -275,7 +277,7 @@ export async function getAIResponse(args: any, abortController?: AbortController
       let attachedFileContext = 'Attached Files:\n';
       fileContents.forEach((file: any) => {
         attachedFileContext += `\n--- File: ${file.name} (Type: ${file.type}, File Type: ${file.fileType}) ---\n`;
-        
+
         if (file.fileType === 'text') {
           attachedFileContext += file.content + '\n';
         } else if (file.fileType === 'image') {
@@ -305,7 +307,7 @@ export async function getAIResponse(args: any, abortController?: AbortController
           { role: 'user', content: aiPrompt }
         ]
       },
-      fileContents: []
+      fileContents: [] as any[]
     };
 
     if (fileContents && fileContents.length > 0) {
@@ -347,7 +349,7 @@ export async function getAIResponse(args: any, abortController?: AbortController
     }
     else if (error.message.includes('Failed to fetch')) {
       console.warn("To test these samples locally, configure and use your own API key.");
-    } 
+    }
     return 'We could not reach the AI service; please try again later.';
   }
 }

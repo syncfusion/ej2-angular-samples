@@ -12,7 +12,7 @@
                 <tr>
                     <td colspan="2" style="padding-bottom: 9px;">
                         <div>
-                            <ejs-radiobutton label="User Registration" name="formSchemaOption" value="userRegistration"
+                            <ejs-radiobutton #userRegistrationRadio label="User Registration" name="formSchemaOption" value="userRegistration"
                                 [checked]="selectedSchema === 'userRegistration'"
                                 (change)="changeSchema($event)"></ejs-radiobutton>
                         </div>
@@ -71,6 +71,9 @@
 <style>
     #form-renderer-panel .property-panel-section {
         padding-left: 0px !important;
+    }
+    .e-form-renderer .form-title h1 {
+        font-size: 36px;
     }
 </style>
 <!-- custom code end -->

@@ -1,0 +1,43 @@
+<div class="control-section">
+    <ejs-richtexteditor-ui id="editor" #editor [value]="value" [valueFormat]="valueFormat"
+        [toolbarSettings]="tools" [extensions]="extensions">
+    </ejs-richtexteditor-ui>
+</div>
+
+<div id="action-description">
+    <p>
+        This sample demonstrates the Find and Replace functionality in the Rich Text Editor UI component, which allows users to search for specific text and replace matching occurrences within the editor content.
+    </p>
+</div>
+
+<div id="description">
+    <p>
+        Click the <code>FindReplace</code> toolbar item or press <kbd>Ctrl</kbd> + <kbd>F</kbd> (<kbd>Cmd</kbd> + <kbd>F</kbd> on Mac) or <kbd>Ctrl</kbd> + <kbd>H</kbd> inside the editor to open the Find and Replace panel.
+    </p>
+
+    <p>
+        The Find and Replace feature provides the following options:
+    </p>
+
+    <ul>
+        <li>
+            <b>Match Case</b> - Searches for text that matches the exact letter case of the search term.
+        </li>
+        <li>
+            <b>Match Whole Word</b> - Searches for complete words rather than partial word matches.
+        </li>
+        <li>
+            <b>Find in Selection</b> - Restricts the search to the selected content within the editor.
+        </li>
+        <li>
+            <b>Replace</b> - Replaces an individual matching occurrence with the specified text.
+        </li>
+        <li>
+            <b>Replace All</b> - Replaces all matching occurrences with the specified text.
+        </li>
+    </ul>
+
+    <p>
+        This sample uses the <code>basicExtension</code> for essential editing features and the <code>findReplaceExtension</code> to enable Find and Replace functionality.
+    </p>
+</div>

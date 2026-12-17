@@ -1,0 +1,27 @@
+<div class="control-section">
+    <div class="sample-container">
+        <div class="default-section">
+            <ejs-richtexteditor-ui
+                id='editor'
+                #editor
+                [value]='value'
+                [valueFormat]='valueFormat'
+                [toolbarSettings]='tools'
+                [importExportSettings]='importExportSettings'
+                [extensions]='extensions'>
+            </ejs-richtexteditor-ui>
+        </div>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates importing HTML files into the Rich Text Editor UI component and exporting the editor content as an HTML file.</p>
+</div>
+
+<div id="description">
+    <p>Use the <code>Import HTML</code> toolbar item to select an HTML file and insert its markup into the editor. Use <code>Export HTML</code> to download the current editor content as an HTML file.</p>
+
+    <p>The downloaded file name is configured with the <code>importExportSettings.exportHTML.fileName</code> property.</p>
+
+    <p>This sample uses the <code>basicExtension</code> for essential editing features and the <code>importExportExtension</code> for html import and export functionality, along with additional extensions for formatting and content editing.</p>
+</div>

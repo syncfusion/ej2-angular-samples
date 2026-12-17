@@ -1,0 +1,10 @@
+#flash-cell-live-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+#flash-cell-live-container label {
+    font-size: 15px;
+}

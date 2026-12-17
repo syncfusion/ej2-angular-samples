@@ -1,0 +1,89 @@
+<style>
+    #control-container { padding: 0px !important; }
+    .dg-chart-wrap { display: flex; flex-direction: column; }
+    #container { min-height: 420px; }
+    .dg-info {
+        margin: 8px 0 0; padding: 10px 16px; border-left: 4px solid #4f46e5; border-radius: 6px;
+        background: rgba(79, 70, 229, 0.08); font-size: 14px; line-height: 1.9;
+    }
+    .dg-sidebar {
+           width: 100%;
+    max-width: 220px; /* adjust as needed */ display: flex; flex-direction: column; gap: 16px; padding: 16px;
+        border: 1px solid rgba(128, 128, 128, 0.3); border-radius: 10px;
+        background: linear-gradient(180deg, rgba(79, 70, 229, 0.08), rgba(79, 70, 229, 0.02));
+    }
+    .dg-heading { display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid rgba(128, 128, 128, 0.2); }
+    .dg-heading strong { font-size: 15px; }
+    .dg-heading span { font-size: 12px; opacity: 0.7; }
+    .dg-field { display: flex; flex-direction: column; gap: 6px; }
+    .dg-field label { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.75; margin: 0; }
+    .dg-chip {
+        display: inline-block; padding: 1px 10px; margin-right: 4px; border-radius: 10px; background: #4f46e5;
+        color: #fff; font-size: 12px; font-weight: 600; text-transform: uppercase;
+    }
+    .dg-sep { display: inline-block; width: 16px; }
+</style>
+<div class="col-lg-9 control-section">
+        <div class="dg-chart-wrap">
+            <ejs-stockchart #stockChart id="container" [title]="title" [border]="border" [chartArea]="chartArea"
+                [primaryXAxis]="primaryXAxis" [primaryYAxis]="primaryYAxis" [enablePeriodSelector]="false"
+                [enableSelector]="false" [tooltip]="tooltip" [crosshair]="crosshair" [zoomSettings]="zoomSettings"
+                (load)="load($event)" style="display:block;">
+                <e-stockchart-series-collection>
+                    <e-stockchart-series [dataSource]="data" type="Candle" xName="x" open="open" high="high" low="low"
+                        close="close" yName="close" [enableSolidCandles]="true" [dataGrouping]="dataGrouping">
+                    </e-stockchart-series>
+                </e-stockchart-series-collection>
+            </ejs-stockchart>
+            <div id="dg-info" class="dg-info" aria-live="polite">
+                <span class="dg-chip">{{ intervalChip }}</span>
+                <span class="dg-stat">{{ intervalStat }}</span>
+                <span class="dg-sep" aria-hidden="true"></span>
+                <span class="dg-chip">{{ rangeChip }}</span>
+                <span class="dg-stat">{{ rangeStat }}</span>
+            </div>
+        </div>
+    </div>
+<div class="col-lg-3 property-section">
+        <div class="dg-sidebar">
+            <div class="dg-heading">
+                <strong>NOVA/USD market data</strong>
+                <span>26,280 hourly candles, grouped on the fly</span>
+            </div>
+            <div class="dg-field">
+                <label for="dg-range">Range</label>
+                <ejs-dropdownlist id="dg-range" [dataSource]="rangeData" [fields]="dropdownFields" [value]="selectedRange.text"
+                    width="100%" popupHeight="260px" (change)="rangeChange($event)"></ejs-dropdownlist>
+            </div>
+            <div class="dg-field">
+                <label for="dg-interval">Interval</label>
+                <ejs-dropdownlist id="dg-interval" [dataSource]="intervalData" [fields]="dropdownFields" [value]="selectedInterval.text"
+                    width="100%" popupHeight="260px" (change)="intervalChange($event)"></ejs-dropdownlist>
+            </div>
+        </div>
+</div>
+<div id="action-description">
+    <p>
+        This sample groups 26,280 hourly OHLC points (three years) into candles. Choose an interval and a range
+        independently; the chart always shows the selected range with the selected candle interval.
+    </p>
+</div>
+<div id="description">
+    <p>
+        The stock chart uses the series <code>dataGrouping</code> settings to aggregate the raw hourly data into 1H, 4H, 12H, 1D, 1W or 1M
+        candles. Each group takes the first open, highest high, lowest low and last close of its hourly points. The
+        <code>units</code> option restricts grouping to the selected interval, and <code>forced</code> applies it even
+        when the points would fit in the plot area.
+    </p>
+    <p>
+        The <b>Range</b> drop-down limits the data to 5D, 1M, 3M, 6M, 1Y or All.
+        The period selector is disabled with <code>enablePeriodSelector</code>, so the drop-downs are the only range controls.
+        Tooltip, crosshair and zooming (selection, mouse wheel, pinch and pan) are enabled.
+    </p>
+    <br>
+    <p style="font-weight: 500"><b>Injecting Module</b></p>
+    <p>
+        Inject <code>DateTimeService</code>, <code>CandleSeriesService</code>, <code>TooltipService</code>, <code>CrosshairService</code>, <code>ZoomService</code> and
+        <code>DataGroupingService</code> into the <code>&#64;NgModule.providers</code> section.
+    </p>
+</div>

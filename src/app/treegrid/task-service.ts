@@ -154,6 +154,9 @@ export class TaskService extends Subject<DataStateChangeEventArgs> {
           return response.json();
         })
         .then((data) => {
+          if (Array.isArray(data.result)) {
+              data.result = this.normalizeDateFields(data.result);
+          }
           observer.next(data);
           observer.complete();
         })
@@ -221,5 +224,20 @@ export class TaskService extends Subject<DataStateChangeEventArgs> {
           observer.error(error);
         });
     });
+  }
+
+  private normalizeDateFields(records: any[]): any[] {
+      return records.map((record: any) => ({
+          ...record,
+          CreatedDate: this.parseDotNetDate(record.CreatedDate),
+          DueDate: this.parseDotNetDate(record.DueDate),
+      }));
+  }
+
+  private parseDotNetDate(value: unknown): unknown {
+      if (typeof value !== 'string') return value;
+
+      const match = /^\/Date\((-?\d+)(?:[+-]\d{4})?\)\/$/.exec(value);
+      return match ? new Date(Number(match[1])) : value;
   }
 }

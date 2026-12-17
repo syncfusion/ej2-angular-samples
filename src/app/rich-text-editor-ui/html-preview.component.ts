@@ -4,7 +4,7 @@ import { ToastUtility } from '@syncfusion/ej2-notifications';
 import {
     RichTextEditorUIComponent,
     RichTextEditorUIModule,
-    ToolbarSettingsModel
+    ToolbarSettingsModel, basicExtension, fontFamilyExtension, fontSizeExtension, indentOutdentExtension, backgroundColorExtension, fontColorExtension, imageExtension, tableExtension, checklistExtension
 } from '@syncfusion/ej2-angular-richtexteditor-ui';
 import { SplitterComponent, SplitterModule } from '@syncfusion/ej2-angular-layouts';
 import { ButtonModule } from '@syncfusion/ej2-angular-buttons';
@@ -47,7 +47,8 @@ export class HtmlPreviewComponent implements AfterViewInit {
             'FontName', 'FontSize', 'FontColor', 'BackgroundColor',
             'Formats',
             'Outdent', 'Indent',
-            'Link', 'Image', 'Table', '|', 'Undo', 'Redo'
+            'Link', 'Image', 'Table', '|',
+            'NumberedList', 'BulletList', 'Checklist', '|', 'Undo', 'Redo'
         ]
     };
 
@@ -75,10 +76,6 @@ export class HtmlPreviewComponent implements AfterViewInit {
     }
 
     public onEditorCreated(): void {
-        this.syncEditorToCodeMirror();
-    }
-
-    public onActionComplete(): void {
         this.syncEditorToCodeMirror();
     }
 
@@ -153,11 +150,15 @@ export class HtmlPreviewComponent implements AfterViewInit {
     private handleCodeMirrorChange(): void {
         if (this.codeMirrorObj && this.codeMirrorObj.getValue() !== this.editor.getHtml()) {
             // Push CodeMirror changes back into the RTE; the change event
-            // will re-fire onActionComplete, which keeps both sides in sync.
+            // will re-fire onChange, which keeps both sides in sync.
             this.ngZone.run(() => {
                 this.editor.value = this.codeMirrorObj.getValue();
                 this.editor.dataBind();
             });
         }
     }
+    /**
+     * Extensions loaded by the Rich Text Editor UI.
+     */
+    public extensions = [basicExtension, fontFamilyExtension, fontSizeExtension, indentOutdentExtension, backgroundColorExtension, fontColorExtension, imageExtension, tableExtension, checklistExtension];
 }

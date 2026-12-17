@@ -1,0 +1,19 @@
+.primitive-tool-call {
+    max-width: 720px;
+    margin: 0 auto;
+}
+.primitive-tool-call .demo-section {
+    margin-bottom: 32px;
+}
+.primitive-tool-call .demo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.primitive-tool-call .demo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+}

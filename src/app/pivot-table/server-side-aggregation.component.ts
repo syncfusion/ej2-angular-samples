@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewEncapsulation, ViewChild } from '@angular/core';
 import { IDataOptions, FieldListService, PivotView, PivotViewModule, GroupingBarService, VirtualScrollService,
-    ToolbarArgs, BeforeExportEventArgs, ToolbarService, ExcelExportService, PDFExportService } from '@syncfusion/ej2-angular-pivotview';
+    ToolbarArgs, BeforeExportEventArgs, ToolbarService, ExcelExportService, PDFExportService, HtmlExportService } from '@syncfusion/ej2-angular-pivotview';
 import { GridSettings } from '@syncfusion/ej2-pivotview/src/pivotview/model/gridsettings';
 import { Browser, enableRipple } from '@syncfusion/ej2-base';
 import { SBDescriptionComponent } from '../common/dp.component';
@@ -17,7 +17,7 @@ enableRipple(false);
     styleUrls: ['server-side-aggregation.css'],
     encapsulation: ViewEncapsulation.None,
     templateUrl: 'server-side-aggregation.html',
-    providers: [FieldListService, GroupingBarService, ToolbarService, ExcelExportService, PDFExportService],
+    providers: [FieldListService, GroupingBarService, ToolbarService, ExcelExportService, PDFExportService, HtmlExportService],
     standalone: true,
     imports: [PivotViewModule, SBActionDescriptionComponent, SBDescriptionComponent]
 })

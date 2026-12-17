@@ -868,7 +868,6 @@ body.bootstrap5\.3-dark,.bootstrap5\.3-dark #sb-header-text,.bootstrap5\.3-dark 
 .sdk-wrapper {
     width: 200px;
     height: 32px;
-    margin-top: 5px;
     margin-left: 8px;
     cursor: default;
     padding: 0 10px;
@@ -929,6 +928,7 @@ body.bootstrap5\.3-dark,.bootstrap5\.3-dark #sb-header-text,.bootstrap5\.3-dark 
 .sb-sdk-popup li.active .sb-sdk-select {
     color: #ff6d3f
 }
+
 
 
 .sb-sdk-popup li:hover.active .sb-sdk-select {
@@ -5545,7 +5545,7 @@ body.fluent2-highcontrast,.fluent2-highcontrast #sb-header-text,.fluent2-highcon
 }
 
 .fluent2-highcontrast .property-panel-section {
-    background: #1C1B1F !important;
+  background: #1C1B1F !important
 }
 
 .fluent2-highcontrast #left-sidebar {

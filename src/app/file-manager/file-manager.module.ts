@@ -29,7 +29,7 @@ import { SequentialUploadController } from './sequential-upload.component';
 import { TemplateController } from './template.component';
 
 export const fileManagerAppRoutes: Object[] = [
-    { path: ':theme/file-manager/overview', component: OverViewController, name: 'Overview', order: '01', category: 'File Manager', description: 'Angular FileManager component with full view of the File Manager like a windows explorer User Interface.' },
+    { path: ':theme/file-manager/overview', component: OverViewController, name: 'Overview', order: '01', category: 'File Manager', 'type': 'update', description: 'Angular FileManager component with full view of the File Manager like a windows explorer User Interface.' },
     { path: ':theme/file-manager/flat-data', component: FlatDataController, name: 'Flat Data', order: '01', category: 'File Manager', description: 'Angular FileManager component with how to render the File Manager with the flat data source.'},
     { path: ':theme/file-manager/custom', component: CustomThumnailController, name: 'Custom Thumbnails', order: '01', category: 'File Manager', description: 'Angular FileManager component with how to use the custom thumbnails for the files and folders.' },
     { path: ':theme/file-manager/default', component: DefaultFileController, name: 'API', order: '01', category: 'File Manager', description: 'Angular FileManager component with how to render the File Manager without the navigation pane and enable or disable toolbar dynamically.' },

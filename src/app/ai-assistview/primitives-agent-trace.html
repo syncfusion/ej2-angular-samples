@@ -1,0 +1,16 @@
+<div class="col-lg-12 control-section">
+    <div class="primitive-agent-trace">
+        <section class="demo-section">
+            <h4>Completed support trace</h4>
+            <p>Agent, Model, Retrieval, Tool, Approval, Handoff, then the Billing agent and its Model call. Select a row for its detail.</p>
+            <div id="completed" #completed></div>
+        </section>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates the Agent Trace primitive, which shows the spans of an agent run as a tree with a timeline, tokens and cost.</p>
+</div>
+<div id="description">
+    <p>In this example, the <code>AgentTracePrimitive</code> renders spans of kind Agent, Model, Retrieval, Tool, Approval and Handoff with a timeline, token and cost totals, and a detail pane. The application owns the data. The first trace is completed, the second contains failed spans that <code>nextError</code> walks through, and the third is a live trace fed through <code>upsertSpans</code> by a timer.</p>
+</div>

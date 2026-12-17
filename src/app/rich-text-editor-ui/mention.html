@@ -1,0 +1,29 @@
+<div class="control-section">
+    <div class="sample-container">
+        <div class="default-section">
+            <ejs-richtexteditor-ui id="editor" #editor [value]="value" valueFormat="html" [mentionSettings]="mentionSettings" [extensions]="extensions" [toolbarSettings]="toolbarSettings"></ejs-richtexteditor-ui>
+        </div>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>
+        This sample demonstrates how to mention users in the Modern Rich Text Editor. Type <kbd>@</kbd> in the editor and select a user from the suggestion list to insert a mention.
+    </p>
+</div>
+
+<div id="description">
+    <p>
+        The <code>mentionSettings</code> property configures the mention feature:
+    </p>
+
+    <ul>
+        <li><code>dataSource</code> - The users that can be mentioned. This sample provides six users with their avatar images.</li>
+        <li><code>fields</code> - Maps the <code>displayName</code> field to the mention label, the <code>userId</code> field to the stored ID, and the <code>avatarUrl</code> field to the avatar image.</li>
+        <li><code>itemTemplate</code> - Renders each suggestion with the avatar and the name of the user.</li>
+    </ul>
+
+    <p>
+        This sample uses the <code>basicExtension</code> for essential editing features and the <code>mentionExtension</code> to enable mentions.
+    </p>
+</div>

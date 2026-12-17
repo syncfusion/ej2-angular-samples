@@ -1,0 +1,14 @@
+/* Event Spacing property-panel styles */
+.event-spacing-property td {
+    padding: 18px 16px 14px;
+}
+
+.event-spacing-property .property-label {
+    margin-bottom: 14px;
+}
+
+.event-spacing-property #gap-slider div,
+.event-spacing-property #lead-slider div,
+.event-spacing-property #trail-slider div {
+    padding: 0;
+}

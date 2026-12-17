@@ -1,0 +1,42 @@
+<div class="col-lg-12 control-section">
+    <div class="wf-layout">
+        <div class="wf-designer">
+            <ejs-workflowdesigner #workflow id="workflow"
+                style="border: 1px solid #e5e7eb;"
+                height="640px"
+                [stepPaletteSettings]="stepPaletteSettings"
+                (notificationRequested)="onNotifyRequested($event)"
+                (customStepRequested)="onCustomExecutionRequested($event)"
+                (created)="onCreated()">
+            </ejs-workflowdesigner>
+        </div>
+        <aside class="wf-panel event-panel" aria-label="Events">
+            <div class="panel-head">
+                <span class="wf-label">Event Log</span>
+                <button ejs-button (click)="clearEvents()">Clear Events</button>
+            </div>
+            <div class="event-groups" role="log" aria-live="polite">
+                @for (group of groups; track group.key) {
+                    <section class="event-group" [class.is-active]="lastEntry && group.key === lastEntry.groupKey">
+                        <h4>{{ group.title }}</h4>
+                        @for (row of group.rows; track row.id) {
+                            <div class="event-row" [class.is-current]="lastEntry && row.id === lastEntry.id">
+                                <code>{{ row.name }}</code>
+                                <span>{{ row.detail }}</span>
+                            </div>
+                        }
+                    </section>
+                }
+            </div>
+        </aside>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates the events that the Angular Workflow Designer raises while a workflow is edited and run. A stock-value check lists each event under the step that raised it.</p>
+</div>
+
+<div id="description">
+    <p>Execution events report each stage of a workflow run: <code>executionStarted</code>, <code>executionStepStarted</code>, <code>executionStepCompleted</code>, <code>executionStepFailed</code>, and <code>executionCompleted</code>. Edit-time events, such as <code>workflowChanged</code> and <code>selectionChanged</code>, report changes made on the canvas. Use these events for logging, analytics, and custom progress displays.</p>
+    <p>Select <strong>Execute</strong> to run the workflow. The workflow retrieves catalog data, calculates the stock value through the <code>customStepRequested</code> event, formats the result, and sends a notification through the <code>notificationRequested</code> event. The <strong>Event Log</strong> groups events by step and highlights the latest event. Select, move, or delete a step to view the edit-time events.</p>
+</div>

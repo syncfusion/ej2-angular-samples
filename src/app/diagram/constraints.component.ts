@@ -31,8 +31,15 @@ export class ConstraintComponent {
   constructor() {​​​​​​​
     
 }​​​​​​​
+  private diagramCreated: boolean = false;
   public created(args: any) {
+    this.diagramCreated = true;
     this.diagram.fitToPage();
+  }
+  public load(): void {
+    if (this.diagramCreated) {
+      this.diagram.fitToPage();
+    }
   }
   //Initializes the nodes for the diagram
   public nodes : NodeModel[] = [

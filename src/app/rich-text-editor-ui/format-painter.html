@@ -1,0 +1,30 @@
+<div class="col-lg-9 control-section">
+    <div class="content-wrapper">
+        <ejs-richtexteditor-ui *ngIf="showEditor" id="defaultRTE" #editor [value]="value" [formatPainterSettings]="formatPainterSettings" [extensions]="extensions" [toolbarSettings]="toolbarSettings"></ejs-richtexteditor-ui>
+    </div>
+</div>
+<div class="col-lg-3 property-section">
+    <div class="property-title">Properties</div>
+    <div class="property-row"><label for="includeMarks">Include Marks</label><input id="includeMarks" type="text" class="e-input" placeholder="bold, italic, textStyle" [(ngModel)]="includeMarks" /></div>
+    <div class="property-row"><label for="includeBlocks">Include Blocks</label><input id="includeBlocks" type="text" class="e-input" placeholder="heading, blockquote" [(ngModel)]="includeBlocks" /></div>
+    <div class="property-row"><label for="includeAttributes">Include Attributes</label><input id="includeAttributes" type="text" class="e-input" placeholder="textStyle:color, textStyle:fontSize" [(ngModel)]="includeAttributes" /></div>
+    <div class="property-row"><label for="excludeMarks">Exclude Marks</label><input id="excludeMarks" type="text" class="e-input" placeholder="underline, strikethrough" [(ngModel)]="excludeMarks" /></div>
+    <div class="property-row"><label for="excludeBlocks">Exclude Blocks</label><input id="excludeBlocks" type="text" class="e-input" placeholder="blockquote" [(ngModel)]="excludeBlocks" /></div>
+    <div class="property-row"><label for="excludeAttributes">Exclude Attributes</label><input id="excludeAttributes" type="text" class="e-input" placeholder="textStyle:fontSize" [(ngModel)]="excludeAttributes" /></div>
+    <button ejs-button id="applySettings" class="property-apply" isPrimary="true" type="button" (click)="onApply()">Apply</button>
+</div>
+<div id="action-description">
+    <p>This sample demonstrates the Format Painter feature of the Modern Rich Text Editor. Copy the formatting of a selection and apply it to other text in the editor, with the copy filtered by the include and exclude settings.</p>
+</div>
+
+<div id="description">
+    <p>Select the text with the formatting you want to copy, then click the <code>FormatPainter</code> toolbar item. Click and drag over the text where you want to apply the copied format, and release the mouse button.</p>
+    <p>The following settings are available in the <code>formatPainterSettings</code> property:</p>
+    <ul>
+        <li><code>include</code> - Limits what the Format Painter copies and applies. Fill <code>Include Marks</code> and <code>Include Blocks</code> with comma separated names, for example <code>bold, italic</code> and <code>heading</code>.</li>
+        <li><code>exclude</code> - Removes marks, blocks and attributes from copying and applying. Fill <code>Exclude Marks</code> and <code>Exclude Blocks</code> with comma separated names.</li>
+        <li><code>attributes</code> - Fill the <code>Include Attributes</code> or <code>Exclude Attributes</code> text box with <code>mark:attribute</code> pairs, for example <code>textStyle:color</code>.</li>
+    </ul>
+    <p>The settings are read when the editor is created, so click <code>Apply</code> to re-create the editor with the new settings. The current content is kept.</p>
+    <p>This sample uses the <code>basicExtension</code> for essential editing features, the <code>formatPainterExtension</code> to enable the Format Painter, and the <code>alignmentExtension</code>, <code>indentOutdentExtension</code>, <code>checklistExtension</code>, <code>imageExtension</code>, <code>tableExtension</code>, <code>sourceCodeExtension</code>, <code>fontFamilyExtension</code>, <code>fontSizeExtension</code>, <code>fontColorExtension</code> and <code>backgroundColorExtension</code> for the additional toolbar items.</p>
+</div>

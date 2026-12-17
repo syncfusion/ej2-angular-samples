@@ -1,0 +1,40 @@
+<div class="control-section">
+    <div class="sample-container">
+        <div class="default-section">
+            <ejs-richtexteditor-ui
+                id='editor'
+                #editor
+                [value]='value'
+                [valueFormat]='valueFormat'
+                [toolbarSettings]='tools'
+                placeholder='Type something...'
+                [resizeSettings]='resizeSettings'
+                [extensions]='extensions'>
+            </ejs-richtexteditor-ui>
+        </div>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates the resize feature of the Rich Text Editor UI component, which allows
+        users to resize the editor container by dragging the handle placed at the bottom corner of the
+        editor.</p>
+</div>
+
+<div id="description">
+    <p>The resize feature is provided as an extension. To use it, add the <code>resizeExtension</code>
+        to the <code>extensions</code> collection of the editor. This sample uses the
+        <code>basicExtension</code> preset along with the <code>resizeExtension</code>.</p>
+    <p>The resize behavior is configured with the following properties:</p>
+    <ul>
+        <li><code>direction</code> - Specifies the axes along which the editor can be resized. The
+            supported values are <code>vertical</code>, <code>horizontal</code> and <code>both</code>.
+            The default value is <code>vertical</code>.</li>
+        <li><code>minWidth</code> and <code>maxWidth</code> - Specify the minimum and maximum width
+            of the editor while resizing. The values can be a number in pixels or a CSS length
+            string.</li>
+        <li><code>minHeight</code> and <code>maxHeight</code> - Specify the minimum and maximum
+            height of the editor while resizing. The values can be a number in pixels or a CSS length
+            string.</li>
+    </ul>
+</div>

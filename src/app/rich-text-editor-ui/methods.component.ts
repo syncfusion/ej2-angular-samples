@@ -1,5 +1,5 @@
 import { Component, ViewEncapsulation, ViewChild } from '@angular/core';
-import { RichTextEditorUIComponent, RichTextEditorUIModule } from '@syncfusion/ej2-angular-richtexteditor-ui';
+import { RichTextEditorUIComponent, RichTextEditorUIModule, basicExtension, markdownExtension, backgroundColorExtension, fontColorExtension, tableExtension, checklistExtension, imageExtension, videoExtension, audioExtension } from '@syncfusion/ej2-angular-richtexteditor-ui';
 import { ButtonModule } from '@syncfusion/ej2-angular-buttons';
 import { SBDescriptionComponent } from '../common/dp.component';
 import { SBActionDescriptionComponent } from '../common/adp.component';
@@ -19,7 +19,7 @@ export class MethodsComponent {
     public methodResult: string = '';
 
     public tools = {
-        items: ['Bold', 'Italic', 'Underline', '|', 'FontColor', 'BackgroundColor', '|', 'Formats', '|', 'NumberFormatList', 'BulletFormatList', '|', 'Undo', 'Redo']
+        items: ['Bold', 'Italic', 'Underline', '|', 'FontColor', 'BackgroundColor', '|', 'Formats', 'Link', 'Image', 'Video', 'Audio', 'Table' , '|', 'NumberFormatList', 'BulletFormatList', 'Checklist', '|', 'Undo', 'Redo']
     };
 
     public onGetHtml(): void {
@@ -28,6 +28,10 @@ export class MethodsComponent {
 
     public onGetText(): void {
         this.methodResult = this.editor.getText();
+    }
+
+    public onGetMarkdown(): void {
+        this.methodResult = this.editor.getMarkdown();
     }
 
     public onGetDocument(): void {
@@ -43,4 +47,8 @@ export class MethodsComponent {
         this.editor.focusOut();
         this.methodResult = 'editor blurred';
     }
+    /**
+     * Extensions loaded by the Rich Text Editor UI.
+     */
+    public extensions = [basicExtension, videoExtension, audioExtension, markdownExtension, backgroundColorExtension, fontColorExtension, tableExtension, checklistExtension, imageExtension];
 }

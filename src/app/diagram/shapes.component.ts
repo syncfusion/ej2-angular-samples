@@ -198,7 +198,14 @@ export class ShapesDiagramComponent {
         return nodes1;
     }
 
+    private diagramCreated: boolean = false;
     public diagramCreate(args: Object): void {
+        this.diagramCreated = true;
         this.diagram.fitToPage({ mode: 'Height' });
+    }
+    public load(): void {
+        if (this.diagramCreated) {
+            this.diagram.fitToPage({ mode: 'Height' });
+        }
     }
 }

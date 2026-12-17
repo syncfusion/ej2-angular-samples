@@ -11,8 +11,7 @@
       [speechToTextSettings]="speechToTextSettings"
       [bannerTemplate]="bannerTemplate"
       [attachmentSettings]="attachmentSettings"
-      [footerToolbarSettings]="footerToolbarSettings"
-      (created)="created()">
+      (created)="created()" [showConversationHistory]="true">
       <ng-template #bannerTemplate>
       <div class="banner-content">
         <div class="gemini-header">
@@ -45,7 +44,6 @@
     <li>Custom banner template displaying branded assistant visuals and contextual messaging.</li>
     <li>Simulated AI response handling using the <code>promptRequest</code> callback.</li>
     <li>File attachment support with configurable save and remove endpoints.</li>
-    <li>Footer toolbar customization with attachment actions and a model selector.</li>
     <li>Speech-to-text input for hands-free interaction.</li>
     <li>Dropdown-based AI model switching (Fast, Thinking, Pro).</li>
   </ul>

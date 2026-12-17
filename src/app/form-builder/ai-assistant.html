@@ -1,0 +1,24 @@
+<div>
+    <div class="col-lg-12 control-section sb-property-border">
+        <div id="form-control control-wrapper">
+            <div ejs-form-builder #formBuilder id="form-builder-control" [schema]="schema"
+                [aiAssistantSettings]="aiAssistantSettings"
+                (aiAssistantPromptRequest)="onPromptRequest($event)">
+            </div>
+        </div>
+    </div>
+</div>
+<div id="action-description">
+    <p>
+        This sample demonstrates the AI assistance capabilities in the Form Builder. Using natural language prompts in the AI AssistView control, you can generate new forms based on your requirements.
+    </p>
+</div>
+<div id="description">
+    <p>
+        The AI Assistant enables you to create or update forms using natural language prompts. It can also populate an existing form with data that conforms to the form schema and display the generated output in the form preview. To enable AI assistance in the Form Builder, follow these steps:
+    </p>
+    <ul>
+        <li>Inject the <code>AIAssistance</code> module into the FormBuilder class.</li>
+        <li>Configure AI assistance using the <code>aiAssistantSettings</code> property of the Form Builder component.</li>
+    </ul>
+</div>

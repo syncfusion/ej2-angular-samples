@@ -1,0 +1,31 @@
+<div class="control-section">
+    <ejs-grid #grid [dataSource]="data" [pageSettings]='pageSettings' [allowFiltering]="allowFiltering" [filterSettings]="filterSettings" [allowSorting]="allowSorting" [allowSelection]="allowSelection" [selectionSettings]="selectionSettings" [enableStatusBar]="true" [statusBarSettings]="statusBarSettings" height='400px' (dataBound)="dataBound()" [clipMode]="'EllipsisWithTooltip'">
+        <e-columns>
+            <e-column type='checkbox' width='60'></e-column>
+            <e-column field='BookingID' headerText='Booking ID' width='120' textAlign='Left' isPrimaryKey='true'></e-column>
+            <e-column field='CustomerName' headerText='Customer Name' width='160'></e-column>
+            <e-column field='PropertyArea' headerText='Property Area' width='140' clipMode="EllipsisWithTooltip"></e-column>
+            <e-column field='BookingDate' headerText='Booking Date' width='140' format='yMd' textAlign='Right'></e-column>
+            <e-column field='Location' headerText='Location' width='140'></e-column>
+            <e-column field='PaymentAmount' headerText='Payment Amount' width='140' format='C2' textAlign='Right'></e-column>
+            <e-column field='PaymentStatus' headerText='Payment Status' width='140'></e-column>
+        </e-columns>
+    </ejs-grid>
+    <div id="action-description">
+        <p>This sample demonstrates the Data Grid Status Bar feature. The Status Bar displays live summary information such as total records, filtered records, selected rows, aggregate values, and custom messages, helping users quickly understand the current state of the Data Grid.</p>
+    </div>
+    <div id="description">
+        <p>Status Bar information is automatically updated as data is filtered, selected, or modified. Enable the feature using the <code>enableStatusBar</code> property and configure status bar panels through <code>statusBarSettings.items</code>.</p>
+        <p><strong>Injecting Module:</strong></p>
+        <p>
+         Features of the DataGrid component are organized into individual, feature-specific modules. To use the status bar functionality, inject the required modules by <code>StatusBarService</code> into the <code>&#64;NgModule.providers</code> section.
+        </p>
+        <p>
+            More information on the status bar can be found in the <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/grid/status-bar">documentation section</a>.
+        </p>
+        <p>
+            Looking for the full Angular Data Grid component overview, features, pricing, and documentation? Visit our
+            <a target="_blank" href="https://www.syncfusion.com/angular-components/angular-data-grid">Angular Data Grid component</a> page.
+        </p>
+    </div>
+</div>

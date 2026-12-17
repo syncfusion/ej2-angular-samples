@@ -1,0 +1,39 @@
+<div class="control-section">
+    <div class="sample-container">
+        <div class="default-section">
+            <ejs-richtexteditor-ui
+                id='editor'
+                [value]='value'
+                valueFormat='html'
+                [toolbarSettings]='tools'
+                [aiAssistSettings]='aiAssistSettings'
+                [extensions]='extensions'>
+            </ejs-richtexteditor-ui>
+        </div>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>
+        This sample shows how to add an AI Assistant to the Rich Text Editor UI. Chat with AI, run AI commands on the
+        document or on selected text, and insert or replace content with the response.
+    </p>
+</div>
+<div id="description">
+    <p>
+        The editor is created with <code>basicExtension</code>. Add <code>aiAssistExtension</code> to the
+        <code>extensions</code> collection and include <code>AIQuickActions</code> and <code>AIAssist</code> in the toolbar items.
+    </p>
+    <ul>
+        <li><strong>AI Chat:</strong> <code>AIAssist</code> opens the sidebar with streamed responses, model and history support (<code>enableHistory</code>).</li>
+        <li><strong>AI Commands:</strong> <code>AIQuickActions</code> shows the actions in <code>aiAssistSettings.quickActions</code>.</li>
+        <li><strong>AI Query:</strong> <code>executeAIPrompt(prompt, 'None')</code> sends a question without editor content.</li>
+        <li><strong>Context:</strong> use <code>'Document'</code>, <code>'Selection'</code> or <code>'Auto'</code>.</li>
+        <li><strong>Insert and Replace:</strong> use the buttons under a response. <code>beforeAIContentInsert</code> can change or cancel the content.</li>
+        <li><strong>Events:</strong> <code>beforeAIPromptSend</code> and <code>aiResponseError</code> report prompts and failures.</li>
+    </ul>
+    <p>
+        Responses stream from your own AI backend through a provider derived from <code>CallbackTransport</code>.
+        The sample has no API key, provider or model hardcoded. Keep keys on your server.
+    </p>
+</div>

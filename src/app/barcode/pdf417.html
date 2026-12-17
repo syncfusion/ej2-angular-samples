@@ -1,0 +1,229 @@
+<style>
+    .top {
+        margin-top: 10px;
+    }
+
+    .centercontrol {
+        margin: auto;
+        width: 400px;
+        height: 300px;
+    }
+
+    .center {
+        margin-left: 14px;
+        margin-right: 17px;
+        margin-top: 14px;
+        min-width: 280px;
+        width: auto;
+        border: 2px solid lightgray;
+        min-height: 40%;
+        padding-top: 35px;
+    }
+
+    .row {
+        margin-right: 0px;
+        margin-left: 0px;
+        margin-top: 8px;
+    }
+
+    .col-lg-4-property-section {
+        width: 36%;
+    }
+
+    .sb-child-row {
+        margin-top: 8px;
+    }
+
+    .barcode-panel-left {
+        padding-left: 0px;
+    }
+
+    .pdf417-symbol-info {
+        margin: 12px 14px 0;
+        min-height: 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .pdf417-invalid-message {
+        display: none;
+        margin: 8px 14px 0;
+        padding: 8px 10px;
+        border-radius: 4px;
+        background: #fce8e6;
+        color: #b3261e;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .pdf417-invalid-message.visible {
+        display: block;
+    }
+</style>
+
+<div id="action-description">
+    <p>
+        This sample demonstrates how to generate a PDF417 barcode for an inventory tag. The barcode
+        encodes item details such as the SKU, category, batch number, serial number, storage location,
+        quantity, received date, and availability status.
+    </p>
+</div>
+<div class="col-lg-8" style="width: 64%">
+    <div class="content-wrapper">
+        <div class='center'>
+            <div class='centercontrol'>
+                <ejs-pdf417generator style="display: block;" #barcode id="barcode_pdf417" [displayText]='displayTextMethod'
+                    width="400px" height="300px" mode="SVG" (invalid)="invalidInput($event)" type="PDF417" value="INV|SKU=ITEM-001245|ITEM=BARCODE_SCANNER|CATEGORY=ELECTRONICS|BATCH=B20261008|SERIAL=SN004582|LOCATION=WAREHOUSE-A3-RACK-07|QUANTITY=25|RECEIVED=2026-10-08|STATUS=AVAILABLE"
+                    [errorCorrectionLevel]="errorCorrectionValue" [compactionMode]="compactionMode" [rows]="0" [columns]="0"
+                    [isCompact]="false" [rowHeightRatio]="3">
+                </ejs-pdf417generator>
+            </div>
+        </div>
+        <p class="pdf417-symbol-info" role="status">{{ symbolInfoMessage }}</p>
+        <div class="pdf417-invalid-message" [class.visible]="invalidMessage" role="alert">{{ invalidMessage }}</div>
+    </div>
+</div>
+<div class="col-lg-4 property-section" style="padding-right: 0px; min-width: 36%;border-left: 1px solid #D5D5D5;">
+    <div class="property-panel-header"> Properties </div>
+    <div id="propertypanel_pdf417">
+        <div class="property-section-content">
+
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">
+                    Value
+                </div>
+                <div class="col-xs-10 barcode-panel-left">
+                    <ejs-textbox #barcodevalue id="barcodeValue_pdf417" value='INV|SKU=ITEM-001245|ITEM=BARCODE_SCANNER|CATEGORY=ELECTRONICS|BATCH=B20261008|SERIAL=SN004582|LOCATION=WAREHOUSE-A3-RACK-07|QUANTITY=25|RECEIVED=2026-10-08|STATUS=AVAILABLE'
+                        (change)="barcodevalueOnChange($event)"></ejs-textbox>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div>
+                    <div class="col-xs-2 top barcode-panel-left">
+                        Width
+                    </div>
+                    <div class="col-xs-4 barcode-panel-left">
+                        <ejs-numerictextbox id="width_pdf417" format="###.##" value="400" min="350" max="450" step="2"
+                            (change)='onWidthChange($event)'></ejs-numerictextbox>
+                    </div>
+                </div>
+                <div>
+                    <div class="col-xs-2 top barcode-panel-left">
+                        Height
+                    </div>
+                    <div class="col-xs-4 barcode-panel-left">
+                        <ejs-numerictextbox id="height_pdf417" format="###.##" value="300" min="250" max="350" step="2"
+                            (change)='onheightChange($event)'></ejs-numerictextbox>
+                    </div>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-3 top barcode-panel-left">Rows</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <ejs-numerictextbox id="rows_pdf417" format="###" [value]="rows" min="0" max="90" step="1"
+                        (change)="onRowsChange($event)"></ejs-numerictextbox>
+                </div>
+                <div class="col-xs-3 top barcode-panel-left">Columns</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <ejs-numerictextbox id="columns_pdf417" format="###" [value]="columns" min="0" max="30" step="1"
+                        (change)="onColumnsChange($event)"></ejs-numerictextbox>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-4 top barcode-panel-left">Size Mode</div>
+                <div class="col-xs-8 barcode-panel-left">
+                    <ejs-dropdownlist id="sizeMode_pdf417" [dataSource]="sizeModeValue" value="Fit"
+                        (change)="sizeModeOnChange($event)"></ejs-dropdownlist>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-4 top barcode-panel-left">XDimension</div>
+                <div class="col-xs-8 barcode-panel-left">
+                    <ejs-numerictextbox id="xDimension_pdf417" format="###.##" [value]="xDimension" min="1" step="1"
+                        (change)="xDimensionChange($event)"></ejs-numerictextbox>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-3 top barcode-panel-left">Display Text</div>
+                <div class="col-xs-9 barcode-panel-left">
+                    <div style="padding-bottom: 8px">
+                        <ejs-textbox #displayText id="displayText_pdf417" value="Inventory Tag"
+                            (change)="displayTextOnChange($event)"></ejs-textbox>
+                    </div>
+                </div>
+            </div>
+            <div class="row sb-child-row" style="padding-top: 10px;">
+                <div class="col-xs-6 barcode-panel-left">
+                    <div class="col-xs-12 barcode-panel-left">
+                        <ejs-checkbox id="textVisibility_pdf417" [checked]="true"
+                            (change)="textVisibilityChange($event)"></ejs-checkbox>
+                        <div style="display: inline-block;vertical-align: middle;padding-left: 4px;">Text Visibility</div>
+                    </div>
+                </div>
+                <div class="col-xs-6 barcode-panel-left">
+                    <div class="col-xs-12 barcode-panel-left">
+                        <ejs-checkbox id="isCompact_pdf417" [checked]="false"
+                            (change)="isCompactChange($event)"></ejs-checkbox>
+                        <div style="display:inline-block;vertical-align: middle;padding-left: 4px;">Is Compact</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row sb-child-row">
+                <div style="padding-top: 10px">
+                    <div class="col-xs-3 barcode-panel-left" style="padding-top: 5px">BG Color</div>
+                    <div class="col-xs-3 barcode-panel-left">
+                        <input ejs-colorpicker id='bgColor_pdf417' type='color' value='#ffffff'
+                            (change)="bgColorChange($event)">
+                    </div>
+                    <div class="col-xs-3 barcode-panel-left" style="padding-top: 5px">Fore Color</div>
+                    <div class="col-xs-3" style="padding-left: 2px;">
+                        <input ejs-colorpicker id='foreColor_pdf417' type='color' value='#000000'
+                            (change)="foreColorChange($event)">
+                    </div>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 top barcode-panel-left">Error Correction Level</div>
+                <div class="col-xs-6 barcode-panel-left">
+                    <div style="padding-bottom: 8px">
+                        <ejs-dropdownlist id="errorCorrection_pdf417" [dataSource]="errorCorrectionLevelValue"
+                            value="Auto" (change)="errorCorrectionOnChange($event)"></ejs-dropdownlist>
+                    </div>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 top barcode-panel-left">Compaction Mode</div>
+                <div class="col-xs-6 barcode-panel-left">
+                    <div style="padding-bottom: 8px">
+                        <ejs-dropdownlist id="compactionMode_pdf417" [dataSource]="compactionModeValue"
+                            value="Auto" (change)="compactionModeOnChange($event)"></ejs-dropdownlist>
+                    </div>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 top barcode-panel-left">Row Height Ratio</div>
+                <div class="col-xs-6 barcode-panel-left">
+                    <div style="padding-bottom: 8px">
+                        <ejs-numerictextbox id="rowHeightRatio_pdf417" format="###.##" value="3" min="3" max="10"
+                            step="1" (change)='rowHeightRatioChange($event)'></ejs-numerictextbox>
+                    </div>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 top barcode-panel-left">
+                    <button ejs-button (click)="btnClick()">Download</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="description">
+    <p>
+        Use the property panel to customize the barcode’s encoded value, dimensions, colors,
+        error-correction level, compaction mode, row-height ratio, and display text. You can also show
+        or hide the display text and enable or disable compact rendering to observe how each
+        configuration affects the PDF417 barcode.
+    </p>
+    <br>
+</div>

@@ -1,0 +1,12 @@
+.group-summary-schedule .gs-tasks { font-weight: 600; }
+.group-summary-schedule .gs-points { font-size: 10px; opacity: 0.8; font-weight: 600; }
+.group-summary-schedule .summary-resource { display: flex; align-items: center; gap: 8px; padding: 0 4px; height: 100%; }
+.group-summary-schedule .summary-avatar { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; color: #fff; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.group-summary-schedule .summary-resource-info { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.group-summary-schedule .summary-resource-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.group-summary-schedule .summary-resource-role { font-size: 10px; opacity: 0.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gs-tooltip-row { display: flex; justify-content: space-between; width: 160px; padding: 4px 0; border-bottom: 1px solid #d0d0d0; }
+.gs-tooltip-row:last-child { border-bottom: 0; }
+.group-summary-schedule .e-resource-cells.e-parent-node .e-resource-tree-icon { display: inline-block; vertical-align: middle; }
+.group-summary-schedule .e-resource-cells.e-parent-node .e-resource-text { display: inline-block; vertical-align: middle; width: calc(100% - 28px); }
+.group-summary-schedule .e-resource-cells.e-parent-node .summary-resource { height: auto; }

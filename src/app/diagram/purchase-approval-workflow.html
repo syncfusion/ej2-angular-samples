@@ -1,222 +1,225 @@
 <div class="control-section">
-  <div class="approval-sample">
-    <div class="approval-layout">
-      <div class="diagram-pane">
-        <ejs-diagram
-          #diagram
-          id="diagram"
-          width="100%"
-          height="100%"
-          [nodes]="nodes"
-          [connectors]="connectors"
-          [selectedItems]="selectedItems"
-          [tool]="tool"
-          [snapSettings]="snapSettings"
-          [getNodeDefaults]="getNodeDefaults"
-          (created)="created()"
-          (selectionChange)="selectionChange($event)"
-          (onUserHandleMouseDown)="onUserHandleMouseDown($event)"
-        >
-          <!--
-            Important:
-            data is used only to obtain the node ID.
-            Display values come from Angular-owned nodeViews.
-          -->
-          <ng-template #nodeTemplate let-data>
-            <ng-container
-              *ngIf="nodeView(data.id) as view"
-            >
+  <div class="content-wrapper">
+    <div class="approval-sample">
+      <div class="approval-layout">
+        <div class="diagram-pane">
+          <ejs-diagram
+            #diagram
+            id="diagram"
+            width="100%"
+            height="100%"
+            [nodes]="nodes"
+            [connectors]="connectors"
+            [selectedItems]="selectedItems"
+            [tool]="tool"
+            [snapSettings]="snapSettings"
+            [getNodeDefaults]="getNodeDefaults"
+            (created)="created()"
+            (load)="load()"
+            (selectionChange)="selectionChange($event)"
+            (onUserHandleMouseDown)="onUserHandleMouseDown($event)"
+          >
+            <!--
+              Important:
+              data is used only to obtain the node ID.
+              Display values come from Angular-owned nodeViews.
+            -->
+            <ng-template #nodeTemplate let-data>
+              <ng-container
+                *ngIf="nodeView(data.id) as view"
+              >
+                <div
+                  class="node-card"
+                  [ngClass]="[
+                    'type-' + view.type,
+                    'state-' + view.status
+                  ]"
+                >
+                  <div class="node-kicker">
+                    {{ view.type }}
+                  </div>
+
+                  <div class="node-title">
+                    {{ view.title }}
+                  </div>
+
+                  <div class="node-metrics">
+                    <span>
+                      <small>{{ view.primaryLabel }}</small>
+                      <b>{{ view.primaryValue }}</b>
+                    </span>
+
+                    <span>
+                      <small>{{ view.secondaryLabel }}</small>
+                      <b>{{ view.secondaryValue }}</b>
+                    </span>
+                  </div>
+
+                  <div class="node-message">
+                    {{ view.message }}
+                  </div>
+                </div>
+              </ng-container>
+            </ng-template>
+
+            <!--
+              Annotation data has an ID such as request-status.
+              The view is resolved using that annotation ID.
+            -->
+            <ng-template #annotationTemplate let-data>
+              <ng-container
+                *ngIf="annotationView(data.id) as view"
+              >
+                <div
+                  class="node-note"
+                  [ngClass]="'state-' + view.status"
+                >
+                  {{ view.text }}
+                </div>
+              </ng-container>
+            </ng-template>
+
+            <ng-template #userHandleTemplate let-data>
               <div
-                class="node-card"
-                [ngClass]="[
-                  'type-' + view.type,
-                  'state-' + view.status
-                ]"
+                class="user-action"
+                [class.action-approve]="data.name === 'approve'"
+                [class.action-reject]="data.name === 'reject'"
+                [attr.title]="
+                  data.name === 'approve'
+                    ? 'Approve request'
+                    : 'Reject request'
+                "
               >
-                <div class="node-kicker">
-                  {{ view.type }}
-                </div>
-
-                <div class="node-title">
-                  {{ view.title }}
-                </div>
-
-                <div class="node-metrics">
-                  <span>
-                    <small>{{ view.primaryLabel }}</small>
-                    <b>{{ view.primaryValue }}</b>
-                  </span>
-
-                  <span>
-                    <small>{{ view.secondaryLabel }}</small>
-                    <b>{{ view.secondaryValue }}</b>
-                  </span>
-                </div>
-
-                <div class="node-message">
-                  {{ view.message }}
-                </div>
-              </div>
-            </ng-container>
-          </ng-template>
-
-          <!--
-            Annotation data has an ID such as request-status.
-            The view is resolved using that annotation ID.
-          -->
-          <ng-template #annotationTemplate let-data>
-            <ng-container
-              *ngIf="annotationView(data.id) as view"
-            >
-              <div
-                class="node-note"
-                [ngClass]="'state-' + view.status"
-              >
-                {{ view.text }}
-              </div>
-            </ng-container>
-          </ng-template>
-
-          <ng-template #userHandleTemplate let-data>
-            <div
-              class="user-action"
-              [class.action-approve]="data.name === 'approve'"
-              [class.action-reject]="data.name === 'reject'"
-              [attr.title]="
-                data.name === 'approve'
-                  ? 'Approve request'
-                  : 'Reject request'
-              "
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path
-                  *ngIf="data.name === 'approve'; else rejectIcon"
-                  d="M4 10.5l3.5 3.5L16 5.5"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                ></path>
-
-                <ng-template #rejectIcon>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                  focusable="false"
+                >
                   <path
-                    d="M5.5 5.5l9 9M14.5 5.5l-9 9"
+                    *ngIf="data.name === 'approve'; else rejectIcon"
+                    d="M4 10.5l3.5 3.5L16 5.5"
                     fill="none"
                     stroke="currentColor"
                     stroke-width="2.2"
                     stroke-linecap="round"
+                    stroke-linejoin="round"
                   ></path>
-                </ng-template>
-              </svg>
-            </div>
-          </ng-template>
-        </ejs-diagram>
+
+                  <ng-template #rejectIcon>
+                    <path
+                      d="M5.5 5.5l9 9M14.5 5.5l-9 9"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                    ></path>
+                  </ng-template>
+                </svg>
+              </div>
+            </ng-template>
+          </ejs-diagram>
+        </div>
+
+        <aside
+          class="properties"
+          aria-label="Purchase request details"
+        >
+          <h3>Purchase request</h3>
+
+          <p class="intro">
+            Submit a valid equipment request. The budget is checked first,
+            then the workflow pauses at Manager Review for approval.
+          </p>
+
+          <label class="field">
+            <span>Equipment</span>
+            <input
+              [value]="request.item"
+              [disabled]="inputsDisabled"
+              (input)="updateTextField('item', $event)"
+            />
+          </label>
+
+          <label class="field">
+            <span>Requester</span>
+            <input
+              [value]="request.requester"
+              [disabled]="inputsDisabled"
+              (input)="updateTextField('requester', $event)"
+            />
+          </label>
+
+          <label class="field">
+            <span>Business reason</span>
+            <textarea
+              [value]="request.reason"
+              [disabled]="inputsDisabled"
+              (input)="updateTextField('reason', $event)"
+            ></textarea>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Quantity</span>
+              <input
+                type="number"
+                min="1"
+                [value]="request.quantity"
+                [disabled]="inputsDisabled"
+                (input)="updateNumberField('quantity', $event)"
+              />
+            </label>
+
+            <label class="field">
+              <span>Unit price</span>
+              <input
+                type="number"
+                min="1"
+                [value]="request.unitPrice"
+                [disabled]="inputsDisabled"
+                (input)="updateNumberField('unitPrice', $event)"
+              />
+            </label>
+          </div>
+
+          <div
+            *ngIf="validationMessage"
+            class="validation"
+            role="alert"
+          >
+            {{ validationMessage }}
+          </div>
+
+          <div class="actions">
+            <button
+              type="button"
+              class="primary"
+              [disabled]="submitDisabled"
+              (click)="submitRequest()"
+            >
+              Submit request
+            </button>
+
+            <button
+              type="button"
+              class="secondary"
+              [disabled]="resetDisabled"
+              (click)="resetWorkflow()"
+            >
+              Reset
+            </button>
+          </div>
+
+          <div
+            class="workflow-message"
+            aria-live="polite"
+          >
+            {{ workflowMessage }}
+          </div>
+        </aside>
       </div>
-
-      <aside
-        class="properties"
-        aria-label="Purchase request details"
-      >
-        <h3>Purchase request</h3>
-
-        <p class="intro">
-          Submit a valid equipment request. The budget is checked first,
-          then the workflow pauses at Manager Review for approval.
-        </p>
-
-        <label class="field">
-          <span>Equipment</span>
-          <input
-            [value]="request.item"
-            [disabled]="inputsDisabled"
-            (input)="updateTextField('item', $event)"
-          />
-        </label>
-
-        <label class="field">
-          <span>Requester</span>
-          <input
-            [value]="request.requester"
-            [disabled]="inputsDisabled"
-            (input)="updateTextField('requester', $event)"
-          />
-        </label>
-
-        <label class="field">
-          <span>Business reason</span>
-          <textarea
-            [value]="request.reason"
-            [disabled]="inputsDisabled"
-            (input)="updateTextField('reason', $event)"
-          ></textarea>
-        </label>
-
-        <div class="field-row">
-          <label class="field">
-            <span>Quantity</span>
-            <input
-              type="number"
-              min="1"
-              [value]="request.quantity"
-              [disabled]="inputsDisabled"
-              (input)="updateNumberField('quantity', $event)"
-            />
-          </label>
-
-          <label class="field">
-            <span>Unit price</span>
-            <input
-              type="number"
-              min="1"
-              [value]="request.unitPrice"
-              [disabled]="inputsDisabled"
-              (input)="updateNumberField('unitPrice', $event)"
-            />
-          </label>
-        </div>
-
-        <div
-          *ngIf="validationMessage"
-          class="validation"
-          role="alert"
-        >
-          {{ validationMessage }}
-        </div>
-
-        <div class="actions">
-          <button
-            type="button"
-            class="primary"
-            [disabled]="submitDisabled"
-            (click)="submitRequest()"
-          >
-            Submit request
-          </button>
-
-          <button
-            type="button"
-            class="secondary"
-            [disabled]="resetDisabled"
-            (click)="resetWorkflow()"
-          >
-            Reset
-          </button>
-        </div>
-
-        <div
-          class="workflow-message"
-          aria-live="polite"
-        >
-          {{ workflowMessage }}
-        </div>
-      </aside>
     </div>
   </div>
 </div>

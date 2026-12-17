@@ -8,9 +8,10 @@
                     [value]="value"
                     [valueFormat]="valueFormat"
                     [toolbarSettings]="tools"
+                    [fullScreenMode]="fullScreenMode"
                     [enablePersistence]="enablePersistence"
                     [saveInterval]="100"
-                    (change)="onEditorChange()">
+                    (change)="onEditorChange()" [extensions]='extensions'>
                 </ejs-richtexteditor-ui>
             </div>
         </div>
@@ -37,10 +38,21 @@
             </ejs-dropdownlist>
         </div>
         <div class="form-group">
-            <ejs-checkbox id="enable" label="Enable" [checked]="true" (change)="onEnableChange($event)"></ejs-checkbox>
+            <label class="form-label">Full Screen Mode</label>
+            <ejs-dropdownlist
+                id="fullScreenMode"
+                [dataSource]="fullScreenModeData"
+                [fields]="{ text: 'text', value: 'value' }"
+                [value]="fullScreenMode"
+                [popupHeight]="150"
+                (change)="onFullScreenModeChange($event)">
+            </ejs-dropdownlist>
         </div>
         <div class="form-group">
-            <ejs-checkbox id="readonly" label="Readonly" [checked]="false" (change)="onReadOnlyChange($event)"></ejs-checkbox>
+            <ejs-checkbox id="enabled" label="Enabled" [checked]="true" (change)="onEnableChange($event)"></ejs-checkbox>
+        </div>
+        <div class="form-group">
+            <ejs-checkbox id="readOnly" label="ReadOnly" [checked]="false" (change)="onReadOnlyChange($event)"></ejs-checkbox>
         </div>
         <div class="form-group">
             <ejs-checkbox id="enableRTE" label="Enable RTE" [checked]="false" (change)="onEnableRtlChange($event)"></ejs-checkbox>
@@ -58,7 +70,8 @@
 <div id="description">
     <p>The Rich Text Editor UI component demonstrates the following properties and APIs:</p>
     <ul>
-        <li><code>valueFormat</code> - Set the content format (HTML or JSON). Choose from the dropdown to convert content format.</li>
+        <li><code>valueFormat</code> - Set the content format (HTML or Markdown). Choose from the dropdown to convert content format.</li>
+        <li><code>fullScreenMode</code> - Configures the Full Screen experience. Select <code>fullView</code> to use the full viewport width or <code>document</code> to display content in a centered document layout. Changes can be applied dynamically at runtime.</li>
         <li><code>value</code> - Get or set the editor's content programmatically. Updates when the value format changes.</li>
         <li><code>enabled</code> - Enable or disable the RTE component. Checked by default.</li>
         <li><code>readOnly</code> - Set the RTE component as read-only, preventing user input.</li>

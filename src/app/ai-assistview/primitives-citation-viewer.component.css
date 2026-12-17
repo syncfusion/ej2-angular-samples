@@ -1,0 +1,13 @@
+.primitive-citation-viewer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 340px;
+}
+.primitive-citation-viewer .demo-section {
+    width: 720px;
+    max-width: 100%;
+}
+.primitive-citation-viewer .demo-answer {
+    line-height: 1.7;
+}

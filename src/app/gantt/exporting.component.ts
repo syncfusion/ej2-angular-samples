@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 import { editingData, editingResources } from './data';
 import { ClickEventArgs } from '@syncfusion/ej2-angular-navigations';
-import { GanttComponent, PdfExportProperties, GanttModule, PdfExportService, ExcelExportService, ToolbarService, DayMarkersService, SelectionService } from '@syncfusion/ej2-angular-gantt';
+import { GanttComponent, PdfExportProperties, GanttModule, PdfExportService, ExcelExportService, ToolbarService, DayMarkersService, SelectionService, IcsExportService } from '@syncfusion/ej2-angular-gantt';
 import { SBDescriptionComponent } from '../common/dp.component';
 import { SwitchAllModule } from '@syncfusion/ej2-angular-buttons';
 import { SBActionDescriptionComponent } from '../common/adp.component';
@@ -12,7 +12,7 @@ import { SBActionDescriptionComponent } from '../common/adp.component';
     styleUrls: ['resource-multi-taskbar.component.css'],
     encapsulation: ViewEncapsulation.None,
     standalone: true,
-    providers: [PdfExportService, ExcelExportService, ToolbarService, DayMarkersService, SelectionService],
+    providers: [PdfExportService, ExcelExportService, ToolbarService, DayMarkersService, SelectionService, IcsExportService],
     imports: [SBActionDescriptionComponent, SwitchAllModule, GanttModule, SBDescriptionComponent]
 })
 export class GanttExportingComponent implements OnInit {
@@ -48,7 +48,7 @@ export class GanttExportingComponent implements OnInit {
             id: 'resourceId',
             name: 'resourceName'
         };
-        this.toolbar = ['ExcelExport', 'CsvExport', 'PdfExport'];
+        this.toolbar = ['ExcelExport', 'CsvExport', 'PdfExport', 'IcsExport'];
         this.timelineSettings = {
             topTier: {
                 unit: 'Week',
@@ -83,6 +83,9 @@ export class GanttExportingComponent implements OnInit {
         }
         else if (args.item.id === "GanttExport_pdfexport") {
           this.ganttObj.pdfExport();
+        }
+        else if (args.item.id === "GanttExport_icsexport") {
+            this.ganttObj.icsExport();
         }
     }
 }

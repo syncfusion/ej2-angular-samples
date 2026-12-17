@@ -5,8 +5,8 @@
 </div>
 <div class="control-section">
     <ejs-treegrid id="TreeGrid" [dataSource]="data" height="400" [enableVirtualization]="true"
-        [enableDomVirtualization]="true" [domVirtualizationSettings]="{ rowBuffer: 20 }" [allowSorting]="true"
-        [enableVirtualMaskRow]="true" [treeColumnIndex]="2" idMapping="ItemID" parentIdMapping="ParentItemID"
+        [enableDomVirtualization]="true" [domVirtualizationSettings]="{ rowBuffer: 20 }" [allowFiltering]="true" [allowSorting]="true"
+        [enableVirtualMaskRow]="true" [treeColumnIndex]="2" idMapping="ItemID" parentIdMapping="ParentItemID" filterSettings="{ type: 'CheckBox' }"
         clipMode="EllipsisWithTooltip" [pageSettings]="{ pageSize: 100 }"
         rowHeight="50">
          <e-columns>

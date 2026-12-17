@@ -1,19 +1,11 @@
 .overview-aiassistview {
     height: 620px;
-    width: 65vw;
+    width: 70vw;
     margin: 0 auto;
 }
 
 .overview-aiassistview .banner-content .e-assistview-icon:before {
     font-size: 35px;
-}
-
-.overview-aiassistview .banner-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 330px;
-    text-align: center;
 }
 
 .overview-aiassistview .banner-content i {

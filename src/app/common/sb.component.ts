@@ -191,7 +191,6 @@ export class SBController {
     public searchBox: AutoComplete;
     public loader: Element;
     public axeMessage: Message;
-    public axeCheckButton: Button;
     public resizeManualTrigger: boolean = false;
     public currentViewMode: string = '';
     public previousViewMode: string = '';
@@ -289,7 +288,7 @@ export class SBController {
         let proxy: any = this
         this.sourceTab = new Tab({
             items: [],
-            headerPlacement: 'Bottom', cssClass: 'sb-source-code-section', created: this.dynamicTabCreation, selected: function (e: any) {
+            headerPlacement: 'Bottom', cssClass: 'sb-source-code-section', created: this.dynamicTabCreation, selected: function (this: any, e: any) {
                 if (e.selectedIndex === 0) {
                     proxy.renderCopyCode();
                 }
@@ -390,7 +389,6 @@ this.sdkDropDown = new DropDownList({
                             break;
                         }
                     }
-                    localStorage.setItem('selectedSdk', matchedSdk);
                     const sdkList = document.getElementById('sdklist');
                     let targetLi: Element | null = null;
                     if (sdkList) {
@@ -486,12 +484,13 @@ this.sdkDropDown = new DropDownList({
         </button>
         </div>`;
         let wcagTemplate: string = '<span class="sb-wcag-text">WCAG 2.2</span>';
-        let plnrTemplate: string = '<span class="sb-icons sb-icons-plnkr"></span><span class="sb-plnkr-text" role="presentation">Edit in StackBlitz</span>';
+        let plnrTemplate: string = '<span class="sb-icons sb-icons-plnkr" role="presentation"></span><span class="sb-plnkr-text">Edit in StackBlitz</span>';
         // tslint:disable-next-line:no-multiple-var-decl
         let contentToolbarTemplate: string = '<div class="sb-desktop-setting"><button id="sf-wcag-btn" role="tab" aria-label="WCAG 2.2 Accessibility Report" tabindex="0" class="sb-custom-item sb-plnr-section sb-wcag-btn">' +
             wcagTemplate + '</button>' + hsplitter + '<button id="open-plnkr" role="tab" aria-label="Open Edit in StackBlitz" tabindex="0" class="sb-custom-item sb-plnr-section">' +
             plnrTemplate + '</button>' + hsplitter + openNewTemplate + hsplitter +
             '</div>' + sampleNavigation + '<div class="sb-icons sb-mobile-setting"></div>';
+
         let tabContentToolbar: Element = createElement('div', { className: 'sb-content-toolbar', innerHTML: contentToolbarTemplate });
         let tabHeader: Element = document.getElementById('sb-content-header');
         tabHeader.appendChild(tabContentToolbar);
@@ -796,12 +795,9 @@ this.sdkDropDown = new DropDownList({
         this.searchBox.dataBind();
         this.searchBox.appendTo('#search-input');
         this.axeMessage = new Message({
-            severity: 'Info',
-            cssClass: 'sf-axe-msg'
+            variant: "Outlined"
         });
         this.axeMessage.appendTo('#sf-axe-message');
-        this.axeCheckButton = new Button({ cssClass: 'e-link' });
-        this.axeCheckButton.appendTo('#sf-axe-btn');
         this.renderTab();
         this.renderSBPopup();
         this.renderTabToolBar();
@@ -1026,8 +1022,7 @@ private updateStylesheet(theme: string): void {
 
     private refreshControls(): void {
         const isScheduleChartIntegration = this.currentControl === 'Scheduler' && this.sampleName === 'Integration with Chart';
-	    const isAiChart: boolean = (location.hash || '').includes('/ai-chart/');
-        if (this.doControls?.includes(this.currentControl) || isScheduleChartIntegration || isAiChart) {
+        if (this.doControls?.includes(this.currentControl) || isScheduleChartIntegration) {
             setTimeout(() => {
                 const demo = document.querySelector('.sb-demo-section');
                 if (demo) {
@@ -1076,7 +1071,6 @@ private updateStylesheet(theme: string): void {
         this.viewModeChanged = this.currentViewMode !== this.previousViewMode;
         this.previousViewMode = this.currentViewMode;
     }
-
 
     onSBResize(event: any) {
         this.updateViewMode();
@@ -1183,7 +1177,6 @@ private updateStylesheet(theme: string): void {
             },100);
 
     }
-
 
     onNavButtonClick(e: any) {
         document.querySelector('.e-search-overlay').classList.add('sb-hide');
@@ -1357,12 +1350,7 @@ private updateStylesheet(theme: string): void {
      */
     public handleSdkSelectionMobile(e: any): void {
         const sdkKey: string = (e.itemData && (e.itemData.value || e.itemData.id)) || e.value || 'all';
-        const productSdkKeys: string[] = ['pdf', 'spreadsheet', 'docx'];
 
-        if (productSdkKeys.indexOf(sdkKey) !== -1) {
-            this.openProductSdkInNewTab(sdkKey);
-            return;
-        }
         // Update active highlight in the header popup list
         const sdkList: HTMLElement | null = document.getElementById('sdklist');
         if (sdkList) {
@@ -1401,8 +1389,6 @@ private updateStylesheet(theme: string): void {
         .replace(/\.html$/i, '');
     const shouldRedirect: boolean = !!defaultPath && samplePathOnly !== defaultPath;
 
-    // Persist SDK state
-    localStorage.setItem('selectedSdk', sdkKey);
     this.currentSdk = sdkKey;
     this.leftControl.applySdkFilter(sdkKey);
     const controlTree: HTMLElement =this.leftControl.ngEle.nativeElement.querySelector('#controlTree');

@@ -1,0 +1,15 @@
+.checkpoints-aiassistview {
+    height: 620px;
+    width: 70vw;
+    margin: 0 auto;
+}
+
+.checkpoints-aiassistview .banner-content .e-redo:before {
+    font-size: 35px;
+}
+
+@media only screen and (max-width: 750px) {
+    .checkpoints-aiassistview {
+        width: 100%;
+    }
+}

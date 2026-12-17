@@ -1,0 +1,232 @@
+<div id="action-description">
+    <p>
+        This sample demonstrates how an Aztec barcode can represent a concert ticket. The barcode value
+        contains the ticket reference, concert date, and admission area, while the display text shows a
+        concise summary of the ticket details.
+    </p>
+</div>
+
+<div class="col-lg-8 control-section" style="width: 64%">
+    <div class="content-wrapper">
+        <div class="aztec-sample-preview">
+            <div class="aztec-sample-preview-control">
+                <ejs-aztecgenerator
+                    #barcode
+                    id="barcode_aztec"
+                    [width]="width"
+                    [height]="height"
+                    [value]="value"
+                    [mode]="mode"
+                    [displayText]="displayText"
+                    [backgroundColor]="backgroundColor"
+                    [foreColor]="foreColor"
+                    [margin]="margin"
+                    [symbolForm]="symbolForm"
+                    [layers]="layers"
+                    [errorCorrectionPercentage]="errorCorrectionPercentage"
+                    (invalid)="invalidInput($event)">
+                </ejs-aztecgenerator>
+            </div>
+        </div>
+        <div [hidden]="!errorMessage" class="aztec-sample-error" role="alert">
+            {{ errorMessage }}
+        </div>
+    </div>
+</div>
+
+<div
+    class="col-lg-4 property-section aztec-sample-panel"
+    style="padding-right: 0; min-width: 36%; border-left: 1px solid #D5D5D5">
+    <div class="property-panel-header">Properties</div>
+    <div class="property-section-content">
+        <div class="row">
+            <div class="col-xs-2 top barcode-panel-left">Value</div>
+            <div class="col-xs-10 barcode-panel-left">
+                <ejs-textbox
+                    id="value_aztec"
+                    [value]="value"
+                    (change)="valueChange($event)">
+                </ejs-textbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-2 top barcode-panel-left">Width</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="width_aztec"
+                    [value]="300"
+                    min="120"
+                    max="900"
+                    (change)="widthChange($event)">
+                </ejs-numerictextbox>
+            </div>
+            <div class="col-xs-2 top barcode-panel-left">Height</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="height_aztec"
+                    [value]="250"
+                    min="100"
+                    max="600"
+                    (change)="heightChange($event)">
+                </ejs-numerictextbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-3 top barcode-panel-left">Display Text</div>
+            <div class="col-xs-9 barcode-panel-left">
+                <ejs-textbox
+                    id="displayText_aztec"
+                    [value]="displayText.text"
+                    (change)="displayTextChange($event)">
+                </ejs-textbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-6 barcode-panel-left">
+                <ejs-checkbox
+                    id="visibility_aztec"
+                    [checked]="true"
+                    (change)="textVisibilityChange($event)">
+                </ejs-checkbox>
+                <span>Text Visibility</span>
+            </div>
+            <div class="col-xs-6 barcode-panel-left">
+                <ejs-checkbox
+                    id="svg_aztec"
+                    [checked]="true"
+                    (change)="svgModeChange($event)">
+                </ejs-checkbox>
+                <span>SVG Mode</span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-3 barcode-panel-left">BG Color</div>
+            <div class="col-xs-3 barcode-panel-left">
+                <input
+                    ejs-colorpicker
+                    id="bg_aztec"
+                    type="color"
+                    [value]="backgroundColor"
+                    (change)="bgColorChange($event)">
+            </div>
+            <div class="col-xs-3 barcode-panel-left">Fore Color</div>
+            <div class="col-xs-3 barcode-panel-left">
+                <input
+                    ejs-colorpicker
+                    id="fore_aztec"
+                    type="color"
+                    [value]="foreColor"
+                    (change)="foreColorChange($event)">
+            </div>
+        </div>
+
+        <div class="property-panel-header">Margin</div>
+        <div class="row">
+            <div class="col-xs-2 top barcode-panel-left">Left</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="marginLeft_aztec"
+                    [value]="margin.left"
+                    min="0"
+                    max="40"
+                    (change)="marginLeftChange($event)">
+                </ejs-numerictextbox>
+            </div>
+            <div class="col-xs-2 top barcode-panel-left">Right</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="marginRight_aztec"
+                    [value]="margin.right"
+                    min="0"
+                    max="40"
+                    (change)="marginRightChange($event)">
+                </ejs-numerictextbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-2 top barcode-panel-left">Top</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="marginTop_aztec"
+                    [value]="margin.top"
+                    min="0"
+                    max="40"
+                    (change)="marginTopChange($event)">
+                </ejs-numerictextbox>
+            </div>
+            <div class="col-xs-2 top barcode-panel-left">Bottom</div>
+            <div class="col-xs-4 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="marginBottom_aztec"
+                    [value]="margin.bottom"
+                    min="0"
+                    max="40"
+                    (change)="marginBottomChange($event)">
+                </ejs-numerictextbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-4 top barcode-panel-left">Symbol Form</div>
+            <div class="col-xs-8 barcode-panel-left">
+                <ejs-dropdownlist
+                    id="symbolForm_aztec"
+                    [dataSource]="symbolFormOptions"
+                    [fields]="dropDownFields"
+                    [value]="symbolForm"
+                    (change)="symbolFormChange($event)">
+                </ejs-dropdownlist>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-4 top barcode-panel-left">Layers</div>
+            <div class="col-xs-8 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="layers_aztec"
+                    format="###"
+                    [value]="layers"
+                    min="0"
+                    [max]="maxLayers"
+                    (change)="layersChange($event)">
+                </ejs-numerictextbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-4 top barcode-panel-left">Error Correction (%)</div>
+            <div class="col-xs-8 barcode-panel-left">
+                <ejs-numerictextbox
+                    id="errorCorrection_aztec"
+                    format="###"
+                    [value]="errorCorrectionPercentage"
+                    min="5"
+                    max="95"
+                    (change)="errorCorrectionChange($event)">
+                </ejs-numerictextbox>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-xs-6 top barcode-panel-left">
+                <button ejs-button (click)="download()">Download PNG</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="description">
+    <p>Customize the Aztec barcode with the following options:</p>
+    <ul>
+        <li>Content and appearance: Change <strong><code>value</code></strong>, <strong><code>width</code></strong>, <strong><code>height</code></strong>, <strong><code>backgroundColor</code></strong>, <strong><code>foreColor</code></strong>, <strong><code>displayText.text</code></strong>, <strong><code>displayText.visibility</code></strong>, and <strong><code>margin</code></strong>.</li>
+        <li>Symbol form: Set <strong><code>symbolForm</code></strong> to <code>Compact</code> for smaller amounts of data (1 to 4 layers), or <code>Full</code> for larger amounts of data (1 to 32 layers). Choose <code>Auto</code> to select the smallest suitable form automatically.</li>
+        <li>Layers: Use <strong><code>layers</code></strong> to control the symbol's size and data capacity, or set it to 0 for automatic layer selection.</li>
+        <li>Error correction: Increase <strong><code>errorCorrectionPercentage</code></strong> to improve readability if part of the barcode is damaged or unclear; higher error correction may require a larger symbol.</li>
+        <li>Export: Select Download PNG to save the generated barcode.</li>
+    </ul>
+</div>

@@ -56,17 +56,14 @@
         <ejs-aiassistview 
           #aiAssistViewRef
           [promptSuggestions]="promptSuggestions"
-          [promptSuggestionItemTemplate]="promptTemplate"
           (promptRequest)="onPromptRequest($event)"
           [bannerTemplate]="bannerTemplate"
           (created)="created()"
           [toolbarSettings]="toolbarSettings"
-          [footerToolbarSettings]="footerToolbarSettings"
           [responseToolbarSettings]="responseToolbarSettings"
           [enableAttachments]="enableAttachments"
           [attachmentSettings]="attachmentSettings"
-          [speechToTextSettings]="speechToTextSettings"
-          [enableStreaming]="true">
+          [speechToTextSettings]="speechToTextSettings" [showConversationHistory]="true">
           <ng-template #bannerTemplate>
              <div class="banner-content">
              <div class="e-icons e-assistview-icon"></div>
@@ -74,12 +71,13 @@
              </div>
            </ng-template>
           <e-views>
-            <e-view type="Assist" name="New AI chat"></e-view>
+            <e-view name="New AI chat"></e-view>
           </e-views>
         </ejs-aiassistview>
       </div>
     </ejs-dialog>
 
+    <!--
     <ng-template #promptTemplate let-data>
       <div class="suggestion-item active">
         <span class="{{ iconMapByIndex[data.index] }} suggestion-icon"></span>
@@ -88,6 +86,7 @@
         </span>
       </div>
     </ng-template>
+    -->
 
     <!-- Sidebar container -->
     <div id="notionSidebar"></div>

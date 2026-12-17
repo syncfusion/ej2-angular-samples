@@ -1,0 +1,84 @@
+<div id="action-description">
+    <p>
+        This Angular Chart example shows the gold, silver and bronze medals won by the countries ranked 14th to 17th
+        at the Milano Cortina 2026 Winter Olympics. A medal count is always a whole number, so the Y axis uses
+        <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/chart/axis#allowdecimals" aria-label="Navigate to the API documentation for allowDecimals"><code>allowDecimals</code></a> set to <code>false</code> and shows only whole-number labels. Turn on
+        <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/chart/axis#allowdecimals" aria-label="Navigate to the API documentation for allowDecimals"><code>allowDecimals</code></a> to see the default labels. The decimal labels 0.5, 1.5, 2.5 and 3.5 are drawn in red,
+        because no country can win half a medal.
+    </p>
+</div>
+
+<div class="col-lg-9 control-section">
+    <ejs-chart style='display:block;' #chart id='chartcontainer' [primaryXAxis]='primaryXAxis' [primaryYAxis]='primaryYAxis'
+        [chartArea]='chartArea' [title]='title' [subTitle]='subTitle' [legendSettings]='legendSettings' [width]='width'
+        (axisLabelRender)='axisLabelRender($event)' (load)='load($event)' (loaded)='loaded()' align='center'>
+        <e-series-collection>
+            <e-series [dataSource]='medalTable' type='Column' xName='country' yName='gold' name='Gold' fill='#D4A017'
+                columnWidth=0.7 columnSpacing=0.08 [cornerRadius]='cornerRadius' [marker]='marker'></e-series>
+            <e-series [dataSource]='medalTable' type='Column' xName='country' yName='silver' name='Silver' fill='#9CA3AF'
+                columnWidth=0.7 columnSpacing=0.08 [cornerRadius]='cornerRadius' [marker]='marker'></e-series>
+            <e-series [dataSource]='medalTable' type='Column' xName='country' yName='bronze' name='Bronze' fill='#B87333'
+                columnWidth=0.7 columnSpacing=0.08 [cornerRadius]='cornerRadius' [marker]='marker'></e-series>
+        </e-series-collection>
+    </ejs-chart>
+    <div class="ad-labels-row">
+        <span class="ad-labels-title">Y-axis labels with <code>allowDecimals: <span id="allowDecimalsValue">false</span></code></span>
+        <span id="axisLabels" class="ad-labels" aria-live="polite"></span>
+    </div>
+</div>
+<div class="col-lg-3 property-section">
+    <div class="property-panel-section">
+        <div class="property-panel-header">Properties</div>
+            <div class="property-panel-content">
+            <table id="property" title="Properties" style="width: 100%">
+                <tr style="height: 50px">
+                    <td style="width: 60%">
+                        <div>Allow Decimals:</div>
+                    </td>
+                    <td style="width: 40%">
+                        <div>
+                            <input type="checkbox" id="allowDecimals" aria-label="Allow decimals in the Y-axis labels" />
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <div class="ad-legend"><span class="ad-chip">1</span> Whole-number axis label</div>
+                        <div class="ad-legend"><span class="ad-chip ad-chip-decimal">0.5</span> Decimal axis label, not applicable to medal counts</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="description">
+    <p>
+        The <a target="_blank" href="https://ej2.syncfusion.com/angular/documentation/api/chart/axis#allowdecimals" aria-label="Navigate to the API documentation for allowDecimals"><code>allowDecimals</code></a> property of an axis controls whether the automatically calculated interval can be a
+        decimal number. It is <code>true</code> by default.
+    </p>
+    <p>
+        The <code>allowDecimals</code> property is applicable only to the numeric axis. It has no effect on other axis types, such as the category axis.
+    </p>
+    <ul>
+        <li><code>true</code> – when the data range is small, as it is here (0 to 3 medals), the axis can use an interval such as 0.5.</li>
+        <li><code>false</code> – the interval is rounded up to a whole number, so every label is a whole number. Use this
+            for values that can only be counted, such as medals, people, orders or tickets.</li>
+    </ul>
+    <p>
+        You do not need to set <code>interval</code> or <code>maximum</code> yourself. The axis still chooses its range
+        automatically, it just never chooses a decimal interval. The row below the chart lists the labels the axis
+        currently shows.
+    </p>
+    <p style="font-weight: 500"><b>Injecting Module</b></p>
+    <p>
+        Chart component features are segregated into individual feature-wise modules. This sample uses the
+        <code>ColumnSeries</code>, <code>Category</code>, <code>DataLabel</code> and <code>Legend</code> modules, which are
+        provided by <code>ChartAllModule</code>.
+    </p>
+    <p>
+        More information on the allowDecimals can be found in this
+        <a target="_blank" href="https://help.syncfusion.com/angular/chart/axis-types/numeric-axis#allow-decimals"
+            aria-label="Navigate to the documentation for Numeric Axis in Angular Chart control">documentation section</a>.
+    </p>
+</div>
